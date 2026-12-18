@@ -1,0 +1,89 @@
+<form class="lazopt-audio-import-form lazopt-form-layout lazopt-tool" data-density="compact">
+    <div class="lazopt-form-scroll">
+        <section class="lazopt-section" data-tone="sky">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                <span><label for="lazopt-audio-path">{{localize "LAZOPT.Features.audioImport.UI.Path"}}</label></span>
+                <small data-source></small>
+            </h3>
+            <fieldset class="lazopt-panel-body">
+                <div class="lazopt-audio-path-row">
+                    <input id="lazopt-audio-path" name="path" type="text" value="{{path}}"
+                           autocomplete="off" placeholder="{{localize 'LAZOPT.Features.audioImport.UI.PathPlaceholder'}}">
+                    <button type="button" data-browse>
+                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> {{localize "LAZOPT.Features.audioImport.UI.Browse"}}
+                    </button>
+                    <button type="button" data-scan>
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i> {{localize "LAZOPT.Features.audioImport.UI.Scan"}}
+                    </button>
+                </div>
+                <div class="lazopt-audio-toggles">
+                    <label class="lazopt-choice"><input name="recursive" type="checkbox" {{#if recursive}}checked{{/if}}> {{localize "LAZOPT.Features.audioImport.UI.Recursive"}}</label>
+                </div>
+            </fieldset>
+        </section>
+
+        <section class="lazopt-section" data-tone="media">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.audioImport.UI.Playback"}}</span>
+            </h3>
+            <fieldset class="lazopt-panel-body">
+                <div class="lazopt-audio-options">
+                    <label>
+                        <span>{{localize "LAZOPT.Features.audioImport.UI.Mode"}}</span>
+                        <select name="mode">
+                            {{#each modes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+                        </select>
+                    </label>
+                    <label>
+                        <span>{{localize "LAZOPT.Features.audioImport.UI.Channel"}}</span>
+                        <select name="channel">
+                            {{#each channels}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+                        </select>
+                    </label>
+                    <label>
+                        <span class="lazopt-audio-path-label">
+                            {{localize "LAZOPT.Features.audioImport.UI.Volume"}} <output class="lazopt-badge" for="lazopt-audio-volume"></output>
+                        </span>
+                        <input id="lazopt-audio-volume" name="volume" type="range" min="0" max="1" step="0.01" value="{{volume}}">
+                    </label>
+                    <label>
+                        <span>{{localize "LAZOPT.Features.audioImport.UI.Fade"}}</span>
+                        <input name="fade" type="number" min="0" max="10000" step="1" value="{{fade}}">
+                    </label>
+                </div>
+                <div class="lazopt-audio-toggles">
+                    <label class="lazopt-choice"><input name="cleanNames" type="checkbox" {{#if cleanNames}}checked{{/if}}> {{localize "LAZOPT.Features.audioImport.UI.CleanNames"}}</label>
+                    <label class="lazopt-choice"><input name="repeat" type="checkbox" {{#if repeat}}checked{{/if}}> {{localize "LAZOPT.Features.audioImport.UI.Repeat"}}</label>
+                </div>
+            </fieldset>
+        </section>
+
+        <section class="lazopt-section">
+            <div class="lazopt-heading">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.audioImport.UI.Preview"}}</span>
+                <small class="lazopt-badge" data-count></small>
+                <button type="button" data-toggle-all hidden></button>
+            </div>
+            <fieldset class="lazopt-panel-body">
+                <details class="lazopt-callout" data-warnings hidden>
+                    <summary></summary>
+                    <p></p>
+                </details>
+                <div class="lazopt-empty" data-empty>
+                    <i class="fa-solid fa-music" aria-hidden="true"></i>
+                    <span></span>
+                </div>
+                <ul data-preview></ul>
+            </fieldset>
+        </section>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="button" data-stop hidden>{{localize "LAZOPT.Features.audioImport.UI.Stop"}}</button>
+        <button type="button" data-close>{{localize "APPLICATION.ACTIONS.Close"}}</button>
+        <button type="submit" class="lazopt-primary-action" disabled><i class="fa-solid fa-file-import" aria-hidden="true"></i> {{localize "LAZOPT.Features.audioImport.UI.Import"}}</button>
+    </footer>
+</form>

@@ -1,0 +1,93 @@
+/* Явные размеры не дают штатным кнопкам D&D растягивать чипы. */
+.lazopt-roll-shortcuts,
+.lazopt-modifier-preview {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+    min-width: 0;
+    margin: 0.3rem 0 0.4rem;
+}
+
+.application .lazopt-roll-shortcuts > button.lazopt-modifier-chip,
+.lazopt-modifier-preview > .lazopt-modifier-chip {
+    --button-background-color: var(--lazopt-modifier-color, #52647a);
+    --button-text-color: var(--lazopt-modifier-text, #fff);
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--lazopt-modifier-color, #52647a), #fff 15%);
+    border-radius: 0.3rem;
+    background: var(--lazopt-modifier-color, #52647a);
+    color: var(--lazopt-modifier-text, #fff);
+    font: 500 var(--font-size-12, 12px)/1.25 var(--font-body, sans-serif);
+    text-transform: none;
+    text-shadow: none;
+    box-shadow: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: filter 100ms ease;
+}
+
+.application .lazopt-roll-shortcuts > button.lazopt-modifier-chip:is(:hover, :focus-visible) {
+    background: var(--lazopt-modifier-color, #52647a);
+    color: var(--lazopt-modifier-text, #fff);
+    filter: brightness(1.15);
+    box-shadow: none;
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+}
+
+.application .lazopt-roll-shortcuts > button.lazopt-modifier-chip[aria-pressed="false"] {
+    background: color-mix(in srgb, var(--lazopt-modifier-color), transparent 85%);
+    color: var(--color-text-primary);
+    border-color: color-mix(in srgb, var(--lazopt-modifier-color), transparent 35%);
+}
+
+.application .lazopt-roll-shortcuts > button.lazopt-modifier-chip[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--lazopt-modifier-text);
+}
+
+.application.lazopt-roll-shortcuts-config .window-content {
+    overflow: hidden;
+    container: lazopt-roll-editor / inline-size;
+}
+
+.lazopt-roll-shortcuts-config {
+    .lazopt-modifier-preview { margin: 0; }
+    .lazopt-modifier-preview > .lazopt-modifier-chip { transition: none; }
+    .lazopt-modifier-preview:empty { display: none; }
+    .lazopt-modifier-list { display: grid; gap: var(--lazopt-space-sm); }
+    .lazopt-modifier-row, .lazopt-modifier-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 3rem 2rem;
+        gap: var(--lazopt-space-md);
+        align-items: center;
+    }
+    .lazopt-modifier-columns { color: var(--color-text-secondary); font-size: var(--font-size-12); }
+    .lazopt-modifier-row input { min-width: 0; width: 100%; }
+    [data-field="formula"] { font-family: monospace; }
+    input[type="color"] { padding: var(--lazopt-space-xs); cursor: pointer; }
+    button.lazopt-modifier-remove { padding: 0; font-size: 1.2rem; }
+    button.lazopt-modifier-remove:hover { color: var(--lazopt-error); }
+    @container lazopt-roll-editor (width < 25rem) {
+        .lazopt-modifier-columns { display: none; }
+        .lazopt-modifier-row {
+            grid-template-columns: minmax(0, 1fr) 3rem 2rem;
+            padding: var(--lazopt-space-sm);
+            border: 1px solid var(--lazopt-form-line);
+            border-radius: var(--lazopt-radius-sm);
+        }
+        [data-field="name"] { grid-column: 1 / -1; }
+    }
+}

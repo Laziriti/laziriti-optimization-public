@@ -1,0 +1,41 @@
+.lazopt-tool-picker-trigger {
+    anchor-name: --lazopt-tool-picker-trigger;
+}
+
+.lazopt-tool-picker {
+    position: fixed;
+    position-anchor: --lazopt-tool-picker-trigger;
+    position-area: right span-bottom;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    inset: auto;
+    justify-self: start;
+    align-self: start;
+    margin: 0 4px 4px 8px;
+    padding: 0;
+    max-width: 100%;
+    max-height: calc(100dvh - 1rem);
+    overscroll-behavior: contain;
+    overflow: auto;
+    list-style: none;
+    background: transparent;
+    border: 0;
+    pointer-events: auto;
+}
+
+.lazopt-tool-picker:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.4rem;
+    background: var(--color-cool-5);
+}
+
+.lazopt-tool-picker > li {
+    flex: none;
+}
+
+.lazopt-tool-picker-trigger:has(+ :popover-open) {
+    outline: 1px solid var(--color-warm-2);
+}

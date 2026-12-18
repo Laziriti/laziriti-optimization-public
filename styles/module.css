@@ -1,0 +1,188 @@
+/* ---------- Drag & Resize ---------- */
+
+.lazopt-dragging,
+.lazopt-resizing {
+    will-change: transform;
+}
+
+.lazopt-dragging .window-content,
+.lazopt-resizing .window-content {
+    pointer-events: none;
+}
+
+.lazopt-hide-content.lazopt-dragging .window-content,
+.lazopt-hide-content.lazopt-resizing .window-content {
+    content-visibility: hidden;
+    contain: strict;
+    contain-intrinsic-size: auto 500px;
+}
+
+/* ---------- Lazy Chat ---------- */
+
+/* Якорь — самое старое загруженное сообщение, скрытое, пока над ним есть выгруженные. */
+.chat-scroll > .chat-log > li.message[hidden] {
+    display: none !important;
+}
+
+/* ---------- No Blur ---------- */
+
+body.lazopt-noblur *,
+body.lazopt-noblur *::before,
+body.lazopt-noblur *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/*
+ * Непрозрачный фон там, где ядро размывало: повторяет правила ядра
+ * для prefers-reduced-transparency. Светлая тема (пергамент) и так непрозрачна.
+ */
+body.lazopt-opaque .application.theme-dark,
+body.lazopt-opaque.theme-dark .application:not(.theme-light),
+body.lazopt-opaque .themed.theme-dark .application:not(.theme-light) {
+    --background: var(--color-cool-5);
+}
+
+body.lazopt-opaque.theme-dark,
+body.lazopt-opaque .themed.theme-dark {
+    --sidebar-background: var(--color-cool-5);
+}
+
+body.lazopt-opaque.theme-dark #hotbar,
+body.lazopt-opaque .theme-dark #hotbar {
+    --slot-color: var(--color-cool-5);
+}
+
+body.lazopt-opaque :is(#tooltip, .locked-tooltip, #menu, .application.image-popout) {
+    background: var(--color-cool-5);
+}
+
+/* ---------- No Animations ---------- */
+
+/* 0.01ms, а не 0: при нулевой длительности не приходят transitionend/animationend. */
+body.lazopt-no-animations *,
+body.lazopt-no-animations *::before,
+body.lazopt-no-animations *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+}
+
+/* Индикаторы загрузки оставляем крутиться — иначе не видно, что что-то грузится. */
+body.lazopt-no-animations.lazopt-keep-spinners :is(.fa-spin, .fa-spin-pulse, .fa-spinner) {
+    animation-duration: revert !important;
+    animation-delay: revert !important;
+    animation-iteration-count: revert !important;
+}
+
+/* ---------- Lazy Sidebar ---------- */
+
+.lazopt-track-count-badge {
+    opacity: 0.5;
+    font-size: 11px;
+    margin-left: 3px;
+    font-weight: normal;
+    white-space: nowrap;
+    flex: none;
+}
+
+/* ---------- Tidy 5e: лёгкое оформление ---------- */
+
+/*
+ * Те же переменные Tidy обнуляет сам во время перетаскивания окна (класс tidy-dragging).
+ * Второй селектор — вложенные блоки тёмной темы, где Tidy задаёт тени заново.
+ * Кольцо фокуса (--t5e-drop-shadow-field-focus) не трогаем.
+ */
+body.lazopt-tidy-no-shadows :is(.tidy5e-sheet, .tidy5e-sheet .theme-dark) {
+    --t5e-drop-shadow-sheet: none;
+    --t5e-drop-shadow-card: none;
+    --t5e-drop-shadow-pill: none;
+    --t5e-drop-shadow-field: none;
+    --t5e-drop-shadow-field-hover: none;
+    --t5e-filter-drop-shadow-token: none;
+}
+
+body.lazopt-tidy-no-transitions .tidy5e-sheet {
+    --t5e-transition-default: none;
+}
+
+/* ---------- Chat Image Paste ---------- */
+
+/* Картинки, вставленные из буфера: не шире сообщения, клик открывает просмотр. */
+.lazopt-chat-image {
+    display: block;
+    max-width: 100%;
+    max-height: 20rem;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+/* Картинка в поле ввода чата (до отправки): не раздувает поле. */
+prose-mirror.chat-input .lazopt-chat-image,
+prose-mirror.chat-input img[src*="lazopt-chat"] {
+    max-height: 4rem;
+    cursor: default;
+}
+
+/* Звёздочка избранного модуля в окне «Настройки игры». */
+.lazopt-star {
+    color: #f4c20d;
+    margin-right: 0.15em;
+}
+
+/* ---------- Teaching Mode ---------- */
+
+/* Подсветка у игрока: мастер показывает этот элемент. Пульсирует кольцом, раскладку не меняет. */
+/* Ширину и цвет кольца задаёт анимация, поэтому здесь они без !important (иначе !important перебивает анимацию). */
+.lazopt-teach-highlight.lazopt-teach-highlight {
+    /* Кольцо внутри границ элемента: большие панели (чат, сайдбар) не вылезают за экран. */
+    outline-style: solid !important;
+    outline-offset: -4px !important;
+    outline-width: 4px;
+    outline-color: #ffb300;
+    animation: lazopt-teach-pulse 1s ease-in-out infinite;
+}
+
+.lazopt-teach-highlight.lazopt-teach-highlight.lazopt-teach-click {
+    animation: lazopt-teach-click 0.6s ease-out 1, lazopt-teach-pulse 1s ease-in-out 0.6s infinite;
+}
+
+@keyframes lazopt-teach-pulse {
+    0%, 100% { outline-color: rgba(255, 179, 0, 1); }
+    50% { outline-color: rgba(255, 179, 0, 0.35); }
+}
+
+@keyframes lazopt-teach-click {
+    0% { outline-width: 16px; outline-color: #fff; }
+    100% { outline-width: 4px; outline-color: #ffb300; }
+}
+
+/* Плашка у мастера, пока идёт показ. */
+.lazopt-teach-badge {
+    position: fixed;
+    top: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: calc(var(--z-index-notifications, 1000) + 1);
+    max-width: calc(100vw - 1rem);
+    padding: 0.25rem 0.75rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+    border-radius: 1rem;
+    background: #b36b00;
+    color: #fff;
+    font-size: var(--font-size-13, 13px);
+    pointer-events: none;
+}
+
+/* Подсветка не должна мешать тем, кто просит меньше анимаций. */
+@media (prefers-reduced-motion: reduce) {
+    .lazopt-teach-highlight,
+    .lazopt-teach-highlight.lazopt-teach-click {
+        animation: none;
+    }
+}

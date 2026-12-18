@@ -1,0 +1,245 @@
+<section class="lazopt-audit-body lazopt-form-layout lazopt-tool" data-density="compact">
+    <div class="lazopt-form-scroll lazopt-audit-list">
+        <header class="lazopt-audit-header">
+            {{#unless running}}
+                <div class="lazopt-audit-actions lazopt-audit-views">
+                    <button type="button" data-action="results" aria-pressed="{{#if showingIgnored}}false{{else}}true{{/if}}">
+                        <i class="fa-solid fa-list-check" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Results"}} <small class="lazopt-badge">{{resultsCount}}</small>
+                    </button>
+                    <button type="button" data-action="ignored" aria-pressed="{{#if showingIgnored}}true{{else}}false{{/if}}">
+                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Ignored"}} <small class="lazopt-badge">{{ignoredCount}}</small>
+                    </button>
+                </div>
+            {{/unless}}
+            {{#unless running}}
+            {{#unless showingIgnored}}
+                <details class="lazopt-audit-setup lazopt-section" data-tone="sky" {{#if setupOpen}}open{{/if}}>
+                    <summary class="lazopt-heading">
+                        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                        <span>{{localize "LAZOPT.Features.worldAudit.UI.Setup"}} · {{targetName}} · {{plan}}</span>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </summary>
+                    {{#if setupOpen}}
+                    <div class="lazopt-panel-body">
+                        <select name="target" aria-label="{{localize 'LAZOPT.Features.worldAudit.UI.Target'}}">
+                            <option value="">{{localize "LAZOPT.Features.worldAudit.UI.World"}}</option>
+                            {{#each targets}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                        </select>
+                        <div class="lazopt-audit-actions">
+                            <button type="button" data-action="preset" data-preset="Quick" aria-pressed="{{quick}}">{{localize "LAZOPT.Features.worldAudit.UI.Quick"}}</button>
+                            <button type="button" data-action="preset" data-preset="Full" aria-pressed="{{full}}">{{localize "LAZOPT.Features.worldAudit.UI.Full"}}</button>
+                        </div>
+                        <div class="lazopt-audit-checks">
+                            {{#each checks}}
+                                <label class="lazopt-choice">
+                                    <input type="checkbox" name="checks" value="{{key}}" {{#if disabled}}disabled{{else if checked}}checked{{/if}}>
+                                    {{label}}
+                                </label>
+                            {{/each}}
+                        </div>
+                        <small>{{localize "LAZOPT.Features.worldAudit.UI.CheckHint"}}</small>
+                        <label class="lazopt-choice"><input type="checkbox" name="cache" {{#if useCache}}checked{{/if}}> {{localize "LAZOPT.Features.worldAudit.UI.Cache"}}</label>
+                    </div>
+                    {{/if}}
+                </details>
+                {{#unless canScan}}<p class="lazopt-callout">{{localize "LAZOPT.Features.worldAudit.UI.SelectChecks"}}</p>{{/unless}}
+                {{#if history.length}}
+                    <details class="lazopt-section lazopt-audit-history">
+                        <summary class="lazopt-heading">
+                            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                            <span>{{localize "LAZOPT.Features.worldAudit.UI.History"}}</span><small class="lazopt-badge">{{history.length}}</small>
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </summary>
+                        <div class="lazopt-panel-body lazopt-audit-actions">
+                            <small>{{historyHint}}</small>
+                            {{#each history}}
+                                <div class="lazopt-audit-snapshot">
+                                    <button type="button" data-action="history" data-time="{{time}}">{{label}}</button>
+                                    <button type="button" data-action="removeHistory" data-time="{{time}}"
+                                        title="{{localize 'LAZOPT.Features.worldAudit.UI.RemoveHistory'}}"
+                                        aria-label="{{localize 'LAZOPT.Features.worldAudit.UI.RemoveHistory'}} · {{label}}">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            {{/each}}
+                            <button type="button" data-action="clearHistory">{{localize "LAZOPT.Features.worldAudit.UI.ClearHistory"}}</button>
+                        </div>
+                    </details>
+                {{/if}}
+                {{#if historyError}}<p class="lazopt-callout" data-tone="gold">{{historyError}}</p>{{/if}}
+                {{#if caption}}<small>{{caption}}</small>{{/if}}
+                {{#if partial}}<small>{{localize "LAZOPT.Features.worldAudit.UI.Partial"}}</small>{{/if}}
+                {{#if dashboard.length}}
+                    <div class="lazopt-audit-dashboard">
+                        {{#each dashboard}}
+                            <button type="button" data-action="dashboard" data-category="{{key}}" aria-pressed="{{selected}}">
+                                <strong>{{count}}</strong>{{label}}
+                            </button>
+                        {{/each}}
+                    </div>
+                {{/if}}
+            {{/unless}}
+            {{/unless}}
+            {{#if ready}}
+                <div class="lazopt-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.worldAudit.Hint"}}</span></div>
+            {{/if}}
+            {{#if summary}}<p class="lazopt-audit-summary lazopt-callout">{{summary}}</p>{{/if}}
+            {{#if related}}
+                <div class="lazopt-audit-related">
+                    <button type="button" data-action="clearRelated">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.BackToResults"}}
+                    </button>
+                    <code>{{related.reference}}</code>
+                </div>
+            {{/if}}
+            {{#if canSearch}}
+                <div class="lazopt-audit-filters">
+                    <form class="lazopt-audit-search" role="search">
+                        <input type="search" name="query" value="{{query}}"
+                            aria-label="{{localize 'LAZOPT.Features.worldAudit.UI.SearchPrompt'}}"
+                            placeholder="{{localize 'LAZOPT.Features.worldAudit.UI.SearchPrompt'}}">
+                        <button type="submit">{{localize "LAZOPT.Features.worldAudit.UI.Search"}}</button>
+                        {{#if query}}
+                            <button type="button" data-action="clearSearch"
+                                aria-label="{{localize 'LAZOPT.Features.worldAudit.UI.ClearSearch'}}"
+                                title="{{localize 'LAZOPT.Features.worldAudit.UI.ClearSearch'}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                        {{/if}}
+                    </form>
+                    {{#if (or selectedCategory selectedScope)}}
+                        <button class="lazopt-wrap-button" type="button" data-action="clearFilters">{{localize "LAZOPT.Menu.ClearFilters"}}</button>
+                    {{/if}}
+                </div>
+                <details class="lazopt-audit-options lazopt-section" data-tone="sky" {{#if filtersOpen}}open{{/if}}>
+                    <summary class="lazopt-heading">
+                        <i class="fa-solid fa-filter" aria-hidden="true"></i>
+                        <span>{{localize "LAZOPT.Features.worldAudit.UI.Filters"}}{{#if selectedScope}} · {{selectedScope}}{{/if}}{{#if selectedCategory}} · {{selectedCategory}}{{/if}}</span>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </summary>
+                    <div class="lazopt-panel-body">
+                        <select class="lazopt-audit-grouping" aria-label="{{localize 'LAZOPT.Features.worldAudit.UI.Grouping'}}">
+                            <option value="Problem">{{localize "LAZOPT.Features.worldAudit.UI.ByProblem"}}</option>
+                            <option value="Document" {{#if byDocument}}selected{{/if}}>{{localize "LAZOPT.Features.worldAudit.UI.ByDocument"}}</option>
+                        </select>
+                        <select class="lazopt-audit-category" aria-label="{{localize 'LAZOPT.Features.worldAudit.UI.Category'}}">
+                            <option value="">{{localize "LAZOPT.Features.worldAudit.UI.AllCategories"}}</option>
+                            {{#each categories}}
+                                <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                            {{/each}}
+                        </select>
+                        {{#if scopes.length}}
+                            <div class="lazopt-audit-actions" role="group" aria-label="{{localize 'LAZOPT.Features.worldAudit.UI.Comparison'}}">
+                                {{#each scopes}}
+                                    <button type="button" data-action="scope" data-scope="{{value}}" aria-pressed="{{selected}}">
+                                        {{label}}
+                                    </button>
+                                {{/each}}
+                            </div>
+                        {{/if}}
+                    </div>
+                </details>
+            {{/if}}
+            {{#if noMatches}}<div class="lazopt-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.worldAudit.UI.NoMatches"}}</span></div>{{/if}}
+            {{#unless showingIgnored}}
+                {{#if invalidFolder}}<p class="lazopt-callout" data-tone="gold">{{localize "LAZOPT.Features.worldAudit.UI.InvalidFolder"}}</p>{{/if}}
+            {{/unless}}
+            {{#if showingIgnored}}
+                {{#if confirmClear}}
+                    <p>{{localize "LAZOPT.Features.worldAudit.UI.ConfirmClear"}}</p>
+                    <div class="lazopt-audit-actions">
+                        <button type="button" data-action="clearIgnored" {{#if blocked}}disabled{{/if}}>{{localize "LAZOPT.Features.worldAudit.UI.Clear"}}</button>
+                        <button type="button" data-action="keepIgnored">{{localize "LAZOPT.Features.worldAudit.UI.Keep"}}</button>
+                    </div>
+                {{else}}
+                    {{#if canClear}}<button type="button" data-action="askClear"><i class="fa-solid fa-trash" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Clear"}}</button>{{/if}}
+                {{/if}}
+            {{/if}}
+        </header>
+        {{#if canCopy}}
+            <div class="lazopt-audit-actions lazopt-audit-export">
+                <small>{{localize "LAZOPT.Features.worldAudit.UI.Export"}}</small>
+                <button type="button" data-action="exportReport" data-format="csv">CSV</button>
+                <button type="button" data-action="exportReport" data-format="json">JSON</button>
+            </div>
+        {{/if}}
+        {{#each groups}}
+            <details class="lazopt-section" data-tone="{{#if @root.showingIgnored}}sky{{else}}gold{{/if}}" data-group="{{id}}" {{#if open}}open{{/if}}>
+                <summary class="lazopt-heading" data-action="toggleGroup">
+                    <i class="fa-solid fa-folder" aria-hidden="true"></i>
+                    <span>{{label}}</span>
+                    <small class="lazopt-badge">{{count}}</small>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </summary>
+                {{#if open}}
+                <ul>
+                    {{#each items}}
+                        <li data-issue="{{id}}">
+                            <div class="lazopt-audit-details">
+                                {{#if problem}}<small>{{problem}}</small>{{/if}}
+                                <strong>{{title}}</strong>
+                                {{#if field}}<small>{{field}}</small>{{/if}}
+                                {{#if reference}}<code>{{reference}}</code>{{/if}}
+                                {{#if detail}}<small>{{detail}}</small>{{/if}}
+                                <details class="lazopt-audit-advice">
+                                    <summary>{{localize "LAZOPT.Features.worldAudit.UI.Advice"}}</summary>
+                                    {{advice}}
+                                </details>
+                                {{#if relatedLabel}}
+                                    <button type="button" class="lazopt-audit-related-link" data-action="related">
+                                        <i class="fa-solid fa-link" aria-hidden="true"></i> {{relatedLabel}}
+                                    </button>
+                                {{/if}}
+                            </div>
+                            <div class="lazopt-audit-actions">
+                                <button type="button" data-action="open">
+                                    <i class="fa-solid fa-folder-open" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Open"}}
+                                </button>
+                                {{#if canLocate}}
+                                    <button type="button" data-action="locate">
+                                        <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Locate"}}
+                                    </button>
+                                {{/if}}
+                                {{#if @root.showingIgnored}}
+                                    <button type="button" data-action="restore" {{#if @root.blocked}}disabled{{/if}}>
+                                        <i class="fa-solid fa-eye" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Restore"}}
+                                    </button>
+                                {{else unless @root.historical}}
+                                    <button type="button" data-action="recheck" {{#if @root.blocked}}disabled{{/if}}>
+                                        <i class="fa-solid fa-rotate" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Recheck"}}
+                                    </button>
+                                    <button type="button" data-action="ignore" {{#if @root.blocked}}disabled{{/if}}>
+                                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Ignore"}}
+                                    </button>
+                                {{/if}}
+                            </div>
+                        </li>
+                    {{/each}}
+                </ul>
+                {{#if pageLabel}}
+                    <div class="lazopt-audit-actions lazopt-audit-pagination">
+                        <button type="button" data-action="page" data-page="{{previous}}" {{#unless previous}}disabled{{/unless}}>
+                            {{localize "LAZOPT.Features.worldAudit.UI.Previous"}}
+                        </button>
+                        <span class="lazopt-audit-page" tabindex="-1">{{pageLabel}}</span>
+                        <button type="button" data-action="page" data-page="{{next}}" {{#unless next}}disabled{{/unless}}>
+                            {{localize "LAZOPT.Features.worldAudit.UI.Next"}}
+                        </button>
+                    </div>
+                {{/if}}
+                {{/if}}
+            </details>
+        {{/each}}
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        {{#if canCopy}}
+            <button type="button" data-action="copy">
+                <i class="fa-solid fa-copy" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Copy"}}
+            </button>
+        {{/if}}
+        {{#if running}}
+            <button type="button" data-action="cancel"><i class="fa-solid fa-stop" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Cancel"}}</button>
+        {{else}}
+            <button type="button" class="lazopt-primary-action" data-action="scan" {{#if scanDisabled}}disabled{{/if}}><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> {{localize "LAZOPT.Features.worldAudit.UI.Scan"}}</button>
+        {{/if}}
+    </footer>
+</section>

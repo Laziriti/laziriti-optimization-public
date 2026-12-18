@@ -1,0 +1,49 @@
+<div class="lazopt-form-scroll">
+    <details class="lazopt-section" data-tone="gold">
+        <summary class="lazopt-heading">
+            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+            <span>{{localize "LAZOPT.Features.gmSpotlight.Help"}}</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </summary>
+        <div class="lazopt-panel-body">
+            <p class="hint">{{localize "LAZOPT.Features.gmSpotlight.Instructions"}}</p>
+            <p class="lazopt-callout">{{localize "LAZOPT.Features.gmSpotlight.PresetsHint"}}</p>
+        </div>
+    </details>
+    <section class="lazopt-section" data-tone="access">
+        <h3 class="lazopt-heading">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>{{localize "LAZOPT.Features.gmSpotlight.Assignments"}}</span>
+            <small class="lazopt-badge">{{users.length}}</small>
+        </h3>
+        <div class="lazopt-panel-body">
+            {{#each users}}
+            <div class="lazopt-spotlight-user" role="group" aria-label="{{name}}">
+                <strong dir="auto">
+                    <i class="fa-solid {{#if isGM}}fa-user-shield{{else}}fa-user{{/if}}" aria-hidden="true"></i>
+                    {{name}}
+                    {{#unless active}}<small>{{localize "LAZOPT.Features.gmSpotlight.Offline"}}</small>{{/unless}}
+                </strong>
+                <div class="lazopt-spotlight-fields">
+                    <label>
+                        <span>{{localize "LAZOPT.Features.gmSpotlight.Preset"}}</span>
+                        <select name="grants.{{id}}.preset">
+                            {{#each presets}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+                        </select>
+                    </label>
+                    <label>
+                        <span>{{localize "LAZOPT.Features.gmSpotlight.Scale"}}</span>
+                        <input type="number" name="grants.{{id}}.scale" value="{{scale}}" min="0.25" max="5" step="0.25">
+                    </label>
+                    <label>
+                        <span>{{localize "LAZOPT.Features.gmSpotlight.Audience"}}</span>
+                        <select name="grants.{{id}}.audience">
+                            {{#each audiences}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}
+                        </select>
+                    </label>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+    </section>
+</div>

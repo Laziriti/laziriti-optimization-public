@@ -1,0 +1,32 @@
+.lazopt-bulk-scene-editor {
+    [data-clear] {
+        margin-inline-start: auto;
+        width: auto;
+        font-size: var(--font-size-12);
+        color: inherit;
+        background: transparent;
+        border-color: var(--lazopt-form-line);
+    }
+
+    [data-drop]:has([data-scenes]:empty) [data-clear] { display: none; }
+    [data-clear]:hover { background: color-mix(in srgb, var(--lazopt-error) 18%, transparent); }
+    .lazopt-form-scroll { gap: var(--lazopt-space-sm); }
+    .lazopt-scene-field {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--lazopt-space-md);
+        margin-inline: var(--lazopt-space-sm);
+        padding: var(--lazopt-space-xs) var(--lazopt-space-md);
+        border-radius: var(--lazopt-radius-sm);
+        transition: background-color var(--lazopt-motion);
+    }
+    .lazopt-scene-field:last-child { margin-bottom: var(--lazopt-space-xs); }
+    .lazopt-scene-field label { display: flex; align-items: center; gap: var(--lazopt-space-md); cursor: pointer; }
+    .lazopt-scene-field:hover { background: var(--lazopt-form-surface); }
+    .lazopt-scene-field:has([data-enable]:checked) {
+        background: color-mix(in srgb, var(--lazopt-accent) 13%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lazopt-accent) 45%, transparent);
+    }
+    .lazopt-scene-field :disabled { opacity: 0.55; }
+}

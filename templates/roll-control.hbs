@@ -1,0 +1,46 @@
+<form class="standard-form lazopt-form-layout lazopt-tool lazopt-roll-control" autocomplete="off">
+    <div class="lazopt-form-scroll">
+        <p class="lazopt-callout" style="--lazopt-accent: var(--lazopt-warning)">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <strong>{{localize "LAZOPT.Features.rollControl.Caution"}}</strong>
+            {{localize "LAZOPT.Features.rollControl.Warning"}}
+        </p>
+        <section class="lazopt-section">
+            <h3 class="lazopt-heading"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i>{{localize "LAZOPT.Features.rollControl.Next"}}</h3>
+            <div class="lazopt-panel-body">
+                <div class="form-group">
+                    <label for="lazopt-roll-Player">{{localize "LAZOPT.Features.rollControl.Player"}}</label>
+                    <div class="form-fields"><select id="lazopt-roll-Player" name="player" required></select></div>
+                </div>
+                <div class="form-group">
+                    <label for="lazopt-roll-Faces">{{localize "LAZOPT.Features.rollControl.Faces"}}</label>
+                    <div class="form-fields">
+                        <div class="lazopt-dice-picker" role="radiogroup" aria-label="{{localize "LAZOPT.Features.rollControl.Faces"}}"></div>
+                        <input type="number" min="2" value="20" id="lazopt-roll-Faces" name="faces" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="lazopt-roll-Value">{{localize "LAZOPT.Features.rollControl.Value"}}</label>
+                    <div class="form-fields"><input type="number" min="1" value="7" id="lazopt-roll-Value" name="value" required></div>
+                </div>
+                <div class="form-group">
+                    <label for="lazopt-roll-Count">{{localize "LAZOPT.Features.rollControl.Count"}}</label>
+                    <div class="form-fields"><input type="number" min="1" value="1" max="999" id="lazopt-roll-Count" name="count" required></div>
+                </div>
+                <p class="lazopt-callout">{{localize "LAZOPT.Features.rollControl.Help"}}</p>
+            </div>
+        </section>
+        <section class="lazopt-section">
+            <h3 class="lazopt-heading"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>{{localize "LAZOPT.Features.rollControl.Pending"}}</h3>
+            <div class="lazopt-panel-body">
+                <p class="hint">{{localize "LAZOPT.Features.rollControl.Session"}}</p>
+                <div class="lazopt-chips"></div>
+                <div class="lazopt-empty"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.rollControl.Empty"}}</span></div>
+            </div>
+        </section>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="submit" class="lazopt-primary-action"><i class="fa-solid fa-check" aria-hidden="true"></i>{{localize "LAZOPT.Features.rollControl.Assign"}}</button>
+    </footer>
+</form>

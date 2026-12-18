@@ -1,0 +1,100 @@
+<div class="lazopt-wl-body lazopt-form-layout lazopt-tool" data-density="compact">
+    <div class="lazopt-form-scroll">
+        <aside class="lazopt-section lazopt-wl-sidebar" data-tone="automation">
+            <h3 class="lazopt-heading"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.windowLayouts.UI.Presets"}}</span><small class="lazopt-badge">{{presets.length}}</small></h3>
+            <nav class="lazopt-wl-presets" aria-label="{{localize 'LAZOPT.Features.windowLayouts.UI.Presets'}}">
+                {{#each presets}}
+                <button type="button" class="lazopt-wl-preset" data-action="selectPreset" data-preset="{{id}}" aria-pressed="{{selected}}">
+                    <i class="fa-regular fa-window-restore" aria-hidden="true"></i>
+                    <span><strong>{{name}}</strong><small>{{summary}}</small></span>
+                    {{#if selected}}<i class="fa-solid fa-angle-right" aria-hidden="true"></i>{{/if}}
+                </button>
+                {{else}}
+                <p class="lazopt-empty">{{localize "LAZOPT.Features.windowLayouts.UI.NoPresets"}}</p>
+                {{/each}}
+            </nav>
+        </aside>
+
+        <main class="lazopt-wl-main">
+            <header class="lazopt-wl-heading">
+                <div class="lazopt-wl-title">
+                    <h3 class="lazopt-heading"><i class="fa-regular fa-window-restore" aria-hidden="true"></i><span>{{presetName}}</span></h3>
+                    {{#if savedAt}}<p class="lazopt-wl-muted">{{savedAt}}</p>{{/if}}
+                    {{#if sessionMode}}
+                    <p class="lazopt-wl-muted">{{localize "LAZOPT.Features.windowLayouts.UI.SessionMode"}}</p>
+                    {{else if hasPreset}}
+                    <label class="lazopt-choice">
+                        <input type="checkbox" name="restoreOnStartup" {{checked restoreOnStartup}}>
+                        {{localize "LAZOPT.Features.windowLayouts.UI.RestoreOnStartup"}}
+                    </label>
+                    {{/if}}
+                </div>
+                {{#if hasPreset}}
+                <div class="lazopt-wl-edit">
+                    <button type="button" data-action="rename" class="lazopt-wl-icon-button" aria-label="{{localize 'LAZOPT.Features.windowLayouts.UI.Rename'}}" title="{{localize 'LAZOPT.Features.windowLayouts.UI.Rename'}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                    <button type="button" data-action="delete" class="lazopt-wl-icon-button lazopt-wl-danger" aria-label="{{localize 'LAZOPT.Features.windowLayouts.UI.Delete'}}" title="{{localize 'LAZOPT.Features.windowLayouts.UI.Delete'}}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
+                </div>
+                {{/if}}
+            </header>
+            <div class="lazopt-wl-windows">
+                {{#each groups}}
+                <section class="lazopt-section">
+                    <h3 class="lazopt-heading"><i class="{{icon}}" aria-hidden="true"></i><span>{{label}}</span><small class="lazopt-wl-muted">{{subtitle}}</small><small class="lazopt-badge">{{windows.length}}</small></h3>
+                    <ol class="lazopt-wl-list">
+                        {{#each windows}}
+                        <li>
+                            <span class="lazopt-wl-document-icon"><i class="{{icon}}" aria-hidden="true"></i></span>
+                            <div class="lazopt-wl-document"><strong>{{title}}</strong><small class="lazopt-wl-muted">{{kind}}</small>
+                                {{#if missing}}<small class="lazopt-wl-warning"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{localize "LAZOPT.Features.windowLayouts.UI.MonitorMissing"}}</small>{{/if}}
+                            </div>
+                            <div class="lazopt-wl-geometry"><span>{{dimensions}}</span><small class="lazopt-wl-muted">{{coordinates}}</small></div>
+                        </li>
+                        {{/each}}
+                    </ol>
+                </section>
+                {{else}}
+                <div class="lazopt-empty">
+                    <i class="fa-regular fa-window-restore" aria-hidden="true"></i>
+                    <span>{{localize "LAZOPT.Features.windowLayouts.UI.Empty"}}</span>
+                </div>
+                {{/each}}
+            </div>
+            <section class="lazopt-section" data-tone="gold">
+                <h3 class="lazopt-heading"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.windowLayouts.UI.Capture"}}</span></h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-wl-options">
+                        <label class="lazopt-choice"><input type="checkbox" name="external" {{checked external}}><i class="fa-solid fa-display" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.windowLayouts.UI.External"}}</span></label>
+                        <label class="lazopt-choice"><input type="checkbox" name="internal" {{checked internal}}><i class="fa-regular fa-window-maximize" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.windowLayouts.UI.Internal"}}</span></label>
+                    </div>
+                    <p class="lazopt-wl-muted" data-capture-hint role="status">{{localize "LAZOPT.Features.windowLayouts.UI.CaptureHint"}}</p>
+                    <div class="lazopt-form-actions">
+                        <button type="button" data-action="overwrite" {{#unless hasPreset}}disabled{{/unless}}><i class="fa-regular fa-floppy-disk" aria-hidden="true"></i>{{localize "LAZOPT.Features.windowLayouts.UI.Overwrite"}}</button>
+                        <button type="button" data-action="save" class="lazopt-wrap-button"><i class="fa-solid fa-plus" aria-hidden="true"></i>{{localize "LAZOPT.Features.windowLayouts.UI.New"}}</button>
+                    </div>
+                </div>
+            </section>
+            <div class="lazopt-wl-options lazopt-auxiliary">
+                <span class="lazopt-wl-muted"><i class="fa-solid fa-display" aria-hidden="true"></i> {{screens}}</span>
+                <button type="button" class="lazopt-wrap-button" data-action="screens">{{localize "LAZOPT.Features.windowLayouts.UI.DetectScreens"}}</button>
+            </div>
+            {{#if canForget}}
+            <button type="button" class="lazopt-wrap-button lazopt-wl-danger" data-action="forgetSession">{{localize "LAZOPT.Features.windowLayouts.UI.ForgetSession"}}</button>
+            {{/if}}
+            <details class="lazopt-auxiliary" data-external-tools {{#if toolsOpen}}open{{/if}}>
+                <summary>{{localize "LAZOPT.Features.windowLayouts.UI.Tools"}}</summary>
+                <div class="lazopt-wl-options">
+                    <button type="button" class="lazopt-wrap-button" data-action="raise"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>{{localize "LAZOPT.Features.windowLayouts.UI.Raise"}}</button>
+                    <button type="button" data-action="closeExternal" class="lazopt-wrap-button lazopt-wl-danger"><i class="fa-solid fa-xmark" aria-hidden="true"></i>{{localize "LAZOPT.Features.windowLayouts.UI.CloseExternal"}}</button>
+                </div>
+            </details>
+            <details class="lazopt-auxiliary">
+                <summary>{{localize "LAZOPT.Features.windowLayouts.UI.Help"}}</summary>
+                <p>{{localize "LAZOPT.Features.windowLayouts.UI.Hint"}}</p>
+            </details>
+        </main>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="button" data-action="restore" class="lazopt-primary-action" {{#unless windows.length}}disabled{{/unless}}><i class="fa-solid fa-window-restore" aria-hidden="true"></i>{{localize "LAZOPT.Features.windowLayouts.UI.Restore"}}</button>
+    </footer>
+</div>

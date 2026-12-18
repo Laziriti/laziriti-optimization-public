@@ -1,0 +1,791 @@
+/* ---------- Scene Archive (холодный архив сцен) ---------- */
+
+/*
+ * Цвета строятся от --color-text-primary окна через color-mix(), поэтому
+ * одинаково читаются в тёмной и светлой темах Foundry. backdrop-filter не
+ * используется намеренно: в модуле есть режим «без размытия» для слабых ПК.
+ */
+
+.lazopt-sa-app,
+.lazopt-sa {
+    --lazopt-sa-text: var(--color-text-primary, #ddd);
+    --lazopt-sa-accent: var(--color-border-highlight, #7b68ee);
+    --lazopt-sa-accent-dim: color-mix(in srgb, var(--lazopt-sa-accent) 16%, transparent);
+    --lazopt-sa-accent-mid: color-mix(in srgb, var(--lazopt-sa-accent) 38%, transparent);
+    --lazopt-sa-ok: var(--color-level-success, var(--color-level-info));
+    --lazopt-sa-warn: var(--color-level-warning);
+    --lazopt-sa-err: var(--color-level-error);
+    --lazopt-sa-surface: color-mix(in srgb, var(--lazopt-sa-text) 5%, transparent);
+    --lazopt-sa-raised: color-mix(in srgb, var(--lazopt-sa-text) 9%, transparent);
+    --lazopt-sa-hover: color-mix(in srgb, var(--lazopt-sa-text) 13%, transparent);
+    --lazopt-sa-deep: rgba(0, 0, 0, .32);
+    --lazopt-sa-border: color-mix(in srgb, var(--lazopt-sa-text) 16%, transparent);
+    --lazopt-sa-muted: color-mix(in srgb, var(--lazopt-sa-text) 60%, transparent);
+    --lazopt-sa-r-sm: 4px;
+    --lazopt-sa-r-md: 6px;
+    --lazopt-sa-r-lg: 10px;
+    --lazopt-sa-t: .12s ease;
+}
+
+.lazopt-sa-app *,
+.lazopt-sa-app *::before,
+.lazopt-sa-app *::after,
+.lazopt-sa *,
+.lazopt-sa *::before,
+.lazopt-sa *::after { box-sizing: border-box; }
+
+.lazopt-sa-app ::-webkit-scrollbar,
+.lazopt-sa ::-webkit-scrollbar { width: 8px; height: 8px; }
+.lazopt-sa-app ::-webkit-scrollbar-track,
+.lazopt-sa ::-webkit-scrollbar-track { background: transparent; }
+.lazopt-sa-app ::-webkit-scrollbar-thumb,
+.lazopt-sa ::-webkit-scrollbar-thumb { background: var(--lazopt-sa-border); border-radius: 4px; }
+.lazopt-sa-app ::-webkit-scrollbar-thumb:hover,
+.lazopt-sa ::-webkit-scrollbar-thumb:hover { background: var(--lazopt-sa-accent-mid); }
+
+/* ==========================================================
+   Общие элементы (окно архива и диалоги)
+   ========================================================== */
+
+.lazopt-sa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 14px;
+    margin: 0;
+    border: 1px solid var(--lazopt-sa-border);
+    border-radius: var(--lazopt-sa-r-md);
+    background: var(--lazopt-sa-raised);
+    color: var(--lazopt-sa-text);
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--lazopt-sa-t), border-color var(--lazopt-sa-t);
+}
+.lazopt-sa-btn:hover { background: var(--lazopt-sa-hover); border-color: var(--lazopt-sa-accent); }
+.lazopt-sa-btn.primary { background: var(--lazopt-action, var(--lazopt-sa-accent)); border-color: var(--lazopt-action, var(--lazopt-sa-accent)); color: #fff; font-weight: 600; }
+.lazopt-sa-btn.primary:hover { filter: brightness(1.12); }
+.lazopt-sa-btn.active { border-color: var(--lazopt-sa-accent); background: var(--lazopt-sa-accent-dim); }
+.lazopt-sa-btn.sm { min-height: 24px; padding: 2px 8px; font-size: 12px; }
+.lazopt-sa-btn[disabled] { opacity: .45; pointer-events: none; }
+
+.lazopt-sa-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: var(--lazopt-sa-r-sm);
+    background: transparent;
+    color: var(--lazopt-sa-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background var(--lazopt-sa-t), color var(--lazopt-sa-t);
+}
+.lazopt-sa-icon-btn:hover { background: var(--lazopt-sa-hover); color: var(--lazopt-sa-text); }
+.lazopt-sa-icon-btn.solid { background: rgba(0, 0, 0, .72); color: #fff; }
+.lazopt-sa-icon-btn.solid:hover { background: var(--lazopt-sa-accent); }
+
+.lazopt-sa-link {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    color: var(--lazopt-sa-accent);
+    font-size: 12px;
+    cursor: pointer;
+}
+.lazopt-sa-link:hover { text-decoration: underline; }
+
+.lazopt-sa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: var(--lazopt-sa-raised);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.lazopt-sa-badge.accent { background: var(--lazopt-sa-accent-mid); }
+.lazopt-sa-badge.ok { border-inline-start: 3px solid var(--lazopt-sa-ok); background: color-mix(in srgb, var(--lazopt-sa-ok) 24%, transparent); color: var(--lazopt-sa-text); }
+.lazopt-sa-badge.warn { border-inline-start: 3px solid var(--lazopt-sa-warn); background: color-mix(in srgb, var(--lazopt-sa-warn) 24%, transparent); color: var(--lazopt-sa-text); }
+
+/* Поля ввода */
+.lazopt-sa-app input[type="search"],
+.lazopt-sa input[type="text"],
+.lazopt-sa input[type="number"] {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--lazopt-sa-border);
+    border-radius: var(--lazopt-sa-r-md);
+    background-color: var(--lazopt-sa-raised);
+    color: var(--lazopt-sa-text);
+    font-size: 13px;
+    transition: border-color var(--lazopt-sa-t);
+}
+.lazopt-sa-app input:focus-visible,
+.lazopt-sa input:focus-visible { outline: none; border-color: var(--lazopt-sa-accent); }
+
+/* Системный крестик поиска не нужен: у поля есть собственный. */
+.lazopt-sa-app input[type="search"]::-webkit-search-cancel-button,
+.lazopt-sa-app input[type="search"]::-webkit-search-decoration { display: none; -webkit-appearance: none; }
+
+/* ---------- Выпадающий список ---------- */
+
+.lazopt-sa-select {
+    --lazopt-sa-field: var(--input-background-color, var(--color-bg-option, var(--color-bg-btn, Field)));
+    --lazopt-sa-field-text: var(--input-text-color, var(--color-text-primary, FieldText));
+    position: relative;
+    min-width: 150px;
+}
+
+.lazopt-sa-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--lazopt-sa-border);
+    border-radius: var(--lazopt-sa-r-md);
+    background: var(--lazopt-sa-field);
+    color: var(--lazopt-sa-field-text);
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color var(--lazopt-sa-t);
+}
+.lazopt-sa-select-trigger:hover,
+.lazopt-sa-select-trigger:focus-visible,
+.lazopt-sa-select.open .lazopt-sa-select-trigger { outline: none; border-color: var(--lazopt-sa-accent); }
+.lazopt-sa-select-trigger .text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lazopt-sa-select-trigger .icon { flex: none; font-size: 10px; opacity: .6; transition: transform .15s; }
+.lazopt-sa-select.open .lazopt-sa-select-trigger .icon { transform: rotate(180deg); }
+
+.lazopt-sa-select-dropdown {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    z-index: 50;
+    display: none;
+    width: max-content;
+    min-width: 100%;
+    max-width: 360px;
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid var(--lazopt-sa-accent);
+    border-radius: var(--lazopt-sa-r-md);
+    background: var(--lazopt-sa-field);
+    color: var(--lazopt-sa-field-text);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+    isolation: isolate;
+}
+.lazopt-sa-select[data-placement="up"] .lazopt-sa-select-dropdown { top: auto; bottom: calc(100% + 2px); }
+.lazopt-sa-select.open .lazopt-sa-select-dropdown { display: block; }
+
+.lazopt-sa-select-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.lazopt-sa-select-option:hover,
+.lazopt-sa-select-option.highlighted { background: var(--lazopt-sa-accent-dim); }
+.lazopt-sa-select-option.selected { font-weight: 700; background: var(--lazopt-sa-accent-dim); }
+.lazopt-sa-select-option.selected::after { content: "✓"; margin-left: auto; padding-left: 16px; color: var(--lazopt-sa-accent); }
+.lazopt-sa-select-option[hidden] { display: none; }
+
+.lazopt-sa-select-search { position: sticky; top: 0; padding: 6px; background: var(--lazopt-sa-field); border-bottom: 1px solid var(--lazopt-sa-border); }
+.lazopt-sa-select-search input { width: 100%; height: 28px; min-height: 28px; font-size: 12px; }
+
+/* ==========================================================
+   Окно архива
+   ========================================================== */
+
+.lazopt-sa-app .window-content { padding: 0; overflow: hidden; container: lazopt-scene-archive / inline-size; }
+.lazopt-sa-app [data-application-part="body"] { flex: 1 1 auto; min-height: 0; height: 100%; }
+
+.lazopt-sa-shell.lazopt-tool {
+    --lazopt-sa-accent: var(--lazopt-brand);
+    --lazopt-sa-accent-dim: color-mix(in srgb, var(--lazopt-sa-accent) var(--lazopt-tint), transparent);
+    --lazopt-sa-accent-mid: color-mix(in srgb, var(--lazopt-sa-accent) 55%, transparent);
+    --lazopt-sa-ok: var(--lazopt-success);
+    --lazopt-sa-warn: var(--lazopt-warning);
+    --lazopt-sa-err: var(--lazopt-error);
+    --lazopt-sa-muted: var(--color-text-secondary);
+    --lazopt-sa-surface: var(--lazopt-form-surface);
+    --lazopt-sa-border: var(--lazopt-form-line);
+    --lazopt-sa-t: var(--lazopt-motion) ease;
+    --lazopt-sa-r-sm: var(--lazopt-radius-sm);
+    --lazopt-sa-r-md: var(--lazopt-radius);
+    --lazopt-sa-r-lg: var(--lazopt-radius);
+    padding: var(--lazopt-space-lg);
+    grid-template-rows: minmax(0, 1fr);
+    position: relative;
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+    color: var(--lazopt-sa-text);
+    outline: none;
+}
+
+.lazopt-sa-app [hidden] { display: none !important; }
+
+/* ---------- Левая колонка ---------- */
+
+.lazopt-sa-rail {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: var(--lazopt-space-md);
+    min-width: 0;
+}
+
+.lazopt-sa-rail-archives { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; max-height: 40%; }
+.lazopt-sa-rail-filters { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; border-top: 1px solid var(--lazopt-sa-border); }
+
+.lazopt-sa-rail-head h3 { flex: 1; margin: 0; border: none; font: inherit; color: inherit; }
+.lazopt-sa-rail-tools { display: flex; gap: var(--lazopt-space-xs); }
+.lazopt-sa-switch { display: none; }
+
+.lazopt-sa-archives { display: flex; flex-direction: column; gap: 2px; padding: 2px 6px 8px; overflow-y: auto; }
+.lazopt-sa-archives > * { flex: none; }
+
+.lazopt-sa-archive {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 3px;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 8px 10px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    border-radius: var(--lazopt-sa-r-md);
+    background: transparent;
+    color: var(--lazopt-sa-text);
+    text-align: left;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color var(--lazopt-sa-t);
+}
+.lazopt-sa-archive:hover { background: var(--lazopt-sa-raised); }
+/* В Foundry button.active получает оранжевое свечение даже без фокуса. */
+.lazopt-sa-archive.active:not(:focus-visible) { outline: none; box-shadow: none; }
+.lazopt-sa-archive.active { background: var(--lazopt-sa-accent-dim); border-left-color: var(--lazopt-sa-accent); }
+.lazopt-sa-archive .title { font-size: 13px; font-weight: 700; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; white-space: normal; }
+.lazopt-sa-archive .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--lazopt-sa-muted); }
+.lazopt-sa-archive .meta.sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+
+/* ---------- Дерево папок ---------- */
+
+.lazopt-sa-tree { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 2px 6px 6px; }
+
+.lazopt-sa-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 4px 0 min(32%, calc(4px + var(--depth, 0) * 14px));
+    border-left: 3px solid transparent;
+    border-radius: var(--lazopt-sa-r-sm);
+    font-size: 13px;
+    cursor: pointer;
+}
+.lazopt-sa-tree-row:hover { background: var(--lazopt-sa-raised); }
+.lazopt-sa-tree-row.active { background: var(--lazopt-sa-accent-dim); border-left-color: var(--lazopt-sa-accent); font-weight: 600; }
+.lazopt-sa-tree-row > i { flex: none; width: 14px; text-align: center; font-size: 12px; color: var(--lazopt-sa-muted); }
+.lazopt-sa-tree-row.active > i { color: var(--lazopt-sa-accent); }
+.lazopt-sa-tree-row button.name { display: block; border: none; padding: 0; height: 100%; text-align: start; color: inherit; font: inherit; background: none; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lazopt-sa-tree-row .count { flex: none; font-size: 11px; color: var(--lazopt-sa-muted); }
+.lazopt-sa-tree-row .caret,
+.lazopt-sa-tree-row .caret-space { flex: none; width: 16px; height: 16px; }
+.lazopt-sa-tree-row .caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    color: var(--lazopt-sa-muted);
+    font-size: 9px;
+    cursor: pointer;
+}
+.lazopt-sa-tree-row .caret i { transition: transform var(--lazopt-sa-t); }
+.lazopt-sa-tree-row .caret.open i { transform: rotate(90deg); }
+.lazopt-sa-tree-row .row-import {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--lazopt-accent);
+    font-size: var(--font-size-12);
+}
+@media (hover: hover) {
+    .lazopt-sa-tree-row:not(:hover, :focus-within) .row-import { opacity: 0; }
+}
+
+/* ---------- Паки ---------- */
+
+.lazopt-sa-packs { flex: none; max-height: 50%; overflow: auto; border-top: 1px solid var(--lazopt-sa-border); }
+.lazopt-sa-packs[open] summary > i:last-child { transform: rotate(90deg); }
+.lazopt-sa-packs-tools { display: flex; gap: var(--lazopt-space-lg); padding-inline: var(--lazopt-space-lg); }
+.lazopt-sa-packs-list { display: grid; gap: var(--lazopt-space-xs); padding: var(--lazopt-space-sm); grid-template-columns: minmax(0,1fr); }
+.lazopt-sa-packs-list .lazopt-choice { --lazopt-accent: var(--lazopt-brand); }
+.lazopt-sa-packs-list .name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lazopt-sa-packs-list .count { flex: none; font-size: 11px; color: var(--lazopt-sa-muted); }
+
+/* ---------- Основная область ---------- */
+
+.lazopt-sa-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; container: lazopt-archive-browser / inline-size; }
+
+.lazopt-sa-placeholder {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    color: var(--lazopt-sa-muted);
+}
+.lazopt-sa-placeholder > i { font-size: 44px; opacity: .6; }
+.lazopt-sa-placeholder.error > i { color: var(--lazopt-sa-err); opacity: 1; }
+.lazopt-sa-placeholder p { margin: 0; font-size: 15px; }
+.lazopt-sa-placeholder p.sub { max-width: 420px; font-size: 12px; }
+
+.lazopt-sa-browser { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+
+/* Панель инструментов */
+.lazopt-sa-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lazopt-space-md);
+    padding: var(--lazopt-space-lg);
+    background: linear-gradient(105deg, var(--lazopt-sa-accent-dim), transparent);
+    border-bottom: 1px solid var(--lazopt-sa-border);
+}
+
+.lazopt-sa-search { position: relative; flex: 1 1 240px; min-width: 0; }
+.lazopt-sa-search > i { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); font-size: 12px; color: var(--lazopt-sa-muted); pointer-events: none; }
+.lazopt-sa-app .lazopt-sa-search input[type="search"] { width: 100%; padding-left: 32px; padding-right: 32px; }
+.lazopt-sa-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--lazopt-sa-hover);
+    color: var(--lazopt-sa-muted);
+    font-size: 10px;
+    cursor: pointer;
+}
+.lazopt-sa-search.has-value .lazopt-sa-search-clear { display: inline-flex; align-items: center; justify-content: center; }
+.lazopt-sa-search-clear:hover { background: var(--lazopt-action); color: #fff; }
+
+.lazopt-sa-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.lazopt-sa-toggle input { margin: 0; }
+
+.lazopt-sa-seg { display: inline-flex; border: 1px solid var(--lazopt-sa-border); border-radius: var(--lazopt-sa-r-md); overflow: hidden; }
+.lazopt-sa-seg button {
+    width: 34px;
+    height: 30px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--lazopt-sa-muted);
+    cursor: pointer;
+}
+.lazopt-sa-seg button + button { border-left: 1px solid var(--lazopt-sa-border); }
+.lazopt-sa-seg button:hover { background: var(--lazopt-sa-hover); color: var(--lazopt-sa-text); }
+.lazopt-sa-seg button.active { background: var(--lazopt-action); color: #fff; }
+
+.lazopt-sa-size { width: 90px; accent-color: var(--lazopt-sa-accent); }
+
+/* Строка состояния */
+.lazopt-sa-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+.lazopt-sa-status-info { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.lazopt-sa-status-info .dim { color: var(--lazopt-sa-muted); }
+.lazopt-sa-status-tools { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.lazopt-sa-crumb { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--lazopt-sa-accent); }
+
+/* Прокручиваемая область */
+.lazopt-sa-scroll.lazopt-form-scroll {
+    display: block;
+    --lazopt-sa-cols: 4;
+    --lazopt-sa-card-h: 200px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding: 4px 12px 14px;
+    outline: none;
+}
+
+/* Высота задаётся из JS; внутри живёт только видимая часть, сдвинутая transform'ом. */
+.lazopt-sa-viewport { position: relative; }
+.lazopt-sa-grid,
+.lazopt-sa-list { position: absolute; top: 0; left: 0; right: 0; }
+
+.lazopt-sa-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--lazopt-sa-cols), minmax(0, 1fr));
+    gap: 12px;
+    align-content: start;
+}
+
+.lazopt-sa-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: var(--lazopt-space-xl);
+    color: var(--lazopt-sa-muted);
+}
+.lazopt-sa-empty i { font-size: 32px; opacity: .6; }
+.lazopt-sa-empty p { margin: 0; font-size: 14px; }
+
+/* ---------- Карточка ---------- */
+
+.lazopt-sa-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--lazopt-sa-border);
+    border-radius: var(--lazopt-sa-r-lg);
+    background: var(--lazopt-sa-surface);
+    cursor: pointer;
+    height: var(--lazopt-sa-card-h);
+    transition: border-color var(--lazopt-sa-t), box-shadow var(--lazopt-sa-t);
+}
+.lazopt-sa-card:hover { border-color: var(--lazopt-sa-accent-mid); background: var(--lazopt-sa-raised); }
+.lazopt-sa-card.selected { border-color: var(--lazopt-sa-accent); box-shadow: 0 0 0 2px var(--lazopt-sa-accent); background: var(--lazopt-sa-accent-dim); }
+
+.lazopt-sa-card .thumb {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--lazopt-sa-deep);
+}
+.lazopt-sa-card .thumb img { width: 100%; height: 100%; object-fit: contain; }
+.lazopt-sa-card .thumb img.broken { visibility: hidden; }
+.lazopt-sa-card .thumb .placeholder { font-size: 30px; color: var(--lazopt-sa-muted); }
+.lazopt-sa-card .dims {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .7);
+    color: #ddd;
+    font-size: 10px;
+}
+.lazopt-sa-card .card-actions {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity var(--lazopt-sa-t);
+}
+.lazopt-sa-card:is(:hover, :focus-within) .card-actions { opacity: 1; }
+.lazopt-sa-card .body { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; padding: 7px 9px 8px; }
+.lazopt-sa-card .title { font-size: 13px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lazopt-sa-card .sub { font-size: 11px; color: var(--lazopt-sa-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Отметка выбора: пустой круг при наведении, заполненный у выбранных */
+button.lazopt-sa-check {
+    padding: 0;
+    min-height: 0;
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(255, 255, 255, .85);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .45);
+    color: transparent;
+    font-size: 11px;
+    opacity: 0;
+    transition: opacity var(--lazopt-sa-t), background var(--lazopt-sa-t);
+}
+.lazopt-sa-card:is(:hover, :focus-within) .lazopt-sa-check { opacity: 1; }
+.lazopt-sa-card.selected .lazopt-sa-check { opacity: 1; background: var(--lazopt-action, var(--lazopt-sa-accent)); border-color: var(--lazopt-action, var(--lazopt-sa-accent)); color: #fff; }
+
+/* «Уже в мире» */
+.lazopt-sa-world {
+    display: none;
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #206841;
+    color: #fff;
+    font-size: 12px;
+}
+.lazopt-sa-card.inworld .lazopt-sa-world,
+.lazopt-sa-line.inworld .lazopt-sa-world { display: inline-flex; }
+.lazopt-sa-world.inline { position: static; width: 18px; height: 18px; margin-left: 6px; font-size: 10px; vertical-align: middle; }
+
+/* ---------- Список ---------- */
+
+.lazopt-sa-list { display: flex; flex-direction: column; gap: 1px; }
+
+.lazopt-sa-line {
+    display: grid;
+    grid-template-columns: 22px 64px minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr) 84px 60px;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 8px;
+    border-radius: var(--lazopt-sa-r-sm);
+    font-size: 12px;
+    cursor: pointer;
+    height: 48px;
+}
+.lazopt-sa-line:nth-child(odd) { background: var(--lazopt-sa-surface); }
+.lazopt-sa-line:hover { background: var(--lazopt-sa-raised); }
+.lazopt-sa-line.selected { background: var(--lazopt-sa-accent-dim); box-shadow: inset 3px 0 0 var(--lazopt-sa-accent); }
+.lazopt-sa-line .lazopt-sa-check { position: static; opacity: 1; border-color: var(--lazopt-sa-border); background: transparent; }
+.lazopt-sa-line.selected .lazopt-sa-check { background: var(--lazopt-action, var(--lazopt-sa-accent)); border-color: var(--lazopt-action, var(--lazopt-sa-accent)); color: #fff; }
+.lazopt-sa-line .thumb { display: flex; align-items: center; justify-content: center; width: 64px; height: 40px; overflow: hidden; border-radius: var(--lazopt-sa-r-sm); background: var(--lazopt-sa-deep); }
+.lazopt-sa-line .thumb img { width: 100%; height: 100%; object-fit: contain; }
+.lazopt-sa-line .thumb img.broken { visibility: hidden; }
+.lazopt-sa-line .title { font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lazopt-sa-line .folder,
+.lazopt-sa-line .pack { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lazopt-sa-muted); }
+.lazopt-sa-line .folder { color: var(--lazopt-sa-accent); }
+.lazopt-sa-line .dims { color: var(--lazopt-sa-muted); }
+.lazopt-sa-line .row-actions { display: flex; justify-content: flex-end; gap: 2px; opacity: 0; transition: opacity var(--lazopt-sa-t); }
+.lazopt-sa-line:is(:hover, :focus-within) .row-actions { opacity: 1; }
+
+/* ---------- Нижняя панель действий ---------- */
+
+.lazopt-sa-actionbar {
+    padding: var(--lazopt-space-lg);
+    background: var(--lazopt-sa-surface);
+}
+.lazopt-sa-action-options { display: flex; flex-wrap: wrap; gap: var(--lazopt-space-md); flex: 1 1 21rem; min-width: 0; }
+.lazopt-sa-field { display: grid; gap: var(--lazopt-space-xs); flex: 1 1 8rem; min-width: 0; font-size: var(--font-size-12); }
+.lazopt-sa-field .lazopt-sa-select { min-width: 0; }
+.lazopt-sa-actionbar .lazopt-form-status { overflow-wrap: anywhere; }
+.lazopt-sa-shell.importing :is(.lazopt-sa-action-options, .lazopt-sa-status-tools) { opacity: .55; }
+.lazopt-sa-shell.importing .lazopt-status-line p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lazopt-sa-actionbar .lazopt-sa-select-dropdown { max-width: 100%; width: 100%; }
+.lazopt-sa-shell .lazopt-sa-select-option { white-space: normal; overflow-wrap: anywhere; }
+.lazopt-sa-shell .lazopt-sa-select-trigger .icon { transition-duration: var(--lazopt-motion); }
+.lazopt-sa-shell .lazopt-sa-select-trigger:focus-visible { outline: 2px solid var(--lazopt-accent); }
+
+/* ---------- Просмотр ---------- */
+
+.lazopt-sa-lightbox { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; }
+.lazopt-sa-lightbox-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .78); }
+
+.lazopt-sa-lightbox-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(94%, 1400px);
+    height: 94%;
+    overflow: hidden;
+    border: 1px solid var(--lazopt-sa-border);
+    border-radius: var(--lazopt-sa-r-lg);
+    background: light-dark(#f1eee5, #1c1c24);
+
+}
+
+.lazopt-sa-lightbox-media { position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--lazopt-sa-deep); }
+.lazopt-sa-lightbox-media img,
+.lazopt-sa-lightbox-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lazopt-sa-lightbox-media img.low { opacity: .8; }
+.lazopt-sa-lightbox-media img.full { opacity: 0; transition: opacity var(--lazopt-sa-t); }
+.lazopt-sa-lightbox-media img.full.loaded { opacity: 1; }
+.lazopt-sa-lightbox-media img.broken { display: none; }
+.lazopt-sa-lightbox-media .placeholder { font-size: 64px; color: var(--lazopt-sa-muted); }
+
+.lazopt-sa-lightbox-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--lazopt-sa-border); }
+.lazopt-sa-lightbox-info { min-width: 0; overflow-wrap: anywhere; max-height: 7rem; overflow: auto; }
+.lazopt-sa-lightbox-info h3 { margin: 0 0 4px; border: none; font-size: 16px; }
+.lazopt-sa-lightbox-info .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--lazopt-sa-muted); }
+.lazopt-sa-lightbox-info .meta .dim { opacity: .8; }
+.lazopt-sa-lightbox-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.lazopt-sa-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 64px;
+    padding: 0;
+    margin: 0;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: var(--lazopt-sa-r-md);
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.lazopt-sa-lightbox-nav:hover { background: var(--lazopt-sa-accent); }
+.lazopt-sa-lightbox-nav.prev { left: 10px; }
+.lazopt-sa-lightbox-nav.next { right: 10px; }
+
+@container lazopt-scene-archive (width < 62rem) {
+    .lazopt-sa-shell.lazopt-tool { grid-template-columns: min(240px, 33%) minmax(0, 1fr); }
+}
+
+@container lazopt-scene-archive (width < 45rem) {
+    .lazopt-sa-shell.lazopt-tool { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .lazopt-sa-switch { display: flex; }
+    .lazopt-sa-shell:not(.show-navigation) .lazopt-sa-rail,
+    .lazopt-sa-shell.show-navigation .lazopt-sa-main { display: none; }
+    .lazopt-sa-rail:has([data-filters][hidden]) .lazopt-sa-rail-archives { max-height: 100%; }
+}
+@media (hover: none) {
+    .lazopt-sa-card .card-actions, .lazopt-sa-line .row-actions { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lazopt-sa-placeholder .fa-spin { animation: none; }
+}
+
+@container lazopt-archive-browser (width < 36rem) {
+    .lazopt-sa-line { grid-template-columns: 22px 48px minmax(0, 1fr) 64px 56px; gap: 6px; }
+    .lazopt-sa-line .thumb { width: 100%; }
+    .lazopt-sa-line :is(.folder, .pack) { display: none; }
+}
+
+@container lazopt-archive-browser (width < 28rem) {
+    .lazopt-sa-line { grid-template-columns: 20px 40px minmax(0, 1fr) 56px; }
+    .lazopt-sa-line .dims { display: none; }
+    .lazopt-sa-line .row-actions { opacity: 1; }
+    .lazopt-sa-toolbar,
+    .lazopt-sa-status,
+    .lazopt-sa-actionbar { gap: 5px; padding: 5px 8px; }
+
+    .lazopt-sa-search { flex-basis: 100%; }
+    .lazopt-sa-toolbar > .lazopt-sa-slot { flex: 1 1 7rem; min-width: 0; }
+    .lazopt-sa-toolbar .lazopt-sa-select { min-width: 0; }
+    .lazopt-sa-size { width: 3rem; margin-inline: 0; }
+    .lazopt-sa-toggle { white-space: normal; }
+    .lazopt-sa-toggle input { flex: none; }
+
+    .lazopt-sa-action-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        flex-basis: 100%;
+        gap: 5px;
+    }
+
+    .lazopt-sa-field { flex-direction: column; align-items: stretch; }
+    .lazopt-sa-field .lazopt-sa-select { min-width: 0; }
+    .lazopt-sa-select-trigger { min-width: 0; max-width: 100%; }
+    .lazopt-sa-field:last-child .lazopt-sa-select-dropdown { inset-inline: auto 0; }
+    .lazopt-sa-toolbar .lazopt-sa-select-dropdown { max-width: 100%; }
+    .lazopt-sa-actionbar .lazopt-form-status { flex-basis: 100%; }
+}
+
+/* ==========================================================
+   Диалоги (экспорт, прогресс, сообщения)
+   ========================================================== */
+
+.lazopt-archive-export {
+    overflow-wrap: anywhere;
+    .lazopt-export-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lazopt-space-sm) var(--lazopt-space-lg);
+        font-variant-numeric: tabular-nums;
+    }
+    .lazopt-export-stats:empty, [data-current]:empty { display: none; }
+    .lazopt-form-status li, code { user-select: text; white-space: pre-wrap; }
+    .lazopt-form-scroll { max-height: min(70dvh, 100dvh - 12rem); }
+    .lazopt-export-source { overflow: visible; }
+    .lazopt-export-module {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        gap: var(--lazopt-space-xs);
+        --lazopt-sa-t: var(--lazopt-motion) ease;
+        --lazopt-sa-accent: var(--lazopt-accent);
+    }
+    .lazopt-sa-select-dropdown { max-width: 100%; }
+    .lazopt-sa-select-option { white-space: normal; overflow-wrap: anywhere; }
+    .lazopt-sa-select-trigger .icon { transition-duration: var(--lazopt-motion); }
+    .lazopt-export-tools, .lazopt-export-fields {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lazopt-space-sm);
+    }
+    .lazopt-export-tools button { width: auto; }
+    .lazopt-export-fields label {
+        display: grid;
+        gap: var(--lazopt-space-xs);
+        min-width: 0;
+        flex: 1 1 10rem;
+    }
+    .lazopt-export-fields label:first-child { flex: 3 1 15rem; }
+    .lazopt-sa-export-packs {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--lazopt-space-xs);
+        max-height: min(30dvh, 16rem);
+        overflow: auto;
+        padding: var(--lazopt-space-xs);
+    }
+    .lazopt-choice span { flex: 1; overflow-wrap: anywhere; }
+    .lazopt-choice span small { display: block; color: var(--color-text-secondary); }
+}

@@ -1,0 +1,201 @@
+#hotbar #hotbar-controls-left:has(> .lazopt-hm-open) {
+    display: grid;
+    grid-template-rows: repeat(2, max-content);
+    grid-auto-flow: column;
+    align-content: space-evenly;
+}
+
+#hotbar #hotbar-controls-left > .lazopt-hm-open {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+}
+
+#hotbar .lazopt-hm-open:focus-visible {
+    outline: 2px solid var(--button-hover-text-color);
+    outline-offset: 2px;
+}
+
+.lazopt-hm {
+    min-width: min(23rem, 94vw);
+
+    .window-content {
+        overflow: hidden;
+        max-height: calc(100dvh - 5rem);
+    }
+
+    .lazopt-hm-body {
+        flex: 1 1 auto;
+        container-type: inline-size;
+    }
+
+    .lazopt-hm-toolbar {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--lazopt-space-md);
+    }
+
+    .lazopt-hm-toolbar label,
+    .lazopt-hm-permission span { font-weight: 600; }
+    .lazopt-hm-toolbar select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+
+    .lazopt-hm-pages {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--lazopt-space-xs);
+    }
+
+    .lazopt-hm-pages button {
+        gap: var(--lazopt-space-sm);
+        min-width: 0;
+        padding-inline: 0.4rem;
+        font-weight: 650;
+    }
+
+    .lazopt-hm-pages small { font-variant-numeric: tabular-nums; }
+
+    .lazopt-hm-pages [aria-pressed="true"] {
+        border-color: var(--lazopt-accent);
+        box-shadow: inset 0 -2px var(--lazopt-accent);
+        background: color-mix(in srgb, var(--lazopt-accent) var(--lazopt-tint), transparent);
+    }
+
+    .lazopt-hm-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--lazopt-space-sm);
+    }
+
+    .lazopt-hm-slot { position: relative; min-width: 0; }
+
+    .lazopt-hm-slot-main {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.95rem minmax(0, 1fr);
+        align-content: center;
+        align-items: center;
+        width: 100%;
+        height: 3.5rem;
+        min-width: 0;
+        gap: var(--lazopt-space-sm);
+        padding: 0.9rem 0.35rem 0.25rem;
+        border: 1px solid var(--lazopt-form-line);
+        border-radius: var(--lazopt-radius);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        text-align: left;
+        white-space: normal;
+        transition: background-color var(--lazopt-motion), border-color var(--lazopt-motion);
+    }
+
+    [data-state="empty"] > .lazopt-hm-slot-main {
+        border-style: dashed;
+        background: transparent;
+        color: var(--color-text-secondary);
+    }
+
+    [data-state="broken"] > .lazopt-hm-slot-main { border-color: var(--lazopt-error); }
+    .lazopt-hm-slot-main[draggable="true"] { cursor: grab; }
+
+    .lazopt-hm-drop > .lazopt-hm-slot-main {
+        outline: 2px solid var(--lazopt-accent);
+        background: color-mix(in srgb, var(--lazopt-accent) 20%, transparent);
+    }
+
+    .lazopt-hm-key {
+        position: absolute;
+        inset: 0.13rem auto auto 0.2rem;
+        z-index: 1;
+        padding: 0 0.22rem;
+        border-radius: 0.2rem;
+        background: light-dark(#f4efe6, #292634);
+        color: var(--color-text-primary);
+        font-size: 0.65rem;
+        font-weight: 700;
+        line-height: 1.1rem;
+        pointer-events: none;
+    }
+
+    .lazopt-hm-slot-main img {
+        width: 1.95rem;
+        height: 1.95rem;
+        border-radius: var(--lazopt-radius-sm);
+        object-fit: cover;
+    }
+
+    .lazopt-hm-slot-icon { justify-self: center; }
+    [data-state="broken"] .lazopt-hm-slot-icon { color: var(--lazopt-error); }
+
+    .lazopt-hm-slot-name {
+        display: -webkit-box;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        font-size: 0.78rem;
+        font-weight: 550;
+        line-height: 1.16;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .lazopt-hm-warning {
+        position: absolute;
+        inset: auto auto 0.15rem 0.2rem;
+        color: var(--lazopt-warning);
+        font-size: 0.7rem;
+    }
+
+    .lazopt-hm-remove {
+        position: absolute;
+        inset: 0.12rem 0.12rem auto auto;
+        --button-size: 1rem;
+        width: 1rem;
+        height: 1rem;
+        padding: 0;
+        font-size: 0.7rem;
+        opacity: 0.76;
+    }
+
+    .lazopt-hm-remove:hover, .lazopt-hm-remove:focus-visible { opacity: 1; }
+    [hidden] { display: none !important; }
+
+    .lazopt-hm-actions { display: flex; flex-wrap: wrap; gap: var(--lazopt-space-sm); }
+    .lazopt-hm-actions > button { min-width: 0; padding-inline: 0.65rem; }
+    .lazopt-hm-actions > [aria-disabled="true"]:enabled { opacity: 0.65; cursor: wait; }
+    .lazopt-hm-actions > [data-action="clearPage"] { margin-inline-start: auto; }
+
+    .lazopt-hm-permission { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lazopt-space-md); }
+    .lazopt-hm-permission select { width: auto; min-width: min(100%, 14rem); }
+
+    .lazopt-hm-actions > :is([data-action="clearPage"], [data-action="removeBroken"]):enabled i {
+        color: var(--lazopt-error);
+    }
+
+    @container (width < 41rem) {
+        .lazopt-hm-toolbar { grid-template-columns: auto minmax(0, 1fr); }
+        .lazopt-hm-pages { grid-column: 1 / -1; }
+    }
+
+    @container (width < 35rem) {
+        .lazopt-hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .lazopt-hm-actions > [data-action="clearPage"] { margin-inline-start: 0; }
+    }
+
+    @container (width < 19rem) {
+        .lazopt-hm-pages button { flex-wrap: wrap; height: auto; min-height: var(--input-height); }
+        .lazopt-hm-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+}
+
+.lazopt-hm-dialog .lazopt-hm-recipients {
+    display: grid;
+    gap: var(--lazopt-space-sm);
+    max-height: min(21rem, 48vh);
+    overflow: auto;
+    padding: 0.2rem;
+}
+
+.lazopt-hm-dialog .lazopt-hm-recipient { display: flex; align-items: center; gap: var(--lazopt-space-md); flex-wrap: wrap; }
+.lazopt-hm-dialog .lazopt-hm-recipient label { display: flex; flex: 1; align-items: center; gap: var(--lazopt-space-sm); min-width: 0; }
+.lazopt-hm-dialog .lazopt-hm-recipient label > span { overflow-wrap: anywhere; }
+.lazopt-hm-dialog .lazopt-hm-recipient select { width: auto; flex: none; max-width: 100%; }
+.lazopt-hm-dialog .lazopt-hm-macro-list { height: auto; min-height: 10rem; padding: 0.25rem; background-image: none; }

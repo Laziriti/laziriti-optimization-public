@@ -1,0 +1,142 @@
+.lazopt-region-shape-editor {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+}
+
+.lazopt-region-shape-editor .window-content,
+.lazopt-region-shape-editor .dialog-form,
+.lazopt-region-shape-editor .dialog-content {
+    min-height: 0;
+}
+
+.lazopt-region-shape-editor .dialog-form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.lazopt-region-shape-editor .dialog-content {
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.lazopt-region-shape-editor .form-footer {
+    flex: 0 0 auto;
+}
+
+.lazopt-region-shape-editor-main .dialog-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.lazopt-region-shape-editor-main .lazopt-form-actions {
+    max-height: 48dvh;
+    overflow: auto;
+}
+
+.lazopt-region-shape-editor-main .lazopt-form-actions button {
+    flex: 1 1 auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.lazopt-region-shape-editor-main .lazopt-form-status {
+    flex-basis: 100%;
+}
+
+.lazopt-region-shape-editor-main .lazopt-tool .lazopt-dropzone {
+    margin: 0;
+    min-height: calc(var(--input-height) + 2 * var(--lazopt-space-sm) + 4px);
+    padding: var(--lazopt-space-sm);
+    align-items: center;
+}
+
+.lazopt-region-shape-editor-main .lazopt-chip {
+    min-height: calc(var(--input-height) + 2px);
+}
+
+.lazopt-region-shape-editor-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-items: start;
+    gap: var(--lazopt-space-md);
+}
+
+.lazopt-region-shape-editor-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--lazopt-space-xs);
+    flex: 1 1 9rem;
+    min-width: 0;
+}
+
+.lazopt-region-shape-editor-field :is(input, select) { width: 100%; min-width: 0; }
+
+.lazopt-region-shape-editor-row {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: var(--lazopt-space-sm);
+}
+
+.lazopt-region-shape-editor-row > button {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    min-height: var(--input-height);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.lazopt-region-shape-editor-region button {
+    flex: 0 0 auto;
+    min-height: 1.5rem;
+    padding: 0 var(--lazopt-space-sm);
+}
+
+.lazopt-region-shape-editor-region-list {
+    max-height: 10rem;
+    overflow: auto;
+}
+
+.lazopt-region-shape-editor-region {
+    display: flex;
+    align-items: center;
+    gap: var(--lazopt-space-sm);
+    padding-block: var(--lazopt-space-xs);
+    cursor: grab;
+}
+
+.lazopt-region-shape-editor-region span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.lazopt-region-shape-editor-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lazopt-space-md);
+}
+
+.lazopt-region-shape-editor-legend span::before {
+    display: inline-block;
+    content: "";
+    background: var(--lazopt-region-color);
+    width: 0.65em;
+    height: 0.65em;
+    margin-inline-end: 0.25em;
+    border-radius: 50%;
+}
+
+.lazopt-region-shape-editor-legend [data-color="mask"] { --lazopt-region-color: #ffcc33; }
+.lazopt-region-shape-editor-legend [data-color="result"] { --lazopt-region-color: #55ee99; }
+.lazopt-region-shape-editor-legend [data-color="remainder"] { --lazopt-region-color: #42a5ff; }
+.lazopt-region-shape-editor-legend [data-color="hole"] { --lazopt-region-color: #ff5577; }
+
+.lazopt-region-shape-editor [hidden] {
+    display: none;
+}

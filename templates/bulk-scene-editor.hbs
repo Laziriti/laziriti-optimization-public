@@ -1,0 +1,47 @@
+<form class="standard-form lazopt-form-layout lazopt-tool" novalidate>
+    <div class="lazopt-dropzone" data-drop>
+        <div class="lazopt-drop-heading">
+            <i class="fa-solid fa-folder-plus" aria-hidden="true"></i>
+            <div><strong>{{ui.Drop}}</strong><small>{{ui.DropHint}}</small></div>
+            <button type="button" data-clear>{{ui.Clear}}</button>
+        </div>
+        <template><div class="lazopt-chip">
+            <i class="fa-solid fa-map" aria-hidden="true"></i><span></span>
+            <button type="button"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div></template>
+        <div class="lazopt-chips" data-scenes></div>
+    </div>
+    <div class="lazopt-form-scroll">
+        {{#each groups}}
+        <details class="lazopt-section" data-section="{{id}}" data-tone="{{tone}}" {{#if open}}open{{/if}}>
+            <summary class="lazopt-heading">
+                <i class="fa-solid fa-{{icon}}" aria-hidden="true"></i>
+                <span>{{title}}</span><small class="lazopt-badge"></small>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </summary>
+            {{#each fields}}
+            <div class="lazopt-scene-field">
+                <label><input type="checkbox" data-enable="{{path}}"> {{label}}</label>
+                {{#if choices}}
+                <select name="{{path}}" aria-label="{{label}}">
+                    {{#each choices}}<option value="{{this.[0]}}">{{this.[1]}}</option>{{/each}}
+                </select>
+                {{else}}
+                <div class="flexrow">
+                    <input type="{{type}}" name="{{path}}" min="{{min}}" max="{{max}}" step="{{step}}" aria-label="{{label}}" required>
+                    {{#if color}}<input type="text" data-hex pattern="#[a-fA-F0-9]{6}" aria-label="HEX" required>{{/if}}
+                </div>
+                {{/if}}
+            </div>
+            {{/each}}
+        </details>
+        {{/each}}
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="button" data-stop hidden>{{ui.Stop}}</button>
+        <button type="button" data-reset><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>{{ui.Reset}}</button>
+        <button type="button" data-close>{{ui.Cancel}}</button>
+        <button type="submit" class="lazopt-primary-action"><i class="fa-solid fa-check"></i>{{ui.Apply}}</button>
+    </footer>
+</form>

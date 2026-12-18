@@ -1,0 +1,53 @@
+<div class="lazopt-form-scroll lazopt-modifier-body">
+    <section class="lazopt-section" data-tone="automation">
+        <h3 class="lazopt-heading">
+            <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
+            <span>{{localize "LAZOPT.Features.dnd5eRollShortcuts.Preview"}}</span>
+            <small class="lazopt-badge"></small>
+        </h3>
+        <div class="lazopt-panel-body">
+            <p class="hint">{{localize "LAZOPT.Features.dnd5eRollShortcuts.EditorHint"}}</p>
+            <div class="lazopt-modifier-preview lazopt-callout"></div>
+        </div>
+    </section>
+    <section class="lazopt-section" data-tone="sky">
+        <h3 class="lazopt-heading">
+            <i class="fa-solid fa-list" aria-hidden="true"></i>
+            <span>{{localize "LAZOPT.Features.dnd5eRollShortcuts.List"}}</span>
+        </h3>
+        <div class="lazopt-panel-body">
+            {{#if rows.length}}
+            <div class="lazopt-modifier-columns" aria-hidden="true">
+                <span>{{localize "LAZOPT.Features.dnd5eRollShortcuts.ModifierName"}}</span>
+                <span>{{localize "LAZOPT.Features.dnd5eRollShortcuts.Formula"}}</span>
+                <span>{{localize "LAZOPT.Features.dnd5eRollShortcuts.Color"}}</span>
+            </div>
+            <div class="lazopt-modifier-list">
+                {{#each rows}}
+                <div class="lazopt-modifier-row">
+                    <input type="text" data-field="name" value="{{name}}"
+                           aria-label="{{localize 'LAZOPT.Features.dnd5eRollShortcuts.ModifierName'}}"
+                           placeholder="{{localize 'LAZOPT.Features.dnd5eRollShortcuts.ModifierName'}}">
+                    <input type="text" data-field="formula" value="{{formula}}"
+                           aria-label="{{localize 'LAZOPT.Features.dnd5eRollShortcuts.Formula'}}"
+                           placeholder="1d4 / -2">
+                    <input type="color" data-field="color" value="{{color}}"
+                           aria-label="{{localize 'LAZOPT.Features.dnd5eRollShortcuts.Color'}}"
+                           title="{{localize 'LAZOPT.Features.dnd5eRollShortcuts.Color'}}">
+                    <button type="button" class="lazopt-modifier-remove" data-action="remove" data-index="{{@index}}"
+                            aria-label="{{localize 'LAZOPT.Features.dnd5eRollShortcuts.Remove'}}"
+                            title="{{localize 'LAZOPT.Features.dnd5eRollShortcuts.Remove'}}">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                {{/each}}
+            </div>
+            {{else}}
+            <div class="lazopt-empty">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.dnd5eRollShortcuts.Empty"}}</span>
+            </div>
+            {{/if}}
+        </div>
+    </section>
+</div>

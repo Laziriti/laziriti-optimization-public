@@ -1,0 +1,154 @@
+.lazopt-scene-import .window-content {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.lazopt-scene-import-form [data-controls] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--lazopt-space-md);
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.lazopt-scene-import-form [hidden] {
+    display: none;
+}
+
+.lazopt-scene-import-row,
+.lazopt-scene-import-paging,
+.lazopt-scene-import-check {
+    display: flex;
+    align-items: center;
+    gap: var(--lazopt-space-sm);
+}
+
+.lazopt-scene-import-row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.lazopt-scene-import-row > :is(label, input) {
+    flex: 1 1 11rem;
+    min-width: 0;
+}
+
+.lazopt-scene-import-row:has(input[name="path"]),
+.lazopt-scene-import-settings {
+    align-items: end;
+}
+
+.lazopt-scene-import-row button,
+.lazopt-scene-import-paging button,
+.lazopt-scene-import-form .lazopt-form-actions button {
+    width: auto;
+}
+
+.lazopt-scene-import-settings,
+.lazopt-scene-import-gallery {
+    display: grid;
+    gap: var(--lazopt-space-md);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
+.lazopt-scene-import-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+    grid-auto-rows: max-content;
+    max-height: min(18rem, 38dvh);
+    overflow: auto;
+}
+
+.lazopt-scene-import-card {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.lazopt-scene-import-card:has(input:checked) {
+    border-color: var(--lazopt-accent);
+    background: color-mix(in srgb, var(--lazopt-accent) 12%, transparent);
+}
+
+.lazopt-scene-import-card label {
+    cursor: pointer;
+}
+
+.lazopt-scene-import-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.lazopt-scene-import-card label > span {
+    display: flex;
+    align-items: center;
+    gap: var(--lazopt-space-sm);
+    padding: var(--lazopt-space-xs) var(--lazopt-space-sm);
+    min-width: 0;
+}
+
+.lazopt-scene-import-card input[type="checkbox"] { flex: none; margin: 0; }
+
+.lazopt-scene-import-card label > span > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lazopt-scene-import-card button {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    width: 1.65rem;
+    height: 1.65rem;
+    padding: 0;
+    background-color: var(--input-background-color, var(--background));
+}
+
+.lazopt-scene-import-form [data-editor] > div {
+    margin: var(--lazopt-space-md);
+}
+
+.lazopt-scene-import-form .lazopt-panel-body > .lazopt-choice { justify-self: start; }
+.lazopt-scene-import-form [data-gallery]:empty { display: none; }
+.lazopt-scene-import-form [data-count] { font-size: var(--font-size-13); }
+.lazopt-scene-import-form .lazopt-panel-body > .lazopt-scene-import-settings {
+    display: flex;
+    flex-wrap: wrap;
+}
+.lazopt-scene-import-form .lazopt-panel-body > .lazopt-scene-import-settings label { flex: 1 1 9rem; }
+.lazopt-scene-import-form .lazopt-panel-body > .lazopt-scene-import-settings label:first-child { flex-basis: 13rem; }
+.lazopt-scene-import-form [data-import-action="delete"]:enabled {
+    color: var(--lazopt-accent);
+    border-color: var(--lazopt-accent);
+    background: transparent;
+}
+
+.lazopt-scene-import-form [data-preset-description] {
+    margin: 0;
+}
+
+.lazopt-scene-import-form [data-preset-description]:empty { display: none; }
+
+.lazopt-scene-import-form label:not(.lazopt-scene-import-check) {
+    display: grid;
+    gap: var(--lazopt-space-xs);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.lazopt-scene-import-form label :is(input:not([type="checkbox"]), select) { width: 100%; }
+.lazopt-scene-import-check input { flex: none; }
+.lazopt-scene-import-checks { display: flex; flex-wrap: wrap; gap: var(--lazopt-space-sm); grid-column: 1 / -1; }
+.lazopt-scene-import-paging { font-variant-numeric: tabular-nums; }
+
+.lazopt-scene-import-card:focus-within {
+    outline: 1px solid var(--color-border-highlight, currentColor);
+    outline-offset: -1px;
+}

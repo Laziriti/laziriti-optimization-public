@@ -1,0 +1,12 @@
+/* Счётчик скрытых щитов рядом со штатными значками сопротивлений. */
+.dnd5e2.sheet.actor.npc .legres .lazopt-legres-overflow {
+    align-self: center;
+    flex: none;
+    padding-inline: 0.3em;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: var(--color-text-primary);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}

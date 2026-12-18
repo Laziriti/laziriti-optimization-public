@@ -1,0 +1,139 @@
+.application.lazopt-card-deck-import {
+    min-width: min(19rem, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+}
+
+.lazopt-card-deck-import .window-content {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.lazopt-card-deck-import-form {
+    .lazopt-form-scroll { container: lazopt-card-source / inline-size; }
+    fieldset.lazopt-panel-body {
+        border: 0;
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+    .lazopt-choice { justify-self: start; }
+    .hint[data-back-status] { color: var(--lazopt-error); }
+    [data-count] { padding-inline: var(--lazopt-space-sm); }
+    [data-source] { font-weight: normal; max-width: 50%; }
+    .lazopt-card-deck-import-source {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(3.25rem, 18%);
+        align-items: start;
+        gap: var(--lazopt-space-lg);
+    }
+
+    .lazopt-card-deck-import-fields,
+    .lazopt-card-deck-import-identity label {
+        display: grid;
+        min-width: 0;
+        gap: var(--lazopt-space-md);
+    }
+
+    .lazopt-card-deck-import-fields > label:not(.lazopt-choice),
+    .lazopt-card-deck-import-identity label {
+        font-weight: 600;
+    }
+
+    .lazopt-card-deck-import-input {
+        display: flex;
+        gap: var(--lazopt-space-xs);
+    }
+
+    .lazopt-card-deck-import-input input,
+    .lazopt-card-deck-import-identity select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .lazopt-card-deck-import-input button {
+        flex: 0 0 var(--input-height, 2rem);
+    }
+
+    [data-back-preview],
+    .lazopt-card-deck-import-gallery li {
+        position: relative;
+        display: grid;
+        place-content: center;
+        aspect-ratio: 5 / 7;
+        padding: 0;
+        overflow: hidden;
+        border-radius: var(--lazopt-radius-sm);
+        color: var(--color-text-secondary);
+        background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+
+    [data-back-preview] {
+        width: 100%;
+        height: auto;
+        border-style: dashed;
+        font-size: 1.125rem;
+        margin-top: var(--lazopt-space-xs);
+    }
+
+    [data-back-preview]:hover,
+    [data-back-preview]:focus-visible {
+        border-style: solid;
+    }
+
+    [data-back-preview] img,
+    .lazopt-card-deck-import-gallery img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border: 0;
+    }
+
+    .hint {
+        margin: 0;
+        color: var(--color-text-secondary);
+        overflow-wrap: anywhere;
+    }
+
+    [data-back-status]:empty {
+        display: none;
+    }
+
+    .lazopt-card-deck-import-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(3.75rem, 100%), 1fr));
+        gap: var(--lazopt-space-sm);
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .lazopt-card-deck-import-gallery[hidden] {
+        display: none;
+    }
+
+    .lazopt-card-deck-import-gallery li {
+        max-width: 5rem;
+        text-align: center;
+        font-size: var(--font-size-12);
+        overflow-wrap: anywhere;
+    }
+
+    .lazopt-card-deck-import-identity {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+        gap: var(--lazopt-space-md);
+    }
+
+    .lazopt-card-deck-import-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lazopt-space-sm);
+    }
+    @container lazopt-card-source (width < 17rem) {
+        .lazopt-card-deck-import-source { grid-template-columns: minmax(0, 1fr); }
+        .lazopt-card-deck-import-source > :last-child { max-width: 7rem; }
+    }
+}

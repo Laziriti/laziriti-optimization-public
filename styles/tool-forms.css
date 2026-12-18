@@ -1,0 +1,276 @@
+/* Подключается только к формам, использующим общий стиль инструментов. */
+.lazopt-form-layout.lazopt-tool {
+    --lazopt-space-xs: 0.25rem;
+    --lazopt-space-sm: 0.4rem;
+    --lazopt-space-md: 0.65rem;
+    --lazopt-space-lg: 0.85rem;
+    --lazopt-space-xl: 1.5rem;
+    --lazopt-radius-sm: 0.3rem;
+    --lazopt-radius: 0.45rem;
+    --lazopt-motion: 150ms;
+    --lazopt-icon-size: 1.2rem;
+    --lazopt-tint: 12%;
+    --lazopt-action: #85500f;
+    --lazopt-action-hover: #9a5d17;
+    --lazopt-success: light-dark(#246137, #87dc9b);
+    --lazopt-warning: light-dark(#844807, #ffd080);
+    --lazopt-error: light-dark(#9e3029, #ff968c);
+
+    &[data-density="compact"] {
+        --lazopt-space-xs: 0.15rem;
+        --lazopt-space-sm: 0.3rem;
+        --lazopt-space-md: 0.45rem;
+        --lazopt-space-lg: 0.6rem;
+        --lazopt-space-xl: 1rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        --lazopt-motion: 0ms;
+    }
+
+    /* Единственный акцент — тёплый янтарь, как у чекбоксов и рамок кнопок Foundry. */
+    --lazopt-brand: light-dark(#8a5412, #ee9b3a);
+    --lazopt-accent: var(--lazopt-brand);
+    color: var(--color-form-label);
+    gap: var(--lazopt-space-md);
+
+    .lazopt-form-scroll { gap: var(--lazopt-space-md); }
+    .lazopt-form-actions {
+        gap: var(--lazopt-space-sm);
+        padding-block-start: var(--lazopt-space-md);
+    }
+    .lazopt-form-status {
+        flex: 1 1 11rem;
+        max-height: min(9rem, 24dvh);
+        overflow: auto;
+        font-size: var(--font-size-13);
+        font-variant-numeric: tabular-nums;
+    }
+    .lazopt-form-status:empty { display: none; }
+    .lazopt-status-line, .lazopt-empty {
+        display: flex;
+        align-items: center;
+        gap: var(--lazopt-space-sm);
+    }
+    .lazopt-status-line > i { color: var(--lazopt-state, var(--lazopt-brand)); }
+    .lazopt-form-status[data-state="success"] { --lazopt-state: var(--lazopt-success); }
+    .lazopt-form-status[data-state="warning"] { --lazopt-state: var(--lazopt-warning); }
+    .lazopt-form-status[data-state="error"] { --lazopt-state: var(--lazopt-error); }
+    .lazopt-form-status progress:not([hidden]) { display: block; accent-color: var(--lazopt-action); }
+    .lazopt-form-status summary { cursor: pointer; color: var(--lazopt-state); padding: var(--lazopt-space-xs); }
+    .lazopt-form-status ul { margin-block: var(--lazopt-space-xs); }
+    .lazopt-empty {
+        padding: var(--lazopt-space-xl) var(--lazopt-space-lg);
+        background: var(--lazopt-form-surface);
+        border-radius: var(--lazopt-radius);
+        flex-wrap: wrap;
+    }
+    .lazopt-empty i { color: var(--lazopt-accent); }
+    .lazopt-empty span { flex: 1 1 10rem; overflow-wrap: anywhere; }
+    .lazopt-empty button { width: auto; }
+    [hidden] { display: none; }
+    /* Остальные значения data-tone остаются в разметке, но акцент не меняют. */
+    [data-tone="danger"] { --lazopt-accent: var(--lazopt-error); }
+
+    .lazopt-dropzone {
+        border-radius: var(--lazopt-radius);
+        border: 1px dashed color-mix(in srgb, var(--lazopt-brand) 65%, transparent);
+        background: color-mix(in srgb, var(--lazopt-brand) 4%, transparent);
+        padding: var(--lazopt-space-lg);
+        transition: background-color var(--lazopt-motion), border-color var(--lazopt-motion);
+    }
+    .lazopt-dropzone.lazopt-dragover {
+        background: color-mix(in srgb, var(--lazopt-brand) 20%, transparent);
+        border-color: var(--lazopt-brand);
+    }
+    .lazopt-drop-heading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: var(--lazopt-space-md);
+    }
+    .lazopt-drop-heading > i { font-size: 1.65rem; color: var(--lazopt-brand); }
+    .lazopt-drop-heading small { display: block; font-size: var(--font-size-12); margin-top: 0.15rem; }
+
+    .lazopt-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lazopt-space-sm);
+        max-height: 5.4rem;
+        margin-block-start: var(--lazopt-space-md);
+        overflow: auto;
+    }
+    .lazopt-chips:empty { display: none; }
+    .lazopt-chip {
+        display: flex;
+        align-items: center;
+        gap: var(--lazopt-space-sm);
+        padding-inline-start: var(--lazopt-space-md);
+        color: inherit;
+        background: color-mix(in srgb, var(--lazopt-brand) var(--lazopt-tint), transparent);
+        border: 1px solid var(--lazopt-form-line);
+        border-radius: var(--lazopt-radius);
+        font-size: var(--font-size-13);
+        max-width: 100%;
+    }
+    .lazopt-chip > i { color: var(--lazopt-brand); }
+    .lazopt-chip span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .lazopt-chip button {
+        flex: none;
+        width: 1.65rem;
+        height: 1.65rem;
+        padding: 0;
+        color: inherit;
+        background: transparent;
+        border: none;
+    }
+    button.lazopt-chip { width: auto; }
+    button.lazopt-chip:hover, .lazopt-chip button:hover {
+        background: color-mix(in srgb, var(--lazopt-error) 18%, transparent);
+    }
+
+    .lazopt-section {
+        padding: 0;
+        overflow: clip;
+        background: var(--lazopt-form-surface);
+        border-radius: var(--lazopt-radius-sm);
+        min-inline-size: 0;
+        border: 1px solid var(--lazopt-form-line);
+        box-shadow: inset 0 1px 0 color-mix(in srgb, white 7%, transparent);
+    }
+    .lazopt-section[data-tone="danger"] { border-color: color-mix(in srgb, var(--lazopt-accent) 50%, transparent); }
+    .lazopt-heading {
+        margin: 0;
+        border: none;
+        color: inherit;
+        font: inherit;
+        text-shadow: none;
+        display: flex;
+        align-items: center;
+        gap: var(--lazopt-space-md);
+        padding: var(--lazopt-space-md) var(--lazopt-space-lg);
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: background-color var(--lazopt-motion);
+    }
+    /* Линейка под заголовком: короткий янтарный отрезок, дальше тонкая линия. */
+    .lazopt-section > :is(h3, summary).lazopt-heading {
+        background-image: linear-gradient(90deg, var(--lazopt-accent) 0 2.5rem, var(--lazopt-form-line) 2.5rem);
+        background-size: 100% 1px;
+        background-position: left bottom;
+        background-repeat: no-repeat;
+    }
+    details.lazopt-section:not([open]) > summary.lazopt-heading { background-image: none; }
+    summary.lazopt-heading { cursor: pointer; }
+    summary.lazopt-heading:hover, summary.lazopt-heading:focus-visible { background-color: var(--lazopt-form-surface); }
+    /* Иконка раздела нейтральная, янтарь — только у открытого и опасного. */
+    .lazopt-heading > i:first-child {
+        width: var(--lazopt-icon-size);
+        text-align: center;
+        color: color-mix(in srgb, currentColor 72%, transparent);
+    }
+    details.lazopt-section[open] > summary.lazopt-heading > i:first-child,
+    .lazopt-section[data-tone="danger"] > .lazopt-heading > i:first-child { color: var(--lazopt-accent); }
+    .lazopt-heading span { flex: 1; }
+    .lazopt-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        box-sizing: border-box;
+        padding-inline: var(--lazopt-space-sm);
+        min-height: 1.35rem;
+        font-size: var(--font-size-12);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--lazopt-accent);
+        background: transparent;
+        border: 1px solid color-mix(in srgb, var(--lazopt-accent) 50%, transparent);
+        border-radius: var(--lazopt-radius-sm);
+        min-width: 1.35rem;
+        line-height: calc(1.35rem - 2px);
+        text-align: center;
+    }
+    .lazopt-badge:empty { display: none; }
+    summary.lazopt-heading > i:last-child { font-size: 0.75rem; transition: transform var(--lazopt-motion); }
+    .lazopt-section[open] > summary.lazopt-heading > i:last-child { transform: rotate(90deg); }
+
+    .lazopt-panel-body {
+        display: grid;
+        gap: var(--lazopt-space-md);
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--lazopt-space-md);
+    }
+    .lazopt-callout {
+        margin: 0;
+        padding: var(--lazopt-space-sm) var(--lazopt-space-md);
+        background: color-mix(in srgb, var(--lazopt-accent) 7%, transparent);
+        border: 1px solid color-mix(in srgb, var(--lazopt-accent) 30%, transparent);
+        box-shadow: inset 0 1px 2px color-mix(in srgb, black 18%, transparent);
+        border-radius: var(--lazopt-radius-sm);
+        overflow-wrap: anywhere;
+        font-size: var(--font-size-13);
+    }
+    .lazopt-choice {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--lazopt-space-sm);
+        padding: var(--lazopt-space-xs) var(--lazopt-space-sm);
+        border-radius: var(--lazopt-radius-sm);
+        border: 1px solid var(--lazopt-form-line);
+        cursor: pointer;
+        overflow-wrap: anywhere;
+    }
+    .lazopt-choice:hover:not(:has(input:disabled)) { background: var(--lazopt-form-surface); }
+    .lazopt-choice:has(input:disabled) {
+        cursor: default;
+        color: var(--color-text-secondary);
+        border-style: dashed;
+    }
+    .lazopt-choice:has(:checked) {
+        background: color-mix(in srgb, var(--lazopt-accent) var(--lazopt-tint), transparent);
+        border-color: color-mix(in srgb, var(--lazopt-accent) 58%, transparent);
+    }
+    .lazopt-choice input { flex: none; margin: 0; }
+    /* Штатное кольцо фокуса полей оставляем Foundry. */
+    input[type="checkbox"]:enabled:not(:checked, :indeterminate, :focus-visible)::before {
+        outline-color: light-dark(transparent, #877e8a);
+        outline-offset: -1px;
+    }
+    :is(button, summary, [role="button"]):focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -3px;
+    }
+    .lazopt-auxiliary {
+        border-top: 1px solid var(--lazopt-form-line);
+        padding-block-start: var(--lazopt-space-md);
+        font-size: var(--font-size-13);
+        overflow-wrap: anywhere;
+    }
+    .lazopt-auxiliary > summary {
+        cursor: pointer;
+        padding: var(--lazopt-space-sm);
+        color: var(--lazopt-brand);
+        font-weight: 600;
+    }
+    .lazopt-auxiliary > summary:hover { background: var(--lazopt-form-surface); }
+    .lazopt-auxiliary > p { margin: var(--lazopt-space-sm); }
+    .lazopt-form-actions button { width: auto; }
+    .lazopt-form-actions .lazopt-primary-action[data-tone="danger"]:not(:disabled) {
+        --lazopt-action: #943b38;
+        --lazopt-action-hover: #ad423c;
+        border-color: #ce827b;
+    }
+    .lazopt-form-actions.lazopt-stacked {
+        flex-wrap: wrap;
+        > button { flex: 0 1 auto; }
+        .lazopt-form-status { flex-basis: 100%; }
+    }
+    .lazopt-form-actions .lazopt-primary-action:not(:disabled) {
+        color: white;
+        background: var(--lazopt-action);
+        border-color: #d9a566;
+        padding-inline: var(--lazopt-space-lg);
+    }
+    .lazopt-form-actions .lazopt-primary-action:not(:disabled):hover { background: var(--lazopt-action-hover); }
+}

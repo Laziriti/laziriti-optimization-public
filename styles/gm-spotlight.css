@@ -1,0 +1,39 @@
+.application.lazopt-spotlight .window-content {
+    overflow: hidden;
+}
+
+.lazopt-spotlight {
+    .lazopt-spotlight-user {
+        display: grid;
+        gap: var(--lazopt-space-sm);
+        padding: var(--lazopt-space-md);
+        border: 1px solid transparent;
+        border-radius: var(--lazopt-radius);
+        overflow-wrap: anywhere;
+        transition: background-color var(--lazopt-motion), border-color var(--lazopt-motion);
+    }
+    .lazopt-spotlight-user + .lazopt-spotlight-user { border-top-color: var(--lazopt-form-line); }
+    .lazopt-spotlight-user:has(select[name$=".preset"] option:checked:not([value=""])) {
+        background: color-mix(in srgb, var(--lazopt-accent) var(--lazopt-tint), transparent);
+        border-color: var(--lazopt-accent);
+    }
+    strong i { color: var(--lazopt-accent); }
+    strong small { color: var(--color-text-secondary); font-weight: normal; }
+    .lazopt-spotlight-fields {
+        display: grid;
+        gap: var(--lazopt-space-md);
+        grid-template-columns: minmax(0, 1fr) 6rem minmax(0, 1fr);
+        align-items: end;
+    }
+    .lazopt-spotlight-fields label > span {
+        font-size: var(--font-size-13);
+        color: var(--color-text-secondary);
+    }
+    label { display: grid; gap: var(--lazopt-space-xs); min-width: 0; }
+    :is(input, select) { width: 100%; min-width: 0; }
+    .lazopt-panel-body { container-type: inline-size; }
+    @container (width < 29rem) {
+        .lazopt-spotlight-fields { grid-template-columns: minmax(0, 1fr) 6rem; }
+        label:last-child { grid-column: 1 / -1; }
+    }
+}

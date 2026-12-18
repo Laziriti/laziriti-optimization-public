@@ -1,0 +1,4 @@
+/* Высота уточняется по первой настоящей строке перед запуском наблюдателя. */
+.lazopt-spell-placeholder:not([hidden]) {
+    min-height: var(--lazopt-spell-row-height, 52px);
+}

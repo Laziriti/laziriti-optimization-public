@@ -1,0 +1,62 @@
+<aside class="lazopt-side">
+    <div class="lazopt-nav-tools">
+        <div class="lazopt-nav-search">
+            <i class="fa-solid fa-magnifying-glass" inert></i>
+            <input type="search" data-lazopt-search autocomplete="off"
+                   placeholder="{{localize "LAZOPT.Menu.Search"}}" aria-label="{{localize "LAZOPT.Menu.Search"}}">
+        </div>
+        {{#if showKinds}}
+        <div class="lazopt-nav-kind">
+            <i class="fa-solid fa-filter" inert></i>
+            <select data-lazopt-kind aria-label="{{localize "LAZOPT.Menu.KindFilter"}}">
+                <option value="all"{{#if kindAllSelected}} selected{{/if}}>{{localize "LAZOPT.Kinds.all"}}</option>
+                {{#each kinds}}
+                <option value="{{id}}"{{#if selected}} selected{{/if}}>{{localize label}}</option>
+                {{/each}}
+            </select>
+        </div>
+        {{/if}}
+        <div class="lazopt-nav-kind">
+            <i class="fa-solid fa-list-check" inert></i>
+            <select data-lazopt-state aria-label="{{localize "LAZOPT.Tools.State"}}">
+                <option value="all">{{localize "LAZOPT.Tools.All"}}</option>
+                <option value="favorite">{{localize "LAZOPT.Tools.Favorites"}}</option>
+                <option value="active">{{localize "LAZOPT.Tools.active"}}</option>
+                <option value="modified">{{localize "LAZOPT.Tools.Modified"}}</option>
+                <option value="error">{{localize "LAZOPT.Tools.error"}}</option>
+            </select>
+        </div>
+    </div>
+
+    <nav class="sheet-tabs tabs lazopt-nav" aria-roledescription="{{localize "SHEETS.FormNavLabel"}}">
+        {{#each nav}}
+        {{#if heading}}<div class="lazopt-nav-heading">{{localize heading}}</div>{{/if}}
+        <a data-action="tab" data-group="features" data-tab="{{id}}" data-active="{{active}}" tabindex="0"
+           data-kind="{{kind}}" data-search="{{search}}" data-favorite="{{favorite}}"
+           {{#if cssClass}}class="{{cssClass}}"{{/if}}>
+            <i class="{{icon}}" inert></i>
+            <span class="lazopt-nav-copy">
+                <span class="lazopt-nav-label">{{localize label}}</span>
+                {{#if news}}<span class="lazopt-news" data-news="{{news}}">{{localize (concat "LAZOPT.Menu.News." news)}}</span>{{/if}}
+                {{#if gmOnly}}<i class="fa-solid fa-user-shield lazopt-nav-gm" inert></i>{{/if}}
+                {{#if locked}}<i class="fa-solid fa-lock lazopt-nav-gm" inert data-tooltip="LAZOPT.Menu.LockedHint"></i>{{/if}}
+            </span>
+            <span class="lazopt-dot" inert></span>
+        </a>
+        {{/each}}
+        <p class="notes lazopt-nav-empty" hidden>{{localize "LAZOPT.Menu.SearchEmpty"}}</p>
+    </nav>
+
+    <div class="lazopt-side-actions">
+        <button type="button" data-action="profiles"><i class="fa-solid fa-layer-group" inert></i>{{localize "LAZOPT.Tools.Profiles"}}</button>
+        <button type="button" data-action="report"><i class="fa-solid fa-chart-bar" inert></i>{{localize "LAZOPT.Tools.Report"}}</button>
+        <button type="button" data-action="exportSettings" data-tooltip="LAZOPT.Menu.ExportHint">
+            <i class="fa-solid fa-file-export" inert></i>
+            <span>{{localize "LAZOPT.Menu.Export"}}</span>
+        </button>
+        <button type="button" data-action="importSettings" data-tooltip="LAZOPT.Menu.ImportHint">
+            <i class="fa-solid fa-file-import" inert></i>
+            <span>{{localize "LAZOPT.Menu.Import"}}</span>
+        </button>
+    </div>
+</aside>

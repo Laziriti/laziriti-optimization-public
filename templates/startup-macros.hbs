@@ -1,0 +1,91 @@
+<form class="standard-form lazopt-form-layout lazopt-tool lazopt-startup-macros-form" data-density="compact">
+    <fieldset class="lazopt-startup-controls" data-startup-controls {{#if saving}}disabled{{/if}}>
+        <div class="lazopt-form-scroll">
+            <section class="lazopt-section" data-tone="sky">
+                <h3 class="lazopt-heading">
+                    <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                    <span>{{localize "LAZOPT.Features.startupMacros.UI.Source"}}</span>
+                </h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-dropzone lazopt-drop-heading" data-startup-drop>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <strong>{{localize "LAZOPT.Features.startupMacros.UI.Drop"}}</strong>
+                    </div>
+                    <div class="lazopt-form-actions lazopt-startup-picker">
+                        <select name="macro" aria-label="{{localize 'LAZOPT.Features.startupMacros.UI.Choose'}}" {{#unless available}}disabled{{/unless}}>
+                            <option value="">{{#if available}}{{localize "LAZOPT.Features.startupMacros.UI.Choose"}}{{else}}{{localize "LAZOPT.Features.startupMacros.UI.NoOptions"}}{{/if}}</option>
+                            {{#each available}}<option value="{{id}}">{{name}}</option>{{/each}}
+                        </select>
+                        <button type="submit" class="lazopt-primary-action" disabled>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>{{localize "LAZOPT.Features.startupMacros.UI.Add"}}
+                        </button>
+                    </div>
+                    {{#unless trusted}}<p class="lazopt-callout" data-tone="danger">{{localize "LAZOPT.Features.startupMacros.UI.Untrusted"}}</p>{{/unless}}
+                </div>
+            </section>
+            <section class="lazopt-section" data-tone="automation">
+                <h3 class="lazopt-heading">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    <span>{{localize "LAZOPT.Features.startupMacros.UI.List"}}</span>
+                    <small class="lazopt-badge">{{rows.length}}</small>
+                </h3>
+                <div class="lazopt-panel-body">
+                    {{#each rows}}
+                        <section class="lazopt-startup-row" data-macro-id="{{id}}">
+                            <header class="lazopt-startup-row-header">
+                                {{#if img}}<img src="{{img}}" alt="">{{/if}}
+                                {{#if exists}}
+                                    <button type="button" class="lazopt-startup-name" data-action="openMacro">{{name}}</button>
+                                {{else}}
+                                    <strong class="lazopt-startup-name">{{name}}</strong>
+                                {{/if}}
+                                <button type="button" data-action="remove" aria-label="{{localize 'LAZOPT.Features.startupMacros.UI.Remove'}} — {{name}}"
+                                    title="{{localize 'LAZOPT.Features.startupMacros.UI.Remove'}}">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </header>
+                            {{#if status}}
+                                <p class="lazopt-callout" data-tone="gold" role="status">{{status}}</p>
+                                {{#if canApprove}}
+                                    <button type="button" class="lazopt-wrap-button" data-action="approve" data-revision="{{revision}}">
+                                        <i class="fa-solid fa-check" aria-hidden="true"></i>{{localize "LAZOPT.Features.startupMacros.UI.Approve"}}
+                                    </button>
+                                {{/if}}
+                            {{/if}}
+                            <div class="lazopt-startup-fields">
+                                <label>
+                                    {{localize "LAZOPT.Features.startupMacros.UI.Audience"}}
+                                    <select name="audience">
+                                        {{#each audiences}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                                    </select>
+                                </label>
+                                <label>
+                                    {{localize "LAZOPT.Features.startupMacros.UI.Phase"}}
+                                    <select name="phase">
+                                        {{#each phases}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                                    </select>
+                                </label>
+                            </div>
+                            {{#if selectUsers}}
+                                <fieldset class="lazopt-startup-users">
+                                    <legend>{{localize "LAZOPT.Features.startupMacros.UI.Users"}}</legend>
+                                    {{#each users}}
+                                        <label class="lazopt-choice"><input type="checkbox" name="user" value="{{id}}" {{#if selected}}checked{{/if}}> {{name}}</label>
+                                    {{/each}}
+                                </fieldset>
+                            {{/if}}
+                        </section>
+                    {{else}}
+                        <div class="lazopt-empty">
+                            <i class="fa-solid fa-list" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.startupMacros.UI.Empty"}}</span>
+                        </div>
+                    {{/each}}
+                    <p class="lazopt-callout"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{localize "LAZOPT.Features.startupMacros.UI.Permission"}}</p>
+                </div>
+            </section>
+        </div>
+    </fieldset>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+    </footer>
+</form>

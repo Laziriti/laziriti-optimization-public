@@ -1,0 +1,29 @@
+.lazopt-roll-control {
+    /* Выбор кубика: иконки из панели кубиков, настоящие radio скрыты визуально. */
+    .lazopt-dice-picker {
+        display: flex;
+        flex-wrap: wrap;
+        flex: 1 1 100%;
+        gap: var(--lazopt-space-xs);
+    }
+    .lazopt-dice-picker .lazopt-choice {
+        position: relative;
+        flex: 1 1 2.4rem;
+        justify-content: center;
+        min-height: 2rem;
+        padding: var(--lazopt-space-xs);
+    }
+    .lazopt-dice-picker input {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .lazopt-dice-picker .lazopt-choice:has(:focus-visible) {
+        outline: 2px solid currentColor;
+        outline-offset: -3px;
+    }
+    .lazopt-dice-picker .lazopt-die-icon { font-size: 1.2rem; }
+    [name="faces"] { flex: 0 0 5rem; }
+}

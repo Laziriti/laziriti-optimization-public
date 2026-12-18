@@ -1,0 +1,35 @@
+.lazopt-compendium-permissions .window-content {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.lazopt-compendium-permissions-form {
+    > fieldset { border: 0; margin: 0; }
+    .lazopt-form-scroll { container: lazopt-permissions / inline-size; }
+    .lazopt-panel-body { overflow-wrap: anywhere; }
+    .lazopt-dropzone.lazopt-drop-heading { flex-wrap: nowrap; justify-content: start; }
+    ul.lazopt-chips { margin: 0; padding: 0; list-style: none; }
+    .lazopt-chip { min-width: 0; }
+    summary { cursor: pointer; color: var(--lazopt-accent); }
+    .lazopt-pack-list {
+        max-height: 9rem;
+        overflow: auto;
+        margin: var(--lazopt-space-sm) 0 0;
+        padding-inline-start: var(--lazopt-space-xl);
+    }
+    .lazopt-pack-list .hint { color: var(--lazopt-warning); }
+    .lazopt-compendium-permissions-type, .lazopt-role {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: var(--lazopt-space-xs) var(--lazopt-space-md);
+        align-items: center;
+    }
+    .lazopt-role .hint { grid-column: 1 / -1; margin: 0; }
+    .lazopt-role + .lazopt-role {
+        border-top: 1px solid var(--lazopt-form-line);
+        padding-top: var(--lazopt-space-md);
+    }
+    @container lazopt-permissions (width < 25rem) {
+        .lazopt-compendium-permissions-type, .lazopt-role { grid-template-columns: minmax(0, 1fr); }
+    }
+}

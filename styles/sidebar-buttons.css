@@ -1,0 +1,26 @@
+.lazopt-sidebar-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.35rem;
+}
+
+.directory-header > .lazopt-sidebar-buttons {
+    padding-inline: 8px;
+}
+
+.lazopt-sidebar-buttons > button {
+    width: 100%;
+    min-height: var(--input-height);
+    min-inline-size: 0;
+    height: auto;
+    padding: 0.125rem 0.25rem;
+    font-size: var(--font-size-13);
+    line-height: 1.2;
+}
+
+.lazopt-sidebar-buttons .lazopt-sidebar-button-label {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,91 @@
+<form class="lazopt-card-deck-import-form lazopt-form-layout lazopt-tool" data-density="compact">
+    <div class="lazopt-form-scroll">
+        <section class="lazopt-section" data-tone="media">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-images" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.cardDeckImport.UI.Images"}}</span>
+                <small class="hint" id="lazopt-deck-source" data-source></small>
+                <small class="lazopt-badge" data-count></small>
+            </h3>
+            <fieldset class="lazopt-panel-body">
+                <div class="lazopt-card-deck-import-source">
+                    <div class="lazopt-card-deck-import-fields">
+                        <label for="lazopt-deck-path">{{localize "LAZOPT.Features.cardDeckImport.UI.Path"}}</label>
+                        <div class="lazopt-card-deck-import-input">
+                            <input type="text" id="lazopt-deck-path" name="path" value="{{path}}" autocomplete="off"
+                                   spellcheck="false" aria-describedby="lazopt-deck-source">
+                            <button type="button" class="icon fa-solid fa-folder-open" data-deck-action="pick-folder"
+                                    data-tooltip aria-label="{{localize "LAZOPT.Features.cardDeckImport.UI.BrowseFolder"}}"></button>
+                            <button type="button" class="icon fa-solid fa-rotate" data-deck-action="scan"
+                                    data-tooltip aria-label="{{localize "LAZOPT.Features.cardDeckImport.UI.Rescan"}}"></button>
+                        </div>
+                        <label class="lazopt-choice">
+                            <input type="checkbox" name="recursive" {{checked recursive}}>
+                            {{localize "LAZOPT.Features.cardDeckImport.UI.Recursive"}}
+                        </label>
+
+                        <label for="lazopt-deck-back">{{localize "LAZOPT.Features.cardDeckImport.UI.Back"}}</label>
+                        <div class="lazopt-card-deck-import-input">
+                            <input id="lazopt-deck-back" type="text" name="backImage" value="{{backImage}}" required
+                                   autocomplete="off" spellcheck="false" aria-describedby="lazopt-deck-back-status">
+                            <button type="button" class="icon fa-solid fa-file-image" data-deck-action="pick-back"
+                                    data-tooltip aria-label="{{localize "LAZOPT.Features.cardDeckImport.UI.BrowseBack"}}"></button>
+                        </div>
+                        <p id="lazopt-deck-back-status" class="hint" data-back-status role="status"></p>
+                    </div>
+                    <button type="button" data-back-preview data-deck-action="pick-back" data-tooltip
+                            aria-label="{{localize "LAZOPT.Features.cardDeckImport.UI.BrowseBack"}}"></button>
+                </div>
+
+                <ul class="lazopt-card-deck-import-gallery" data-gallery hidden
+                    aria-label="{{localize "LAZOPT.Features.cardDeckImport.UI.Preview"}}"></ul>
+            </fieldset>
+        </section>
+        <section class="lazopt-section">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.cardDeckImport.UI.Deck"}}</span>
+            </h3>
+            <fieldset class="lazopt-panel-body">
+                <div class="lazopt-card-deck-import-identity">
+                    <label>
+                        {{localize "LAZOPT.Features.cardDeckImport.UI.DeckName"}}
+                        <input type="text" name="deckName" autocomplete="off">
+                    </label>
+                    <label>
+                        {{localize "LAZOPT.Features.cardDeckImport.UI.Destination"}}
+                        <select name="folderId">
+                            <option value="">{{localize "LAZOPT.Features.cardDeckImport.UI.NoFolder"}}</option>
+                            {{#each folders}}
+                            <option value="{{id}}">{{name}}</option>
+                            {{/each}}
+                        </select>
+                    </label>
+                </div>
+                <div class="lazopt-card-deck-import-options">
+                    <label class="lazopt-choice">
+                        <input type="checkbox" name="prettyNames" {{checked prettyNames}}>
+                        <span>{{localize "LAZOPT.Features.cardDeckImport.UI.PrettyNames"}}</span>
+                    </label>
+                    <label class="lazopt-choice">
+                        <input type="checkbox" name="shuffle" {{checked shuffle}}>
+                        {{localize "LAZOPT.Features.cardDeckImport.UI.Shuffle"}}
+                    </label>
+                    <label class="lazopt-choice">
+                        <input type="checkbox" name="openSheet" {{checked openSheet}}>
+                        {{localize "LAZOPT.Features.cardDeckImport.UI.OpenSheet"}}
+                    </label>
+                </div>
+                <p class="lazopt-callout" data-example>{{localize "LAZOPT.Features.cardDeckImport.UI.PrettyHint"}}</p>
+            </fieldset>
+        </section>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="button" data-deck-action="close">{{localize "COMMON.Cancel"}}</button>
+        <button type="submit" class="lazopt-primary-action" disabled>
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            {{localize "LAZOPT.Features.cardDeckImport.UI.Create"}}
+        </button>
+    </footer>
+</form>

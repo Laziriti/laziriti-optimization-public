@@ -1,0 +1,57 @@
+<form class="lazopt-timer-form lazopt-form-layout lazopt-tool">
+    <div class="lazopt-form-scroll">
+        <section class="lazopt-timer-live">
+            <div class="lazopt-timer-caption">
+                <span class="lazopt-timer-label" dir="auto"></span>
+                <span class="lazopt-timer-status" aria-live="polite"></span>
+            </div>
+            <strong class="lazopt-timer-time" role="timer"></strong>
+            <span class="lazopt-timer-track" aria-hidden="true"></span>
+        </section>
+        <div class="lazopt-timer-buttons" hidden>
+            <button type="button" data-timer-toggle><i class="fa-solid fa-pause" aria-hidden="true"></i><span></span></button>
+            <button type="button" data-timer-add>{{localize "LAZOPT.Features.sharedTimer.UI.Add"}}</button>
+            <button type="button" data-timer-hide><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>{{localize "LAZOPT.Features.sharedTimer.UI.Hide"}}</button>
+        </div>
+
+        <section class="lazopt-section">
+            <h3 class="lazopt-heading"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>{{localize "LAZOPT.Features.sharedTimer.UI.Duration"}}</h3>
+            <div class="lazopt-panel-body">
+                <div class="lazopt-timer-duration">
+                    <label>
+                        <input type="number" name="minutes" required min="0" max="1440" step="1" value="{{minutes}}">
+                        <span>{{localize "LAZOPT.Features.sharedTimer.UI.Minutes"}}</span>
+                    </label>
+                    <label>
+                        <input type="number" name="seconds" required min="0" max="59" step="1" value="{{seconds}}">
+                        <span>{{localize "LAZOPT.Features.sharedTimer.UI.Seconds"}}</span>
+                    </label>
+                </div>
+                <div class="lazopt-timer-presets" role="group" aria-label="{{localize "LAZOPT.Features.sharedTimer.UI.Presets"}}">
+                    {{#each presets}}
+                    <button type="button" data-seconds="{{seconds}}">{{time}}</button>
+                    {{/each}}
+                </div>
+            </div>
+        </section>
+        <section class="lazopt-section" data-tone="media">
+            <h3 class="lazopt-heading"><i class="fa-solid fa-palette" aria-hidden="true"></i>{{localize "LAZOPT.Features.sharedTimer.UI.Display"}}</h3>
+            <div class="lazopt-panel-body">
+                <label class="lazopt-timer-field">{{localize "LAZOPT.Features.sharedTimer.UI.Label"}}
+                    <input type="text" name="label" maxlength="120" placeholder="{{localize "LAZOPT.Features.sharedTimer.UI.DefaultLabel"}}" value="{{label}}">
+                </label>
+                <label class="lazopt-timer-field">{{localize "LAZOPT.Features.sharedTimer.UI.Style"}}
+                    <select name="style">
+                        {{#each styles}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                    </select>
+                </label>
+            </div>
+        </section>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="submit" class="lazopt-primary-action lazopt-wrap-button">
+            <i class="fa-solid fa-play" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.sharedTimer.UI.Start"}}</span>
+        </button>
+    </footer>
+</form>

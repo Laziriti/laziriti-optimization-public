@@ -1,0 +1,118 @@
+.lazopt-token-light {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    width: min(320px, 100vw - 16px);
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+    padding: 10px;
+    color-scheme: dark;
+    color: #f4ede3;
+    background: #22232c;
+    border: 1px solid #625949;
+    border-radius: 9px;
+    box-shadow: 0 6px 22px #0008;
+    pointer-events: auto;
+    font-size: 14px;
+}
+
+.lazopt-token-light header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px;
+    color: #d7cebe;
+    font-size: 13px;
+}
+
+.lazopt-token-light strong {
+    color: #ffda92;
+    font-size: 16px;
+}
+
+.lazopt-token-light small {
+    display: block;
+    text-align: right;
+    color: #c1bdbe;
+    margin: 4px 8px 6px;
+}
+
+.lazopt-token-light button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 4px 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.lazopt-token-light button i {
+    width: 18px;
+    margin: 0;
+    text-align: center;
+}
+
+.lazopt-token-light button span {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    color: #d7cebe;
+    white-space: nowrap;
+}
+
+.lazopt-token-light div > button:nth-last-child(2),
+.lazopt-token-light form button {
+    background: #ffffff10;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.lazopt-token-light div > button:last-child {
+    justify-content: center;
+    color: #ffb8a5;
+}
+
+.lazopt-token-light button:is(:hover, :focus-visible) {
+    background: #57432f;
+    border-color: #e6b979;
+}
+
+.lazopt-token-light form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.lazopt-token-light label {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.lazopt-token-light .wide {
+    grid-column: 1 / -1;
+}
+
+.lazopt-token-light :is(input, select) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    background: #13151d;
+    border: 1px solid #514f59;
+    border-radius: 4px;
+    color: inherit;
+    accent-color: #ffda92;
+}
+
+.lazopt-token-light input:disabled {
+    opacity: 0.45;
+}

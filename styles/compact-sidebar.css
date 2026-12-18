@@ -1,0 +1,99 @@
+/* Высоты в rem следуют размеру шрифта Foundry; область действия — только каталоги. */
+body.lazopt-compact-sidebar .lazopt-compact-directory {
+    --sidebar-item-height: calc(var(--lazopt-sidebar-row-height) - 2px);
+    --sidebar-folder-height: calc(var(--lazopt-sidebar-folder-height) - 0.25rem);
+}
+
+body.lazopt-compact-sidebar .lazopt-compact-directory .directory-item.entry {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: var(--lazopt-sidebar-row-height);
+    min-height: var(--lazopt-sidebar-row-height);
+    padding-block: 0;
+    gap: 0.375rem;
+}
+
+body.lazopt-compact-sidebar .lazopt-compact-directory .directory-item.entry > .entry-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    line-height: normal;
+}
+
+/* Переменная участвует и в штатных смещениях липких заголовков вложенных папок. */
+body.lazopt-compact-sidebar .lazopt-compact-directory li.folder {
+    --folder-padding: 0.125rem;
+}
+
+body.lazopt-compact-sidebar .lazopt-compact-directory .folder-header {
+    padding-inline: 0.375rem;
+}
+
+body.lazopt-compact-sidebar .lazopt-compact-directory .folder-header .create-button {
+    min-height: 0;
+    line-height: normal;
+    transition: none;
+}
+
+body.lazopt-compact-sidebar .lazopt-compact-directory .folder-header .folder-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Сцены становятся строками с небольшой миниатюрой вместо фонового превью. */
+body.lazopt-compact-sidebar .scenes-sidebar.lazopt-compact-directory .scene > img {
+    flex: 0 0 var(--sidebar-item-height);
+    width: var(--sidebar-item-height);
+    height: var(--sidebar-item-height);
+    object-fit: cover;
+}
+
+body.lazopt-compact-sidebar .scenes-sidebar.lazopt-compact-directory .scene > .entry-name {
+    position: relative;
+    inset: auto;
+    align-content: center;
+    align-self: stretch;
+    text-align: start;
+    font-size: inherit;
+    box-shadow: none;
+}
+
+/* Баннеры компендиумов заменяются строками; значки прав и блокировки остаются. */
+body.lazopt-compact-sidebar .compendium-sidebar.lazopt-compact-directory .compendium :is(.compendium-banner, .compendium-footer) {
+    display: none;
+}
+
+body.lazopt-compact-sidebar .compendium-sidebar.lazopt-compact-directory .compendium .compendium-name {
+    position: relative;
+    inset: auto;
+    justify-content: flex-start;
+    padding-inline: 0.5rem;
+    align-self: stretch;
+}
+
+body.lazopt-compact-sidebar .compendium-sidebar.lazopt-compact-directory .compendium .compendium-name strong {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: inherit;
+    text-align: start;
+}
+
+body.lazopt-compact-sidebar .compendium-sidebar.lazopt-compact-directory .compendium .status-icons {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 0.375rem 0 0;
+}
+
+body.lazopt-compact-sidebar .lazopt-compact-directory :is(.entry-name, .compendium-name, .folder-name):focus-visible {
+    outline-offset: -2px;
+}

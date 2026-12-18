@@ -1,0 +1,50 @@
+﻿.lazopt-dice-tray {
+    display: flex;
+    flex: none;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 0.1rem;
+    width: 100%;
+    min-width: 0;
+    min-height: 1.8rem;
+    container: lazopt-dice-tray / inline-size;
+    pointer-events: all;
+}
+.lazopt-dice-tray button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 1.7rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-text-primary);
+    line-height: 1;
+}
+.lazopt-dice-tray button:hover,
+.lazopt-dice-tray button:focus-visible { background: color-mix(in srgb, currentColor 15%, transparent); }
+.lazopt-dice-tray button:focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
+.lazopt-dice-tray .lazopt-dice-mode { flex-grow: 0.65; font-size: 0.75rem; }
+.lazopt-dice-tray [aria-pressed="true"] { color: var(--color-warm-1); background: var(--color-cool-4); }
+.lazopt-die-icon {
+    font-size: 1.2rem;
+}
+.lazopt-die-percent { position: relative; width: 1.35rem; height: 1.35rem; }
+.lazopt-die-percent i {
+    position: absolute;
+    font-size: 0.95rem;
+}
+.lazopt-die-percent i:first-child { left: -0.1rem; top: 0; }
+.lazopt-die-percent i:last-child { right: -0.1rem; bottom: 0; }
+#chat-notifications:has(> .lazopt-dice-tray) { grid-template-rows: 1fr calc(var(--chat-input-height) + var(--chat-menu-height, 0px) + 10px) 1.8rem; }
+#chat-notifications > .lazopt-dice-tray { grid-row: 3; }
+
+@container lazopt-dice-tray (width < 16rem) {
+    .lazopt-die-icon { font-size: 0.95rem; }
+    .lazopt-die-percent { width: 0.95rem; height: 1rem; }
+    .lazopt-die-percent i { font-size: 0.7rem; }
+}

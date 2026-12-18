@@ -1,0 +1,139 @@
+<div class="lazopt-sa-shell lazopt-form-layout lazopt-tool" data-density="compact" tabindex="-1">
+
+    <button type="button" class="lazopt-sa-switch" data-act="navigation" aria-expanded="false">
+        <i class="fa-solid fa-folder-tree" inert></i><span>{{localize "LAZOPT.Features.sceneArchive.Browser.Browse"}}</span>
+    </button>
+    <aside class="lazopt-sa-rail">
+        <section class="lazopt-sa-rail-archives lazopt-section" data-tone="gold">
+            <header class="lazopt-sa-rail-head lazopt-heading">
+                <i class="fa-solid fa-box-archive" inert></i><h3>{{localize "LAZOPT.Features.sceneArchive.Browser.Archives"}}</h3>
+                <div class="lazopt-sa-rail-tools">
+                    <button type="button" class="lazopt-sa-icon-btn" data-act="refresh" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.Refresh"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Refresh"}}">
+                        <i class="fa-solid fa-rotate" inert></i>
+                    </button>
+                    <button type="button" class="lazopt-sa-icon-btn" data-act="export" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.Export"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Export"}}">
+                        <i class="fa-solid fa-file-export" inert></i>
+                    </button>
+                </div>
+            </header>
+            <div class="lazopt-sa-archives" data-archives></div>
+        </section>
+
+        <section class="lazopt-sa-rail-filters lazopt-section" data-tone="media" data-filters hidden>
+            <header class="lazopt-sa-rail-head lazopt-heading">
+                <i class="fa-solid fa-folder-tree" inert></i><h3>{{localize "LAZOPT.Features.sceneArchive.Browser.Folders"}}</h3>
+                <div class="lazopt-sa-rail-tools">
+                    <button type="button" class="lazopt-sa-icon-btn" data-act="expand-all" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.Expand"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Expand"}}">
+                        <i class="fa-solid fa-angles-down" inert></i>
+                    </button>
+                    <button type="button" class="lazopt-sa-icon-btn" data-act="collapse-all" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.Collapse"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Collapse"}}">
+                        <i class="fa-solid fa-angles-up" inert></i>
+                    </button>
+                </div>
+            </header>
+            <div class="lazopt-sa-tree" data-tree></div>
+
+            <details class="lazopt-sa-packs" data-tone="access" data-packs-box>
+                <summary class="lazopt-heading"><i class="fa-solid fa-book" inert></i><span>{{localize "LAZOPT.Features.sceneArchive.Browser.Packs"}}</span><small class="lazopt-badge" data-packs-summary></small><i class="fa-solid fa-chevron-right" inert></i></summary>
+                <div class="lazopt-sa-packs-tools">
+                    <button type="button" class="lazopt-sa-link" data-act="packs-all">{{localize "LAZOPT.Features.sceneArchive.Browser.All"}}</button>
+                    <button type="button" class="lazopt-sa-link" data-act="packs-none">{{localize "LAZOPT.Features.sceneArchive.Browser.None"}}</button>
+                </div>
+                <div class="lazopt-sa-packs-list" data-packs></div>
+            </details>
+        </section>
+    </aside>
+
+    <main class="lazopt-sa-main lazopt-section">
+        <div class="lazopt-sa-placeholder" data-placeholder></div>
+
+        <div class="lazopt-sa-browser" data-browser hidden>
+            <header class="lazopt-sa-toolbar">
+                <div class="lazopt-sa-search" data-search-wrap>
+                    <i class="fa-solid fa-magnifying-glass" inert></i>
+                    <input type="search" data-search placeholder="{{localize "LAZOPT.Features.sceneArchive.Browser.Search"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Search"}}" autocomplete="off">
+                    <button type="button" class="lazopt-sa-search-clear" data-act="clear-search" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Clear"}}">
+                        <i class="fa-solid fa-xmark" inert></i>
+                    </button>
+                </div>
+
+                <div class="lazopt-sa-slot" data-slot="sort"></div>
+
+                <label class="lazopt-sa-toggle lazopt-choice" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.Hide"}}">
+                    <input type="checkbox" data-hide-world>
+                    <span>{{localize "LAZOPT.Features.sceneArchive.Browser.Hide"}}</span>
+                </label>
+
+                <div class="lazopt-sa-seg">
+                    <button type="button" data-view="grid" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.Grid"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Grid"}}"><i class="fa-solid fa-table-cells-large" inert></i></button>
+                    <button type="button" data-view="list" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.List"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.List"}}"><i class="fa-solid fa-list" inert></i></button>
+                </div>
+
+                <input type="range" class="lazopt-sa-size" data-size min="0" max="4" step="1" data-tooltip="{{localize "LAZOPT.Features.sceneArchive.Browser.Size"}}" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Size"}}">
+            </header>
+
+            <div class="lazopt-sa-status">
+                <div class="lazopt-sa-status-info" data-results></div>
+                <div class="lazopt-sa-status-tools">
+                    <button type="button" class="lazopt-sa-link" data-act="select-all">{{localize "LAZOPT.Features.sceneArchive.Browser.SelectAll"}}</button>
+                    <button type="button" class="lazopt-sa-link" data-act="select-none">{{localize "LAZOPT.Features.sceneArchive.Browser.None"}}</button>
+                </div>
+            </div>
+
+            <div class="lazopt-sa-scroll lazopt-form-scroll" data-scroll tabindex="-1">
+                <div class="lazopt-sa-viewport" data-viewport>
+                    <div class="lazopt-sa-grid" data-grid></div>
+                    <div class="lazopt-sa-list" data-list hidden></div>
+                </div>
+                <div class="lazopt-sa-empty lazopt-empty" data-empty hidden></div>
+            </div>
+
+            <footer class="lazopt-sa-actionbar lazopt-form-actions">
+                <div class="lazopt-sa-action-options">
+                    <div class="lazopt-sa-field">
+                        <span>{{localize "LAZOPT.Features.sceneArchive.Browser.Duplicates"}}</span>
+                        <div class="lazopt-sa-slot" data-slot="duplicates"></div>
+                    </div>
+                    <div class="lazopt-sa-field">
+                        <span>{{localize "LAZOPT.Features.sceneArchive.Browser.Destination"}}</span>
+                        <div class="lazopt-sa-slot" data-slot="folder-mode"></div>
+                    </div>
+                </div>
+
+                <div class="lazopt-form-status"></div>
+                <button type="button" data-act="stop-import" hidden>
+                    <i class="fa-solid fa-stop" inert></i> {{localize "LAZOPT.Features.sceneArchive.Browser.Stop"}}
+                </button>
+                <button type="button" class="lazopt-primary-action" data-act="import" data-import-btn disabled>
+                    <i class="fa-solid fa-file-import" inert></i>
+                    <span data-import-label>{{localize "LAZOPT.Features.sceneArchive.Browser.Import"}}</span>
+                </button>
+            </footer>
+        </div>
+    </main>
+
+    <div class="lazopt-sa-lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Preview"}}" tabindex="-1" hidden>
+        <div class="lazopt-sa-lightbox-backdrop" data-act="close-preview"></div>
+        <button type="button" class="lazopt-sa-lightbox-nav prev" data-act="preview-prev" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Prev"}}">
+            <i class="fa-solid fa-chevron-left" inert></i>
+        </button>
+        <button type="button" class="lazopt-sa-lightbox-nav next" data-act="preview-next" aria-label="{{localize "LAZOPT.Features.sceneArchive.Browser.Next"}}">
+            <i class="fa-solid fa-chevron-right" inert></i>
+        </button>
+        <div class="lazopt-sa-lightbox-panel">
+            <div class="lazopt-sa-lightbox-media" data-preview-media></div>
+            <div class="lazopt-sa-lightbox-bar">
+                <div class="lazopt-sa-lightbox-info" data-preview-info></div>
+                <div class="lazopt-sa-lightbox-actions lazopt-form-actions">
+                    <button type="button" class="lazopt-sa-btn" data-act="preview-select" data-preview-select></button>
+                    <button type="button" class="lazopt-sa-btn" data-act="close-preview">
+                        <i class="fa-solid fa-xmark" inert></i> {{localize "LAZOPT.Features.sceneArchive.Browser.Close"}}
+                    </button>
+                    <button type="button" class="lazopt-primary-action" data-act="preview-import">
+                        <i class="fa-solid fa-download" inert></i> {{localize "LAZOPT.Features.sceneArchive.Browser.Import"}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

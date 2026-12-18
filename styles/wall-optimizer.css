@@ -1,0 +1,31 @@
+.lazopt-wall-dialog {
+    overflow-wrap: anywhere;
+
+    [hidden] { display: none; }
+    .lazopt-form-scroll { max-height: 65dvh; }
+    .hint { margin: 0; }
+    .form-group > label { flex: 2 1 11rem; }
+    .form-group > .form-fields { flex: 1 1 5rem; }
+
+    .lazopt-wall-optimizer-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--lazopt-space-md);
+    }
+    .lazopt-wall-optimizer-types, .lazopt-wall-optimizer-levels {
+        display: grid;
+        gap: var(--lazopt-space-sm);
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .lazopt-wall-optimizer-types {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    }
+    .lazopt-choice span { flex: 1; }
+    .lazopt-badge { padding-inline: var(--lazopt-space-xs); }
+    .lazopt-wall-optimizer-level-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lazopt-space-sm);
+    }
+    .lazopt-wall-optimizer-level-buttons button { flex: 1 1 auto; width: auto; }
+}

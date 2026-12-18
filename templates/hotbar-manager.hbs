@@ -1,0 +1,87 @@
+<form class="standard-form lazopt-form-layout lazopt-tool lazopt-hm-body">
+    <div class="lazopt-form-scroll">
+        <section class="lazopt-section" data-tone="sky">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.hotbarManager.Pages"}}</span>
+            </h3>
+            <div class="lazopt-panel-body">
+                <div class="lazopt-hm-toolbar">
+                    <label for="lazopt-hm-user">{{localize "LAZOPT.Features.hotbarManager.User"}}</label>
+                    <select id="lazopt-hm-user"></select>
+                    <div class="lazopt-hm-pages" role="group" aria-label="{{localize 'LAZOPT.Features.hotbarManager.Pages'}}">
+                        {{#each pages}}
+                        <button type="button" data-action="page" data-page="{{this}}">
+                            <span>{{this}}</span><small class="lazopt-badge" aria-hidden="true"></small>
+                        </button>
+                        {{/each}}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lazopt-section" data-tone="automation">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.hotbarManager.Slots"}}</span>
+                <small class="lazopt-badge" data-occupied></small>
+            </h3>
+            <div class="lazopt-panel-body">
+                <div class="lazopt-hm-grid" role="group" aria-label="{{localize 'LAZOPT.Features.hotbarManager.Slots'}}">
+                    {{#each slots}}
+                    <div class="lazopt-hm-slot">
+                        <button type="button" class="lazopt-hm-slot-main" data-action="pickMacro">
+                            <span class="lazopt-hm-key" aria-hidden="true">{{this}}</span>
+                            <img src="icons/svg/dice-target.svg" alt="" draggable="false" hidden>
+                            <i class="lazopt-hm-slot-icon fa-solid fa-plus" aria-hidden="true"></i>
+                            <span class="lazopt-hm-slot-name"></span>
+                            <i class="lazopt-hm-warning fa-solid fa-triangle-exclamation" aria-hidden="true" hidden></i>
+                        </button>
+                        <button type="button" class="lazopt-hm-remove" data-action="clearSlot" hidden>
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    {{/each}}
+                </div>
+
+                <p class="lazopt-callout">{{localize "LAZOPT.Features.hotbarManager.PickHelp"}}</p>
+                <details class="lazopt-auxiliary">
+                    <summary>{{localize "LAZOPT.Features.hotbarManager.ControlsTitle"}}</summary>
+                    <p>{{localize "LAZOPT.Features.hotbarManager.ControlsHelp"}}</p>
+                </details>
+
+                <div class="lazopt-hm-actions">
+                    <button type="button" class="lazopt-wrap-button" data-action="copyPage"><i class="fa-solid fa-copy" aria-hidden="true"></i>{{localize "LAZOPT.Features.hotbarManager.CopyPage"}}</button>
+                    <button type="button" class="lazopt-wrap-button" data-action="copyAll"><i class="fa-solid fa-clone" aria-hidden="true"></i>{{localize "LAZOPT.Features.hotbarManager.CopyAll"}}</button>
+                    <button type="button" class="lazopt-wrap-button" data-action="clearPage"><i class="fa-solid fa-trash" aria-hidden="true"></i>{{localize "LAZOPT.Features.hotbarManager.ClearPage"}}</button>
+                </div>
+            </div>
+        </section>
+
+        <details class="lazopt-section" data-tone="access">
+            <summary class="lazopt-heading">
+                <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.hotbarManager.PermissionsAndCleanup"}}</span>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </summary>
+            <div class="lazopt-panel-body">
+                <label class="lazopt-hm-permission">
+                    <span>{{localize "LAZOPT.Features.hotbarManager.GrantLevel"}}</span>
+                    <select name="permission">
+                        {{#each permissions}}
+                        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                        {{/each}}
+                    </select>
+                </label>
+                <p class="lazopt-callout">{{localize "LAZOPT.Features.hotbarManager.PermissionsHelp"}}</p>
+                <div class="lazopt-hm-actions">
+                    <button type="button" class="lazopt-wrap-button" data-action="syncPermissions"><i class="fa-solid fa-key" aria-hidden="true"></i>{{localize "LAZOPT.Features.hotbarManager.SyncPermissions"}}</button>
+                    <button type="button" class="lazopt-wrap-button" data-action="removeBroken"><i class="fa-solid fa-link-slash" aria-hidden="true"></i><span></span></button>
+                </div>
+            </div>
+        </details>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+    </footer>
+</form>

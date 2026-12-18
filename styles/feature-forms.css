@@ -1,0 +1,85 @@
+/* Общие блоки форм, которые модуль размечает самостоятельно. */
+.lazopt-form-layout {
+    --lazopt-form-line: color-mix(in srgb, currentColor 20%, transparent);
+    --lazopt-form-surface: color-mix(in srgb, currentColor 5%, transparent);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+    gap: 0.65rem;
+    margin: 0;
+}
+
+.lazopt-form-scroll {
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 0;
+    gap: 0.65rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 2px 0.25rem 2px 2px;
+}
+
+.lazopt-form-panel {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem;
+    border: 1px solid var(--lazopt-form-line, var(--color-border));
+    border-radius: 0.45rem;
+    background: var(--lazopt-form-surface, transparent);
+    overflow-wrap: anywhere;
+}
+
+.lazopt-form-panel > legend {
+    padding-inline: 0.25rem;
+    font-weight: 600;
+}
+
+.lazopt-form-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding-block-start: 0.55rem;
+    border-block-start: 1px solid var(--lazopt-form-line, var(--color-border));
+}
+
+.lazopt-form-actions button,
+.lazopt-wrap-button {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--input-height, 2rem);
+    block-size: auto;
+    padding-block: 0.2rem;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+button.lazopt-primary-action:not(:disabled) {
+    --button-border-color: var(--color-border-highlight, currentColor);
+    --button-background-color: color-mix(in srgb, var(--color-border-highlight, currentColor) 14%, transparent);
+    font-weight: 600;
+}
+
+.lazopt-form-layout :is(input, select, textarea) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.lazopt-form-status {
+    flex: 1 0 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.lazopt-form-status p { margin: 0; }
+.lazopt-form-status progress { width: 100%; }
+.lazopt-form-status:has(p:empty):not(:has(progress:not([hidden]))) { display: none; }

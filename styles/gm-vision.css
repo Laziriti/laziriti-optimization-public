@@ -1,0 +1,3 @@
+#board.lazopt-gm-vision {
+    filter: brightness(var(--lazopt-gm-vision-brightness));
+}

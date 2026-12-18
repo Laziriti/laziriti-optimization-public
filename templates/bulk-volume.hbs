@@ -1,0 +1,74 @@
+<form class="lazopt-bulk-volume-form standard-form lazopt-form-layout lazopt-tool">
+    <div class="lazopt-form-scroll">
+        <fieldset data-controls>
+            <section class="lazopt-section" data-tone="sky" aria-labelledby="lazopt-volume-1">
+                <h3 class="lazopt-heading" id="lazopt-volume-1"><i class="fa-solid fa-list-music" aria-hidden="true"></i>{{localize "LAZOPT.Features.bulkVolume.UI.Scope"}}</h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-bulk-volume-options">
+                        <label class="lazopt-choice"><input type="radio" name="scope" value="all" checked>
+                            {{localize "LAZOPT.Features.bulkVolume.UI.All"}}
+                        </label>
+                        <label class="lazopt-choice"><input type="radio" name="scope" value="drop">
+                            {{localize "LAZOPT.Features.bulkVolume.UI.Selected"}}
+                        </label>
+                    </div>
+                    <div class="lazopt-dropzone" data-dropzone tabindex="-1" hidden>
+                        <div class="lazopt-drop-heading"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.bulkVolume.UI.Drop"}}</span></div>
+                        <div class="lazopt-chips" data-items></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lazopt-section" data-tone="media" aria-labelledby="lazopt-volume-2">
+                <h3 class="lazopt-heading" id="lazopt-volume-2"><i class="fa-solid fa-wave-square" aria-hidden="true"></i>{{localize "LAZOPT.Features.bulkVolume.UI.Channels"}}</h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-bulk-volume-options">
+                        {{#each channels}}
+                        <label class="lazopt-choice"><input type="checkbox" name="channel" value="{{id}}" checked>
+                            {{localize label}} <small class="lazopt-badge" data-channel-count="{{id}}">0</small>
+                        </label>
+                        {{/each}}
+                    </div>
+                    <label class="lazopt-choice"><input type="checkbox" name="onlyPlaying">
+                        {{localize "LAZOPT.Features.bulkVolume.UI.Playing"}}
+                    </label>
+                </div>
+            </section>
+
+            <section class="lazopt-section" data-tone="" aria-labelledby="lazopt-volume-3">
+                <h3 class="lazopt-heading" id="lazopt-volume-3"><i class="fa-solid fa-sliders" aria-hidden="true"></i>{{localize "LAZOPT.Features.bulkVolume.UI.Mode"}}</h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-bulk-volume-options">
+                        <label class="lazopt-choice"><input type="radio" name="mode" value="set" checked>
+                            {{localize "LAZOPT.Features.bulkVolume.UI.Set"}}
+                        </label>
+                        <label class="lazopt-choice"><input type="radio" name="mode" value="relative">
+                            {{localize "LAZOPT.Features.bulkVolume.UI.Relative"}}
+                        </label>
+                        <label class="lazopt-choice"><input type="radio" name="mode" value="offset">
+                            {{localize "LAZOPT.Features.bulkVolume.UI.Offset"}}
+                        </label>
+                    </div>
+                    <div class="lazopt-bulk-volume-inputs">
+                        <label>
+                            <input type="number" name="value" step="1" required
+                                   aria-label="{{localize 'LAZOPT.Features.bulkVolume.UI.Value'}}">
+                            <span aria-hidden="true">%</span>
+                        </label>
+                        <input type="range" name="slider" step="1"
+                               aria-label="{{localize 'LAZOPT.Features.bulkVolume.UI.Value'}}">
+                    </div>
+                    <div class="lazopt-bulk-volume-presets" data-presets></div>
+                    <p class="lazopt-callout" data-example></p>
+                </div>
+            </section>
+        </fieldset>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="button" data-cancel>{{localize "Cancel"}}</button>
+        <button type="submit" data-apply class="lazopt-primary-action" disabled>
+            <i class="fa-solid fa-check" inert></i> {{localize "LAZOPT.Features.bulkVolume.UI.Apply"}}
+        </button>
+    </footer>
+</form>

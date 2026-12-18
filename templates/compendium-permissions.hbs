@@ -1,0 +1,74 @@
+<form class="standard-form lazopt-form-layout lazopt-tool lazopt-compendium-permissions-form" data-density="compact">
+    <fieldset class="lazopt-form-scroll" {{#if saving}}disabled{{/if}}>
+        <section class="lazopt-section" data-tone="sky">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-book-atlas" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.compendiumPermissions.UI.Packs"}}</span>
+            </h3>
+            <div class="lazopt-panel-body">
+                <label class="lazopt-compendium-permissions-type">
+                    {{localize "LAZOPT.Features.compendiumPermissions.UI.Type"}}
+                    <select name="documentType">
+                        <option value="">{{localize "LAZOPT.Features.compendiumPermissions.UI.NoType"}}</option>
+                        {{#each types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                    </select>
+                </label>
+                <div class="lazopt-dropzone lazopt-drop-heading" data-lazopt-compendium-drop>
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    {{localize "LAZOPT.Features.compendiumPermissions.UI.Drop"}}
+                </div>
+                {{#if sources}}
+                    <ul class="lazopt-chips">
+                        {{#each sources}}
+                            <li class="lazopt-chip" title="{{name}}">
+                                <i class="fa-solid {{#if folder}}fa-folder{{else}}fa-book-atlas{{/if}}" aria-hidden="true"></i>
+                                <span>{{name}}</span>
+                                <button type="button" data-action="removeSource" data-source="{{key}}"
+                                    aria-label="{{localize 'LAZOPT.Features.compendiumPermissions.UI.Remove' name=name}}">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                            </li>
+                        {{/each}}
+                    </ul>
+                {{/if}}
+                {{#if rows}}
+                    <details data-selection {{#if expanded}}open{{/if}}>
+                        <summary>{{localize "LAZOPT.Features.compendiumPermissions.UI.Selected" count=rows.length writable=writable}}</summary>
+                        <ul class="lazopt-pack-list">
+                            {{#each rows}}
+                                <li title="{{id}}">
+                                    {{label}}{{#unless allowed}} <span class="hint">({{localize "LAZOPT.Features.compendiumPermissions.UI.ReadOnly"}})</span>{{/unless}}
+                                </li>
+                            {{/each}}
+                        </ul>
+                    </details>
+                {{/if}}
+            </div>
+        </section>
+        <section class="lazopt-section" data-tone="access">
+            <h3 class="lazopt-heading">
+                <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+                <span>{{localize "LAZOPT.Features.compendiumPermissions.UI.Roles"}}</span>
+            </h3>
+            <div class="lazopt-panel-body">
+                <p class="lazopt-callout">{{localize "LAZOPT.Features.compendiumPermissions.UI.RoleHint"}}</p>
+                {{#each roles}}
+                    <div class="lazopt-role">
+                        <label for="lazopt-compendium-permissions-role-{{role}}">{{label}}</label>
+                        <select id="lazopt-compendium-permissions-role-{{role}}" name="{{role}}">
+                            {{#each levels}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                        </select>
+                        {{#if users}}<p class="hint">{{users}}</p>{{/if}}
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+    </fieldset>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="submit" class="lazopt-primary-action" disabled>
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            {{localize "LAZOPT.Features.compendiumPermissions.UI.Apply"}}
+        </button>
+    </footer>
+</form>

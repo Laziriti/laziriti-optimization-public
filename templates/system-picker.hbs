@@ -1,0 +1,13 @@
+<div class="lazopt-systems" role="group" aria-label="{{localize "LAZOPT.SystemMenu.Pick"}}">
+    <span class="lazopt-systems-caption">{{localize "LAZOPT.SystemMenu.Pick"}}</span>
+    {{#each systems}}
+    <button type="button" class="lazopt-system{{#if selected}} selected{{/if}}{{#if unavailable}} unavailable{{/if}}"
+            data-action="selectSystem" data-system="{{id}}" aria-pressed="{{selected}}"
+            {{#if unavailable}}aria-disabled="true" data-tooltip="LAZOPT.SystemMenu.NotInWorld"{{/if}}>
+        <i class="{{icon}}" inert></i>
+        <span class="lazopt-system-name">{{label}}</span>
+        {{#if current}}<span class="lazopt-system-badge">{{localize "LAZOPT.SystemMenu.Current"}}</span>{{/if}}
+        {{#if total}}<span class="lazopt-system-count" data-tooltip="LAZOPT.SystemMenu.CountHint">{{active}}/{{total}}</span>{{/if}}
+    </button>
+    {{/each}}
+</div>

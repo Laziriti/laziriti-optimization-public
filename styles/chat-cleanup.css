@@ -1,0 +1,19 @@
+.chat-sidebar #chat-controls:has(> .control-buttons > .lazopt-chat-cleanup) {
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+#lazopt-chat-cleanup-review .lazopt-form-status {
+    flex-basis: 100%;
+}
+
+#lazopt-chat-cleanup-review .lazopt-form-actions button {
+    flex: 1 1 auto;
+    white-space: normal;
+}
+
+#lazopt-chat-cleanup-review .lazopt-panel-body .lazopt-heading {
+    background: var(--lazopt-form-surface);
+    border-radius: var(--lazopt-radius-sm);
+    overflow-wrap: anywhere;
+}

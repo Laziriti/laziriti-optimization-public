@@ -1,0 +1,67 @@
+.lazopt-audio-import .window-content {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.lazopt-audio-import-form {
+    fieldset.lazopt-panel-body {
+        margin: 0;
+        border: 0;
+        min-width: 0;
+    }
+
+    .lazopt-heading, .lazopt-audio-path-label, .lazopt-audio-path-row, .lazopt-audio-toggles {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--lazopt-space-sm);
+    }
+
+    [data-source] {
+        color: var(--color-text-secondary);
+        font-weight: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .lazopt-audio-path-row input { flex: 1 1 12rem; width: auto; }
+    .lazopt-audio-path-row button, [data-toggle-all] { width: auto; }
+
+    .lazopt-audio-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(clamp(40%, 13rem, 100%), 1fr));
+        gap: var(--lazopt-space-md);
+    }
+    .lazopt-audio-options label {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: end;
+        gap: var(--lazopt-space-sm);
+    }
+    .lazopt-audio-path-label { justify-content: space-between; }
+    .lazopt-audio-options :is(select, input) { width: 100%; margin-inline: 0; }
+
+    [data-preview] {
+        max-height: 16rem;
+        list-style: none;
+        margin: 0;
+        padding: var(--lazopt-space-xs);
+        overflow: auto;
+    }
+    [data-preview]:empty { display: none; }
+    [data-preview] li + li { margin-top: var(--lazopt-space-sm); }
+    [data-preview] .lazopt-choice {
+        display: flex;
+        padding: var(--lazopt-space-md);
+        gap: var(--lazopt-space-md);
+    }
+    [data-preview] span { flex: 1; min-width: 0; }
+    [data-preview] span small {
+        display: block;
+        margin-top: var(--lazopt-space-xs);
+        font-size: var(--font-size-12);
+        color: var(--color-text-secondary);
+    }
+    [data-warnings] { --lazopt-accent: var(--lazopt-warning); }
+    [data-warnings] summary { cursor: pointer; color: var(--lazopt-warning); }
+    [data-warnings] p { max-height: 6rem; overflow: auto; white-space: pre-line; }
+}

@@ -1,0 +1,119 @@
+<form class="standard-form lazopt-macro-sets-form lazopt-form-layout lazopt-tool" data-density="compact" autocomplete="off" novalidate>
+    <div class="lazopt-form-scroll">
+        <fieldset name="details">
+            <section class="lazopt-section" data-tone="sky">
+                <h3 class="lazopt-heading">
+                    <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                    <span>{{localize "LAZOPT.Features.macroSets.UI.Setup"}}</span>
+                </h3>
+                <div class="lazopt-panel-body">
+                    <label class="lazopt-macro-sets-field">
+                        <span>{{localize "LAZOPT.Features.macroSets.UI.EditSet"}}</span>
+                        <select name="savedSet"></select>
+                    </label>
+
+                    <div class="lazopt-macro-sets-columns">
+                        <label class="lazopt-macro-sets-field">
+                            <span>{{localize "LAZOPT.Features.macroSets.UI.Title"}}</span>
+                            <input type="text" name="title" required>
+                        </label>
+                        <label class="lazopt-macro-sets-field">
+                            <span>{{localize "LAZOPT.Features.macroSets.UI.Mode"}}</span>
+                            <select name="mode">
+                                <option value="list">{{localize "LAZOPT.Features.macroSets.UI.ListMode"}}</option>
+                                <option value="sequence">{{localize "LAZOPT.Features.macroSets.UI.SequenceMode"}}</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="lazopt-macro-sets-field">
+                        <label for="lazopt-macro-set-img">{{localize "LAZOPT.Features.macroSets.UI.Image"}}</label>
+                        <div class="lazopt-macro-sets-image">
+                            <img data-macro-set-preview alt="">
+                            <input type="text" name="img" id="lazopt-macro-set-img">
+                            {{#if canBrowse}}
+                                <button type="button" data-macro-set-action="pick" title="{{localize "LAZOPT.Features.macroSets.UI.PickImage"}}"
+                                    aria-label="{{localize "LAZOPT.Features.macroSets.UI.PickImage"}}">
+                                    <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                                </button>
+                            {{/if}}
+                        </div>
+                    </div>
+
+                    <label class="lazopt-macro-sets-field" data-macro-set-list-options>
+                        <span>{{localize "LAZOPT.Features.macroSets.UI.ListView"}}</span>
+                        <select name="view">
+                            <option value="full">{{localize "LAZOPT.Features.macroSets.UI.FullView"}}</option>
+                            <option value="compact">{{localize "LAZOPT.Features.macroSets.UI.CompactView"}}</option>
+                        </select>
+                    </label>
+                    <div class="lazopt-macro-sets-columns" data-macro-set-sequence-options hidden>
+                        <label class="lazopt-macro-sets-field">
+                            <span>{{localize "LAZOPT.Features.macroSets.UI.DefaultDelay"}}</span>
+                            <input type="number" name="defaultDelay" min="0" max="{{maxDelay}}" step="1">
+                        </label>
+                        <label class="lazopt-choice">
+                            <input type="checkbox" name="stopOnError">
+                            {{localize "LAZOPT.Features.macroSets.UI.StopOnError"}}
+                        </label>
+                    </div>
+                </div>
+            </section>
+            <section class="lazopt-section" data-tone="automation">
+                <h3 class="lazopt-heading">
+                    <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+                    <span>{{localize "LAZOPT.Features.macroSets.UI.Contents"}}</span>
+                    <small class="lazopt-badge" data-macro-set-count></small>
+                </h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-dropzone lazopt-drop-heading" data-macro-set-drop>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <div>
+                            <strong>{{localize "LAZOPT.Features.macroSets.UI.DropTitle"}}</strong>
+                            <small>{{localize "LAZOPT.Features.macroSets.UI.DropHint"}}</small>
+                        </div>
+                    </div>
+                    <label class="lazopt-choice">
+                        <input type="checkbox" name="recursive" checked>
+                        {{localize "LAZOPT.Features.macroSets.UI.Recursive"}}
+                    </label>
+                    <div class="lazopt-empty" data-macro-set-empty>
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        <span>{{localize "LAZOPT.Features.macroSets.UI.NoEntries"}}</span>
+                    </div>
+                    <ol class="lazopt-macro-sets-entries" data-macro-set-entries></ol>
+                    <template>
+                        <li>
+                            <img alt="" loading="lazy">
+                            <div class="lazopt-macro-sets-entry-info">
+                                <strong data-macro-set-name></strong>
+                                <label title="{{localize "LAZOPT.Features.macroSets.UI.DelayHint"}}">
+                                    <span>{{localize "LAZOPT.Features.macroSets.UI.DelayAfter"}}</span>
+                                    <input type="number" min="0" max="{{maxDelay}}" step="1">
+                                </label>
+                            </div>
+                            <div class="lazopt-macro-sets-entry-actions">
+                                <button type="button" data-macro-set-action="up" title="{{localize "LAZOPT.Features.macroSets.UI.Up"}}"
+                                    aria-label="{{localize "LAZOPT.Features.macroSets.UI.Up"}}"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+                                <button type="button" data-macro-set-action="down" title="{{localize "LAZOPT.Features.macroSets.UI.Down"}}"
+                                    aria-label="{{localize "LAZOPT.Features.macroSets.UI.Down"}}"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                                <button type="button" data-macro-set-action="remove" title="{{localize "LAZOPT.Features.macroSets.UI.Remove"}}"
+                                    aria-label="{{localize "LAZOPT.Features.macroSets.UI.Remove"}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+                            </div>
+                        </li>
+                    </template>
+                </div>
+            </section>
+        </fieldset>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="button" data-macro-set-action="copy" hidden>
+            <i class="fa-solid fa-clone" aria-hidden="true"></i>{{localize "LAZOPT.Features.macroSets.UI.SaveCopy"}}
+        </button>
+        <button type="button" data-macro-set-action="code">
+            <i class="fa-solid fa-code" aria-hidden="true"></i>{{localize "LAZOPT.Features.macroSets.UI.ShowCode"}}
+        </button>
+        <button type="submit" data-macro-set-save class="lazopt-primary-action"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span></span></button>
+    </footer>
+</form>

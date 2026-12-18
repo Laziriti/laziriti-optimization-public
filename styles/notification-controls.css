@@ -1,0 +1,14 @@
+#notifications > .lazopt-notifications-control {
+    position: absolute;
+    inset-block-start: 0;
+    align-self: flex-end;
+    translate: calc(100% + 0.75rem);
+}
+
+#notifications:not(:has(> .notification)) > .lazopt-notifications-control {
+    display: none;
+}
+
+.lazopt-notifications-clear {
+    pointer-events: auto;
+}

@@ -1,0 +1,234 @@
+.lazopt-timer,
+.lazopt-timer-live {
+    --lazopt-timer-accent: var(--color-light-1);
+    --lazopt-timer-surface: var(--color-cool-5-90);
+    --lazopt-timer-border: var(--color-cool-3);
+    display: grid;
+    align-items: center;
+    column-gap: .75rem;
+    min-width: 0;
+    color: var(--color-light-1);
+    background: var(--lazopt-timer-surface);
+    border: 1px solid var(--lazopt-timer-border);
+    border-radius: .65rem;
+    padding: .55rem .75rem;
+}
+
+.lazopt-timer {
+    position: fixed;
+    top: .75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: calc(var(--z-index-notifications, 10000) + 1);
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    width: max-content;
+    max-width: min(24rem, calc(100vw - 1.5rem));
+    box-sizing: border-box;
+    box-shadow: 0 .25rem 1rem #0006;
+    font-family: var(--font-body);
+    pointer-events: none;
+}
+
+.lazopt-timer.is-gm {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.lazopt-timer.is-gm:hover,
+.lazopt-timer.is-gm:focus-within {
+    border-color: var(--lazopt-timer-accent);
+}
+
+.lazopt-timer-caption {
+    display: grid;
+    gap: .12rem;
+    min-width: 0;
+}
+
+.lazopt-timer-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.lazopt-timer-time {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--lazopt-timer-accent);
+}
+
+.lazopt-timer-status {
+    color: var(--lazopt-timer-accent);
+    font-size: .75rem;
+    line-height: 1.2;
+}
+
+.lazopt-timer-status:empty { display: none; }
+.lazopt-timer.is-paused { --lazopt-timer-accent: var(--color-light-3); }
+.lazopt-timer.is-ending { --lazopt-timer-accent: var(--color-level-warning); }
+.lazopt-timer.is-finished { --lazopt-timer-accent: color-mix(in srgb, var(--color-level-error) 48%, var(--color-light-1)); }
+.lazopt-timer-live {
+    --lazopt-timer-accent: var(--color-text-primary);
+    --lazopt-timer-surface: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+    --lazopt-timer-border: var(--color-border);
+    color: var(--color-text-primary);
+}
+.lazopt-timer-live.is-ending { border-color: var(--color-level-warning); }
+.lazopt-timer-live[data-mode="finished"] { border-color: var(--color-level-error); }
+
+.lazopt-timer .lazopt-timer-manage {
+    grid-column: 4;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid var(--lazopt-timer-border);
+    border-radius: .4rem;
+    color: inherit;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    box-shadow: none;
+    font-size: .75rem;
+}
+
+.lazopt-timer .lazopt-timer-manage:is(:hover, :focus-visible) {
+    color: var(--color-cool-5);
+    background: var(--lazopt-timer-accent);
+}
+
+.lazopt-timer-caption { grid-column: 2; }
+.lazopt-timer-time { grid-column: 3; }
+
+.lazopt-timer-visual,
+.lazopt-timer .lazopt-timer-track { display: none; }
+
+.lazopt-timer-track {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    display: block;
+    height: .25rem;
+    margin-top: .45rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.lazopt-timer-track::before {
+    content: "";
+    display: block;
+    width: calc(var(--timer-progress, 0) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lazopt-timer-accent);
+}
+
+.lazopt-timer[data-style="bar"] .lazopt-timer-track { display: block; }
+
+.lazopt-timer[data-style="hourglass"] .lazopt-timer-visual {
+    display: grid;
+    align-items: stretch;
+    width: 1.15rem;
+    height: 1.55rem;
+    border-block: .13rem solid var(--lazopt-timer-accent);
+}
+
+.lazopt-timer-glass {
+    position: relative;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    clip-path: polygon(4% 0, 96% 0, 87% 28%, 60% 50%, 87% 72%, 96% 100%, 4% 100%, 13% 72%, 40% 50%, 13% 28%);
+}
+
+.lazopt-timer-glass::before,
+.lazopt-timer-glass::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    background: var(--lazopt-timer-accent);
+}
+
+.lazopt-timer-glass::before {
+    bottom: 50%;
+    height: calc(var(--timer-progress) * 47%);
+}
+
+.lazopt-timer-glass::after {
+    bottom: 0;
+    height: calc((1 - var(--timer-progress)) * 47%);
+}
+
+.lazopt-timer-form { flex: 1 1 auto; max-height: calc(100dvh - 7rem); }
+
+.lazopt-timer-live {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--lazopt-space-lg);
+    border-radius: var(--lazopt-radius);
+}
+
+.lazopt-timer-live .lazopt-timer-caption { grid-column: 1; }
+.lazopt-timer-live .lazopt-timer-time { grid-column: 2; font-size: 2rem; }
+.lazopt-timer-live[data-mode="hidden"] { --lazopt-timer-accent: var(--color-text-secondary); }
+
+.lazopt-timer-buttons,
+.lazopt-timer-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lazopt-space-sm);
+}
+
+.lazopt-timer-buttons[hidden] { display: none; }
+.lazopt-timer-buttons button,
+.lazopt-timer-presets button { flex: 1 1 auto; width: auto; }
+.lazopt-timer-presets button { font-variant-numeric: tabular-nums; }
+.lazopt-timer-presets button[aria-pressed="true"] {
+    border-color: var(--lazopt-accent);
+    background: color-mix(in srgb, var(--lazopt-accent) var(--lazopt-tint), transparent);
+    font-weight: bold;
+}
+
+.lazopt-timer-duration {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: var(--lazopt-space-md);
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.lazopt-timer-duration label {
+    display: grid;
+    align-content: start;
+    gap: var(--lazopt-space-sm);
+}
+
+.lazopt-timer-duration input {
+    width: 100%;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.lazopt-timer-field {
+    display: grid;
+    gap: var(--lazopt-space-sm);
+    min-width: 0;
+}
+
+.lazopt-timer-controls .lazopt-timer-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.lazopt-timer-controls .window-content { container: lazopt-timer-controls / inline-size; overflow: hidden; }
+
+@container lazopt-timer-controls (width < 16rem) {
+    .lazopt-timer-live { grid-template-columns: minmax(0, 1fr); gap: var(--lazopt-space-sm); }
+    .lazopt-timer-live .lazopt-timer-time { grid-column: 1; }
+}

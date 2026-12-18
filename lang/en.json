@@ -1,0 +1,2606 @@
+{
+  "LAZOPT": {
+    "ToolForms": {
+      "Saving": "Saving…",
+      "SaveError": "Could not save changes.",
+      "Unchanged": "No changes",
+      "Details": "Details ({count})"
+    },
+    "Tools": {
+      "Stored": "Saved profiles",
+      "NoProfiles": "No saved profiles yet",
+      "RemoveProfile": "Delete",
+      "WillReplace": "Confirm to replace the profile with this name.",
+      "WillSave": "Your current personal settings will be saved.",
+      "PickProfile": "Choose a profile to review changes or enter a name to save.",
+      "Profiles": "Profiles",
+      "ProfileHint": "Profiles store personal settings from both menus in this browser for your user and world. Enter an existing name to replace it.",
+      "New": "Profile name to save",
+      "Load": "Load",
+      "Delete": "Delete profile?",
+      "Replace": "Replace profile?",
+      "Saved": "Profiles updated.",
+      "Report": "Report",
+      "Copy": "Copy",
+      "Timing": "Last synchronous start or restart time",
+      "History": "Recent feature setting changes this session (up to 100)",
+      "active": "Active",
+      "off": "Off",
+      "locked": "Locked by GM",
+      "shared": "Shared",
+      "error": "Errors",
+      "MissingMethod": "Incompatible API. Missing method {name}.",
+      "State": "Filter by status",
+      "All": "All states",
+      "Favorites": "Favorites",
+      "Modified": "Modified",
+      "Foreign": "Source world is different or unknown. Review world and user settings before selecting them. IDs may differ.",
+      "Apply": "Apply selected",
+      "client": "Browser",
+      "user": "World user",
+      "world": "World",
+      "Yes": "Yes",
+      "No": "No"
+    },
+    "Menu": {
+      "QueryEmpty": "No features match “{query}”.",
+      "ClearFilters": "Clear filters",
+      "Visible": "Showing {count} of {total} features",
+      "ResetCss": "Clear CSS",
+      "ResetCssHint": "Choose which stylesheet to clear. Clearing world CSS changes the appearance for everyone in this world.",
+      "BothCss": "Both styles",
+      "Title": "Laziriti Optimization",
+      "Name": "Optimization settings",
+      "Label": "Open",
+      "Hint": "General Foundry optimizations and diagnostics in one window. Game-system optimizations live in the neighbouring \"System optimizations\" window.",
+      "Enabled": "Enabled",
+      "PersonalEnabled": "Enable for yourself",
+      "WorldEnabled": "Enabled for this world",
+      "Active": "running",
+      "Inactive": "off",
+      "Reset": "Reset this tab",
+      "Save": "Save",
+      "Done": "Done",
+      "News": {
+        "new": "New",
+        "updated": "Updated"
+      },
+      "Empty": "No optimizations are available here yet.",
+      "Search": "Search settings…",
+      "ListSearch": "Search…",
+      "SearchEmpty": "Nothing found.",
+      "Export": "Export",
+      "Import": "Import",
+      "ExportHint": "Save the module settings to a file",
+      "ImportHint": "Load the module settings from a file",
+      "KindFilter": "Optimization type",
+      "GmOnly": "GM only",
+      "GmOnlyHint": "This optimization runs and is visible to the Game Master only.",
+      "GmManaged": "GM managed",
+      "GmManagedHint": "A GM can enable this feature for themselves or for everyone in the world.",
+      "Locked": "Locked by the GM",
+      "LockedHint": "The GM has forbidden this optimization for players: it is off and cannot be enabled."
+    },
+    "Kinds": {
+      "all": "All types",
+      "optimization": "Optimizations",
+      "convenience": "Convenience",
+      "diagnostic": "Diagnostics"
+    },
+    "IO": {
+      "Changes": "Settings changes",
+      "Before": "Current",
+      "After": "New",
+      "EmptyValue": "Empty",
+      "Selected": "Selected changes · Personal {personal} · World {world}",
+      "SelectChanges": "Select changes to apply.",
+      "Review": "Personal changes: {personal}. Changes affecting everyone in this world: {world}.",
+      "PersonalOnly": "Only my settings",
+      "IncludeWorld": "Apply all, including world settings",
+      "Exported": "Settings saved to \"{name}\".",
+      "Imported": "Settings import: applied {applied}, unchanged {unchanged}, skipped {skipped}, rejected {failed}.",
+      "BadFile": "This is not a Laziriti Optimization settings file.",
+      "UnsupportedVersion": "This version of Laziriti Optimization cannot read the settings file format."
+    },
+    "Notifications": {
+      "EnableFailed": "Laziriti Optimization: failed to enable \"{name}\". See the console (F12).",
+      "LegacyDisabled": "Laziriti Optimization: disabled running macros ({list}) — the module replaces them now.",
+      "Locked": "Laziriti Optimization: the GM has forbidden \"{name}\", it cannot be enabled."
+    },
+    "Settings": {
+      "debug": {
+        "Name": "Debug log",
+        "Hint": "Verbose module messages in the browser console."
+      },
+      "lockedFeatures": {
+        "Name": "Forbid optimizations for players",
+        "Hint": "Checked optimizations are forced off for players and cannot be enabled (the toggle in the module window is locked). The GM is not affected. Players' own settings are not erased: when the lock is removed the optimization returns to its previous state. This guards against accidental enabling, not deliberate circumvention: the module runs on the client side."
+      }
+    },
+    "Features": {
+      "cameraBounds": {
+        "Picker": {
+          "Current": "Current scene",
+          "NoCurrent": "No scene is open",
+          "Unfiled": "Unfiled",
+          "Search": "Find a scene or folder…",
+          "Expand": "Expand all folders",
+          "Collapse": "Collapse all folders",
+          "Empty": "No other matching scenes",
+          "Selected": "Selected / total scenes"
+        },
+        "Name": "Keep camera within background",
+        "Hint": "The GM selects scenes and participants, including themselves. The camera stays within the background texture: zooming out stops when the image fills the screen, and panning stops at its edges. Different screen and image proportions require panning to see the entire image. Uses the current level's background offset, scale and rotation; transparent areas inside the image remain visible. No restriction applies without a loaded background.",
+        "Settings": {
+          "scenes": {
+            "Name": "Restrict on scenes",
+            "Hint": "Select scenes. Other scenes keep normal camera behavior. An empty list applies no restrictions."
+          },
+          "users": {
+            "Name": "Restrict participants",
+            "Hint": "Select players and optionally GMs. The selection applies to all selected scenes and includes offline participants. An empty list applies no restrictions."
+          }
+        }
+      },
+      "dnd5eCompactLegendaryResistances": {
+        "Name": "Compact legendary resistances (D&D 5e)",
+        "Hint": "Native NPC sheets show a limited number of legendary resistance shields and a counter for the rest: for example, 3 shields and +997 for a maximum of 1000. Shields are selected near the current spending boundary so normal clicks can still spend and restore the resource. Resource values are unchanged. Tidy sheets are not affected.",
+        "CounterHint": "Remaining: {remaining} of {max}. Hidden icons: {hidden} (including spent uses).",
+        "Settings": {
+          "limit": {
+            "Name": "Maximum shields",
+            "Hint": "From 2 to 10; defaults to 3. Smaller resource pools keep their normal appearance. The number next to the shields counts hidden icons; hover over it to see the remaining resource."
+          }
+        }
+      },
+      "tokenLight": {
+        "Name": "Token light",
+        "Hint": "Adds a light bulb to token controls. Select tokens to apply a preset, customize their light or turn it off. Changes are saved on the scene.",
+        "Select": "Select one or more tokens first.",
+        "Skipped": "Skipped {count} tokens you cannot edit.",
+        "Failed": "Could not update token lighting.",
+        "Count": "Selected: {count}",
+        "Torch": "Torch",
+        "Candle": "Candle",
+        "Lantern": "Lantern",
+        "Beam": "Bullseye lantern",
+        "Daylight": "Daylight",
+        "Magic": "Magic light",
+        "Custom": "Custom light",
+        "Off": "Turn off light",
+        "Bright": "Bright",
+        "Dim": "Dim",
+        "Color": "Color",
+        "Alpha": "Color intensity",
+        "Angle": "Angle (°)",
+        "Animation": "Animation",
+        "None": "None",
+        "Speed": "Speed",
+        "Intensity": "Intensity",
+        "Apply": "Apply",
+        "Back": "Back"
+      },
+      "selectDoors": {
+        "Name": "Door Selection",
+        "Hint": "Adds a wall tool that keeps only standard and secret doors in the current selection.",
+        "Action": "Keep Only Doors Selected",
+        "NoSelection": "Select walls first.",
+        "AlreadyFiltered": "Only doors are selected ({count}).",
+        "Filtered": "{count} doors remain selected.",
+        "NoDoors": "There are no doors in the selected walls."
+      },
+      "wallGapRepair": {
+        "Name": "Repair Wall Joints",
+        "Hint": "Adds a Wall Controls tool for closing small gaps in the current scene. Preview the changes and undo them while the window is open.",
+        "Scene": "Scene “{scene}” · {count} walls",
+        "EndpointRadius": "Between endpoints (px)",
+        "TeeRadius": "Endpoint to segment (px)",
+        "PreviewHint": "Review the junctions before saving changes.",
+        "Applying": "Saving wall joints…",
+        "EmptyRadius": "Set at least one radius above zero.",
+        "RadiusHint": "Set either tolerance to 0 to disable that repair. Doors and walls with flags can serve as anchors. T-junctions require an exact integer point on the segment.",
+        "Preview": "Check joints",
+        "Apply": "Apply",
+        "Close": "Close",
+        "Undo": "Undo Repair",
+        "UndoHint": "You can undo the repair while this window is open.",
+        "Empty": "There are no walls in this scene.",
+        "NoChanges": "No eligible joints were found within the tolerances.",
+        "Review": "Walls to update: {walls}. Endpoint joints: {endpoints}. T-junctions: {tees}.",
+        "Stale": "The scene walls changed. Check the joints again.",
+        "Rejected": "Foundry or another module changed or cancelled part of the plan. The update was stopped.",
+        "Done": "Wall repair complete. Updated walls: {walls}.",
+        "Failed": "Wall repair could not be completed. See the console for details.",
+        "UndoStale": "The affected walls have changed. The undo was stopped.",
+        "UndoFailed": "Wall repair could not be undone. See the console for details.",
+        "Undone": "Original wall coordinates restored."
+      },
+      "compactWallTools": {
+        "Name": "Compact Wall Presets",
+        "Hint": "Groups the seven built-in wall presets in a vertical menu to the right of the button.",
+        "Pick": "Choose Wall Type"
+      },
+      "regionShapeEditor": {
+        "Name": "Region Shape Editor",
+        "Hint": "Split, copy, cut, and merge region shapes from the Region controls.",
+        "Close": "Close",
+        "Cancel": "Cancel",
+        "Apply": "Apply",
+        "Restore": "Restore",
+        "Operation": "Operation",
+        "Split": "Split an area",
+        "Copy": "Copy an area",
+        "Cut": "Cut out an area",
+        "Union": "Merge A and the mask",
+        "SplitDetail": "The intersection becomes a new region. A keeps the area outside the mask.",
+        "CopyDetail": "The intersection becomes a new region. A keeps its shapes.",
+        "CutDetail": "The result keeps the part of A outside the mask.",
+        "UnionDetail": "The result covers A and the mask, accounting for their holes.",
+        "SplitSuffix": "{name} — split area",
+        "CopySuffix": "{name} — copied area",
+        "CutSuffix": "{name} — remainder",
+        "UnionSuffix": "{name} — merged",
+        "Source": "A · Source region",
+        "Masks": "B · Mask regions",
+        "FromSelection": "Use canvas selection",
+        "SceneRegions": "Scene regions",
+        "RegionListHint": "Drag a region to A or B, or assign it with a button.",
+        "FindRegion": "Find a region",
+        "DropSource": "Drop the source region here.",
+        "DropMasks": "Drop mask regions here.",
+        "UseAsSource": "Use “{name}” as source A",
+        "UseAsMask": "Add “{name}” to mask B",
+        "RemoveItem": "Remove “{name}”",
+        "DeletedRegion": "Deleted region",
+        "NoSelection": "Select a region on the canvas.",
+        "WrongDrop": "Choose a region from the current scene.",
+        "NoRegions": "No regions found.",
+        "NoMatches": "No regions match your search.",
+        "ResetSearch": "Clear search",
+        "DrawSection": "Draw a mask",
+        "Selection": "B regions — {masks}, drawn masks — {drawings}.",
+        "DrawMask": "Mask drawing shape",
+        "Circle": "Circle from center",
+        "Rectangle": "Rectangle",
+        "Ellipse": "Ellipse",
+        "Polygon": "Polygon",
+        "Draw": "Draw",
+        "DrawTolerance": "Curve tolerance for new masks, px",
+        "ClearDrawings": "Clear drawn masks",
+        "ClearMasks": "Clear B",
+        "Drawing": "Mask {number} · {vertices} vertices",
+        "DrawPolygonHint": "Click to add a vertex. Enter or right-click finishes the polygon. Backspace removes a vertex, and Escape cancels.",
+        "DrawCircleHint": "Click the center and drag the radius. Escape cancels.",
+        "DrawDragHint": "Click and drag to draw the area. Escape cancels.",
+        "Drawn": "Drawing added to the mask.",
+        "CanvasDisplay": "Canvas display",
+        "ShowMasks": "Masks",
+        "ShowPreview": "Result",
+        "MaskLegend": "Mask",
+        "ResultLegend": "Result",
+        "RemainderLegend": "A remainder",
+        "HoleLegend": "Hole",
+        "Output": "Write result to",
+        "Modify": "Update shapes in A",
+        "New": "Create a region and keep A",
+        "Replace": "Create a region and delete A",
+        "ResultName": "New region name",
+        "DeleteMasks": "Delete the B regions used in the operation",
+        "GeometryHint": "Operations use Foundry’s 0.01 px precision in 2D. B’s levels and elevation do not limit the mask. Result polygons capture curves and grid-based shapes as fixed contours.",
+        "HistoryHint": "Up to {count} backups are available in this tab until it reloads.",
+        "Ready": "Ready.",
+        "Preview": "Preview",
+        "Review": "Review and apply",
+        "ClearPreview": "Clear preview",
+        "PreviewStats": "Result · {shapes} shapes, {vertices} vertices.",
+        "PreviewStale": "Inputs changed. Recalculate the preview.",
+        "Undo": "Undo last operation",
+        "Recover": "Recover after an error",
+        "UndoOperation": "Documents will be restored to their state before “{name}”.",
+        "UndoHint": "Undo restores region documents. Side effects from behaviors and modules persist.",
+        "WillCreate": "Create “{name}”.",
+        "WillUpdate": "Update the shapes of “{name}”.",
+        "WillDelete": "Delete “{name}”.",
+        "InheritHint": "The new region inherits A’s settings, levels, elevation, flags, and behaviors. Links inside behaviors are preserved. Behaviors in overlapping regions can both trigger.",
+        "DeleteHint": "Deleting regions may break external references to their UUIDs.",
+        "Writing": "Writing region documents…",
+        "Done": "Region shapes saved. Undo is available.",
+        "Undone": "Original region documents restored.",
+        "Optimize": "Strict shape simplification",
+        "OptimizeHint": "Combines contours without rounding coordinates. Checks polygons and rectangles rotated in 90° increments. A, B, and regions selected on the canvas are included in the selection.",
+        "OptimizePicked": "Check selected",
+        "OptimizeAll": "Check all",
+        "OptimizeLabel": "Strict simplification · {count} regions",
+        "Checking": "Checking {count} of {total}…",
+        "OptimizeSummary": "Checked {total} · can simplify {count} · skipped {skipped}.",
+        "OptimizeItem": "{name} · shapes {before} → {after}, vertices {oldVertices} → {newVertices}.",
+        "SkipReasons": "Reasons for skipping",
+        "SkippedItem": "{name} · {reason}",
+        "ReportLimit": "{count} additional entries. The full report is available in the browser console.",
+        "Optimized": "Regions updated · {count}. Undo is available.",
+        "CancelTask": "Stop check",
+        "Cancelling": "Stopping the check…",
+        "Cancelled": "Operation cancelled.",
+        "Busy": "Wait for the region operation to finish.",
+        "OpenFailed": "Could not open the Region Shape Editor.",
+        "ClipperMissing": "ClipperLib is unavailable in this Foundry client.",
+        "CanvasMissing": "The canvas is unavailable.",
+        "ClipFailed": "Clipper could not process the contours.",
+        "TooManyShapes": "The result contains more than {max} shapes.",
+        "InvalidPolygon": "The polygon needs at least three distinct vertices and a nonzero area.",
+        "InvalidCoordinates": "Coordinates are outside the calculation range.",
+        "GridRounding": "Coordinates require rounding to 0.01 px.",
+        "IntersectionRounding": "An edge intersection requires rounding.",
+        "TooManyEdges": "Edge check limit · {max} edges.",
+        "SelfIntersection": "The outline crosses itself or doubles back along an edge.",
+        "StrictShape": "The shape needs approximation or depends on the scene grid.",
+        "Attached": "“{name}” is attached to a token.",
+        "Restricted": "“{name}” has wall-constrained geometry enabled.",
+        "Stale": "“{name}” changed or was deleted. Recalculate the operation.",
+        "GridChanged": "The scene grid changed. Recalculate the operation.",
+        "GeometryMismatch": "Foundry’s normalized shapes differ from the calculated contours.",
+        "Rejected": "Foundry or another module changed or rejected part of the batch.",
+        "WriteMismatch": "The saved regions differ from the confirmed plan.",
+        "IdConflict": "Region IDs overlap. Recalculate the operation.",
+        "UndoChanged": "The operation history changed. Reopen Undo.",
+        "RollbackFailed": "Some changes persisted. The backup is in the console, and recovery can be retried in the editor.",
+        "RolledBack": "The write failed. Original documents were restored.",
+        "PickSource": "Choose source region A.",
+        "PickMask": "Add a B region or draw a mask.",
+        "MaskGone": "A region no longer exists in the scene.",
+        "EmptySource": "A has no filled area.",
+        "EmptyMask": "The mask has no filled area.",
+        "NoOverlap": "The mask does not overlap A.",
+        "EmptyResult": "The result is empty. The source region was kept.",
+        "EmptyRemainder": "The mask covers all of A. Reduce it or choose Copy.",
+        "NoChange": "The operation leaves the filled area of A unchanged.",
+        "NoSimplification": "The shape and vertex counts do not improve."
+      },
+      "compactRegionTools": {
+        "Name": "Compact Region Shapes",
+        "Hint": "Groups the available region shapes in a vertical menu to the right of the button.",
+        "Pick": "Choose Region Shape"
+      },
+      "wallOptimizer": {
+        "Name": "Wall Optimizer",
+        "Hint": "Adds a tool to the Wall Controls to simplify walls in the current scene, with type and level filters and a preview. You can undo the changes while the window is open. Regular and secret doors are protected.",
+        "Scene": "Scene “{scene}” · {total} walls",
+        "Epsilon": "Simplification tolerance (pixels)",
+        "EpsilonHint": "0 merges only straight segments. Higher values allow larger changes to wall outlines.",
+        "WallTypes": "Wall types",
+        "Types": {
+          "normal": "Normal",
+          "invisible": "Invisible",
+          "terrain": "Terrain",
+          "ethereal": "Ethereal"
+        },
+        "DoorsHint": "Regular doors ({doors}) and secret doors ({secrets}) are protected. Each remains a separate segment.",
+        "Levels": "Scene levels",
+        "LevelsHint": "A wall is included when all its assigned levels are selected.",
+        "AllLevels": "Unassigned (on all levels)",
+        "UnknownLevel": "Unknown level ({id})",
+        "SelectAll": "Select all",
+        "SelectNone": "Clear selection",
+        "Preview": "Preview",
+        "Apply": "Apply simplification",
+        "Back": "Back",
+        "Close": "Close",
+        "Stats": "Scene walls: {before} → {after}. Selected: {selected}. Protected among selected: {protected}. To update: {updated}. To remove: {removed}.",
+        "ConfirmHint": "This saves changes to the scene’s walls. You can undo them until you close the optimizer window.",
+        "NoChanges": "No wall chains can be simplified with these filters and tolerance.",
+        "Empty": "There are no walls in this scene.",
+        "Selection": "Wall types — {types} · level groups — {levels}",
+        "EmptySelection": "Select at least one wall type and one level group.",
+        "Stale": "The scene walls changed after the preview. Generate a new preview.",
+        "Rejected": "Foundry or another module rejected or changed some planned operations. Generate a new preview.",
+        "Done": "Wall simplification complete. Before: {before}. After: {after}. Removed: {removed}.",
+        "Undo": "Undo simplification",
+        "UndoHint": "You can restore the original walls while this window stays open.",
+        "Undone": "The original walls have been restored.",
+        "UndoStale": "Affected walls were edited after simplification. The undo was stopped to preserve those edits.",
+        "UndoFailed": "The original walls could not be restored. See the console for details.",
+        "Failed": "Wall optimization could not finish. See the console for details."
+      },
+      "doorPermissions": {
+        "Name": "Restrict door controls",
+        "Hint": "Selected players cannot open or close doors on any scene in this world. GMs and other players use doors as usual. Changes take effect immediately; disabling the feature restores normal behavior and preserves the player list. This is a client-side restriction, not protection against deliberate bypasses.",
+        "Settings": {
+          "players": {
+            "Name": "Restrict players",
+            "Hint": "Select players who cannot control doors. An empty list restricts nobody. Offline players are included."
+          }
+        }
+      },
+      "cardDeckImport": {
+        "Name": "Deck from Images",
+        "Hint": "Adds a button to the Cards tab to create a deck from a folder of images.",
+        "UI": {
+          "Button": "Deck from Images",
+          "Images": "Images",
+          "Path": "Card face folder",
+          "BrowseFolder": "Choose a folder of card images",
+          "Rescan": "Refresh the image list",
+          "Recursive": "Include subfolders",
+          "Back": "Card back",
+          "BrowseBack": "Choose a card back",
+          "LoadingBack": "Loading card back…",
+          "BackError": "The card back image could not be loaded.",
+          "Preview": "Card preview",
+          "More": "More cards: {count}",
+          "Deck": "Deck",
+          "DeckName": "Name",
+          "NamePlaceholder": "Use the folder name",
+          "DefaultName": "New Deck",
+          "Destination": "Cards directory folder",
+          "NoFolder": "No folder",
+          "PrettyNames": "Format card names",
+          "PrettyHint": "03_queen_of_swords.webp → Queen of swords",
+          "Shuffle": "Shuffle cards on creation",
+          "OpenSheet": "Open the new deck",
+          "Create": "Create Deck",
+          "ChooseFolder": "Choose a folder. Each image file becomes a card.",
+          "ChooseBucket": "Choose a bucket and folder in the file browser.",
+          "Scanning": "Finding images…",
+          "Found": "Cards in deck: {count}",
+          "NoImages": "There are no suitable card face images in this folder.",
+          "ScanError": "Could not read the folder. Check the path and file source.",
+          "SubfolderError": "Could not read the “{path}” subfolder. Refresh the list or clear “Include subfolders”.",
+          "DuplicateTitle": "A deck with this name already exists",
+          "DuplicateMessage": "Create another deck named “{name}”?",
+          "FolderRemoved": "The destination folder was deleted. Choose another folder or confirm creation at the top level.",
+          "Writing": "Creating deck…",
+          "Created": "Deck created. Cards in deck: {count}.",
+          "CreateError": "Could not create the deck. See the console for details.",
+          "OpenError": "Could not open the deck creator.",
+          "PickerError": "Could not open the file browser.",
+          "SaveError": "The deck was created, but import preferences could not be saved.",
+          "SheetError": "The deck was created, but its sheet could not be opened.",
+          "Permissions": "Importing requires permission to browse files and create decks.",
+          "Source": { "data": "User Data", "public": "Core Data", "s3": "Amazon S3" }
+        }
+      },
+      "bulkSceneEditor": {
+        "Name": "Bulk scene editor",
+        "Button": "Bulk edit",
+        "Hint": "Adds a button to the Scenes tab. Drop scenes or folders and check the fields to change.",
+        "UI": {
+          "Stop": "Stop",
+          "Stopping": "Finishing the current scene…",
+          "Stopped": "Stopped. Scenes not processed — {remaining}. {result}",
+          "AddScenes": "Add scenes or folders",
+          "PickFields": "Check the fields to change",
+          "Progress": "Processed {done} of {total} scenes",
+          "Drop": "Drop scenes or folders here",
+          "DropHint": "Scenes in subfolders are included",
+          "Remove": "Remove “{name}” from the list",
+          "Clear": "Clear list",
+          "Apply": "Apply",
+          "Cancel": "Close",
+          "Reset": "Reset fields",
+          "Grid": "Grid and padding",
+          "GridType": "Grid type",
+          "Size": "Grid size (px)",
+          "Distance": "Grid distance",
+          "Padding": "Padding (0–0.5)",
+          "Lighting": "Lighting and vision",
+          "Darkness": "Darkness level",
+          "Light": "Global illumination",
+          "Threshold": "Darkness threshold",
+          "Vision": "Token vision",
+          "Fog": "Fog exploration",
+          "Appearance": "Background and weather",
+          "Color": "Background color of all levels",
+          "Weather": "Weather",
+          "Access": "Navigation and access",
+          "Navigation": "Show in navigation",
+          "Permission": "Default ownership",
+          "NONE": "None",
+          "LIMITED": "Limited",
+          "OBSERVER": "Observer",
+          "OWNER": "Owner",
+          "Transition": "Scene transition",
+          "Effect": "Animation",
+          "Duration": "Duration (ms)",
+          "ActiveOnly": "Only on activation",
+          "Calendaria": "Calendaria",
+          "Fx": "Weather effects",
+          "Sound": "Weather sounds",
+          "Sync": "Sync darkness",
+          "Direction": "Weather perspective",
+          "Top": "Top down",
+          "Side": "Side view",
+          "Default": "Module default",
+          "On": "On",
+          "Off": "Off",
+          "None": "None",
+          "Positive": "Enter a positive number.",
+          "Invalid": "Drop a world scene or a non-empty scene folder.",
+          "Summary": "Scenes — {scenes} · Fields — {fields}",
+          "Confirm": "Apply changes to {count} scenes?",
+          "Resize": "Changing grid size or padding may move objects on the map.",
+          "Result": "Scenes processed — {done}, errors — {errors}"
+        }
+      },
+      "sceneImport": {
+        "Name": "Scene Import",
+        "Hint": "Import images as scenes with presets and optional subfolders.",
+        "UI": {
+          "ResetSearch": "Clear search",
+          "Retry": "Reload the folder or choose a different one.",
+          "NoSource": "Browse to a folder to see its maps.",
+          "NoFiles": "No images found. Include subfolders or choose a different folder.",
+          "NoMatches": "No matches. Your selection is preserved.",
+          "ImageTimeout": "Image load timed out",
+          "ImageDimensions": "Image has no dimensions",
+          "ImageLoad": "Image could not be loaded",
+          "FolderCancelled": "Folder creation was cancelled",
+          "ConcurrentImport": "Another scene import is still running",
+          "MissingFolder": "Destination scene folder is missing",
+          "SceneCancelled": "Scene creation was cancelled",
+          "Source": "Image folder",
+          "Images": "Image selection",
+          "Settings": "Scene settings",
+          "ChooseFolder": "Choose a folder",
+          "Browse": "Browse",
+          "Reload": "Rescan",
+          "Recursive": "Include subfolders",
+          "Search": "Find images by name or folder",
+          "All": "Select matches",
+          "None": "Clear matches",
+          "Invert": "Invert",
+          "Previous": "Previous page",
+          "Next": "Next page",
+          "Page": "{page} / {total}",
+          "Selection": "Showing {filtered} of {total} ? Selected {selected}",
+          "Preview": "Open image preview",
+          "Destination": "Scene folder",
+          "AutoFolder": "Folder named after the source",
+          "WorldRoot": "Scenes directory root",
+          "DefaultFolder": "Imported Scenes",
+          "Preset": "Scene preset",
+          "Prefix": "Scene name prefix",
+          "Suffix": "Scene name suffix",
+          "EditPreset": "Preset settings",
+          "PresetName": "Preset name",
+          "Description": "Description",
+          "Background": "Background color",
+          "Padding": "Padding (0?0.5)",
+          "GridType": "Grid type",
+          "GridSize": "Grid size (px)",
+          "Fog": "Fog exploration",
+          "Darkness": "Darkness (0?1)",
+          "LightThreshold": "Maximum darkness for global light",
+          "Vision": "Token vision",
+          "Navigation": "Show in navigation",
+          "GlobalLight": "Global illumination",
+          "DarknessLock": "Lock darkness",
+          "SaveAs": "Save as new preset",
+          "Save": "Save changes",
+          "Delete": "Delete preset",
+          "ConfirmDelete": "Delete the preset ?{name}??",
+          "Copy": "{name} (copy)",
+          "Import": "Import ({count})",
+          "Stop": "Stop",
+          "Stopping": "Stopping?",
+          "Stopped": "Scan stopped.",
+          "Scanning": "Scanning image folders?",
+          "Scanned": "Scanned folders: {count}",
+          "Found": "Images found: {count}",
+          "ScanError": "Could not scan the folder. {error}",
+          "StorageError": "Could not save preferences. {error}",
+          "OperationError": "Scene import tool error. {error}",
+          "Importing": "Importing scenes?",
+          "Progress": "Processed {done} of {total}",
+          "Result": "Created {created} ? Skipped {skipped} ? Failed {failed}",
+          "StoppedResult": "Stopped. Created {created} ? Skipped {skipped} ? Failed {failed}",
+          "Errors": "Details ({count})",
+          "Presets": {
+            "backdrops": {
+              "Name": "Backdrop",
+              "Hint": "Gridless, with no token vision, fog exploration or navigation."
+            },
+            "default": {
+              "Name": "Standard",
+              "Hint": "100 px square grid with fog exploration and navigation."
+            },
+            "bright": {
+              "Name": "Bright and open",
+              "Hint": "Gridless, with global illumination and no fog exploration."
+            },
+            "dungeon": {
+              "Name": "Dungeon",
+              "Hint": "70 px square grid, fog exploration and darkness locked at 75%."
+            }
+          }
+        }
+      },
+      "bulkVolume": {
+        "Name": "Bulk Volume",
+        "Hint": "Change saved track volumes from the Playlists tab. Available to GMs.",
+        "UI": {
+          "NoTracks": "There are no tracks in this world.",
+          "DropTracks": "Add playlists or tracks.",
+          "NoMatches": "No matching tracks. Check the selection and filters.",
+          "NoChanges": "Volume would stay the same.",
+          "Scope": "Scope",
+          "All": "All world playlists",
+          "Selected": "Selected",
+          "Drop": "Drag folders, playlists, or tracks here from the Playlists tab.",
+          "Channels": "Audio channels",
+          "Playing": "Currently playing only",
+          "Mode": "Adjustment mode",
+          "Set": "Set",
+          "Relative": "Relative",
+          "Offset": "Offset",
+          "Value": "Percentage value",
+          "Example": {
+            "set": "Selected tracks will be set to {value}%.",
+            "relative": "{value}% of the current volume added. Example: 80% → {from80}%, 40% → {from40}%.",
+            "offset": "{value} percentage points. Example: 80% → {from80}%, 40% → {from40}%."
+          },
+          "EnterValue": "Enter a value or choose one with the slider.",
+          "Remove": "Remove “{name}” from selection",
+          "Summary": "Matching tracks: {selected}. Will change: {count}.",
+          "Apply": "Apply Volume",
+          "InvalidDrop": "Drag a track, playlist, or playlist folder from the current world.",
+          "Saving": "Saving track volumes…",
+          "Saved": "Updated volumes for {count} tracks.",
+          "Incomplete": "Saved {applied} of {count} track changes.",
+          "SaveFailed": "Could not save track volumes."
+        }
+      },
+      "audioImport": {
+        "Name": "Bulk Audio Import",
+        "Hint": "Adds a button at the top of the Playlists tab to import playlists from audio folders.",
+        "UI": {
+          "Path": "Audio folder",
+          "Playback": "Playlist and track settings",
+          "NeedPath": "Choose an audio folder.",
+          "NeedScan": "Scan the folder.",
+          "NeedSelection": "Select at least one playlist.",
+          "Stop": "Stop",
+          "Stopping": "Stopping after the current request…",
+          "ScanStopped": "Scan stopped.",
+          "Stopped": "Import stopped. New tracks saved: {added}. These will be skipped on retry.",
+          "Partial": "No audio files found in accessible folders.",
+          "PathPlaceholder": "Path relative to the source",
+          "Source": "Source · {source}",
+          "Browse": "Browse",
+          "Scan": "Scan",
+          "Mode": "Playlist mode",
+          "Channel": "Mixer channel",
+          "Volume": "Track volume",
+          "Fade": "Fade, ms",
+          "Recursive": "Include subfolders",
+          "CleanNames": "Clean up track names",
+          "Repeat": "Loop tracks",
+          "Preview": "Playlists found",
+          "ChooseFolder": "Browse for a folder or enter its path and scan.",
+          "Empty": "No audio files found.",
+          "Root": "Audio",
+          "Selection": "{folders} folders · {tracks} tracks",
+          "TrackCount": "{count} files",
+          "More": "{count} more",
+          "SelectAll": "Select all",
+          "ClearSelection": "Clear selection",
+          "ScanWarnings": "Folders that could not be read: {count}",
+          "Scanning": "Scanning folders…",
+          "Scanned": "Folders scanned: {count}…",
+          "Preparing": "Preparing import…",
+          "Importing": "{current} of {total} · {name}",
+          "Import": "Import",
+          "Summary": "Created {created} playlists and updated {updated}. Added {added} tracks and skipped {skipped} duplicates.",
+          "Busy": "The previous import is still writing. Try again in a few seconds.",
+          "PickerError": "Could not open the file browser.",
+          "ScanError": "Could not scan the folder. Check the path and access to the source.",
+          "ImportError": "The import stopped. Tracks already written were saved and will be skipped on retry."
+        }
+      },
+      "musicSeek": {
+        "Name": "Music seeking",
+        "Hint": "GM only. Adds a timeline slider to the Currently Playing block of playlists. Releasing the slider applies the selected position to all connected participants. Disabled by default; works independently of Music Control. Personal volume is preserved. Streaming files require server support for seeking.",
+        "UI": {
+          "Seek": "Seek music for all participants",
+          "SeekFailed": "Could not seek music. Check that the track is loaded and available."
+        }
+      },
+      "musicControl": {
+        "Name": "Music control",
+        "Hint": "World-wide playback checks for players. Two independent functions: GM warnings and limited recovery on the affected player's client. Managed by the GM; players do not need to enable anything. Enable this feature to start.",
+        "Settings": {
+          "monitor": {
+            "Name": "Warn the GM about playback problems",
+            "Hint": "Check clients at the selected interval and warn about loading errors, stalled playback, browser locks or zero volume. The control window shows each player's status. No response means unknown, not proven silence. Icons on the control button in settings and beside player names show problems and recovery attempts; click to open details."
+          },
+          "interval": {
+            "Name": "Music check interval (seconds)",
+            "Hint": "5 to 120 seconds, default 5. World-wide setting for monitoring and automatic recovery. A longer interval reduces requests but delays detecting and recovering from problems. No response is reported after three intervals; Check now works independently of the interval."
+          },
+          "autoRecover": {
+            "Name": "Automatically recover playback",
+            "Hint": "Reload and restart a failed track locally for the affected player, approximately at the GM's position. Up to two attempts per playback, 20 seconds apart. Player volume is preserved. Pending loads and browser gesture locks are not automatically repaired. Works with warnings disabled."
+          }
+        },
+        "UI": {
+          "Player": "Player",
+          "Client": "Client status",
+          "Track": "Track",
+          "Help": "What does the module check?",
+          "Confirmed": "Confirmed",
+          "Overview": "Players needing attention: {count} of {total}",
+          "TrackCount": "Tracks: {total} · need attention: {count}",
+          "Explanation": "Shows playback status reported by players' clients. Client confirmation does not check speakers, system volume or a muted browser tab. Hidden track names are only shown to the GM in this window.",
+          "Check": "Check now",
+          "Interval": "Check interval: {seconds} s",
+          "MonitoringOff": "Music monitoring is off.",
+          "Disabled": "Enable warnings or automatic recovery in the feature settings.",
+          "NoPlayers": "No players connected.",
+          "Idle": "No tracks are currently playing.",
+          "Retry": "Recover",
+          "Attempts": "Attempts",
+          "Cooldown": "Next attempt in",
+          "Seconds": "s",
+          "Warning": "Music — {user}: {status}. Tracks: {tracks}. Open Music Control in the settings tab or click the icon beside the player for details.",
+          "Attention": "Players needing attention: {count}",
+          "Music": "Music",
+          "OpenControl": "Open Music Control",
+          "checking": "Checking playback progress",
+          "playing": "Playback confirmed by client",
+          "locked": "Player needs to click in the game",
+          "muted": "Track or channel volume is zero",
+          "suspended": "Browser audio is suspended",
+          "failed": "File loading failed",
+          "mediaError": "Browser audio player error",
+          "loading": "Loading file",
+          "loadStalled": "Long load or unfinished startup",
+          "stalled": "Playback is not progressing",
+          "stopped": "Track should be playing but is stopped",
+          "missing": "Track state does not match the GM's",
+          "ending": "Track is ending",
+          "recovering": "Attempting recovery",
+          "noResponse": "No response — status unknown",
+          "error": "Unable to check playback",
+          "retried": "Restarted; awaiting confirmation",
+          "retryFailed": "Attempt failed",
+          "cancelled": "Recovery cancelled or currently unavailable"
+        }
+      },
+      "gmSpotlight": {
+        "Help": "Controls and light radii",
+        "Assignments": "Light assignments",
+        "Summary": "Light on save for {count} of {total} users",
+        "Name": "Cursor light",
+        "Hint": "Cursor lighting for darkened presentation scenes and handouts. The GM assigns a flashlight, torch, lighter or another preset to themselves and players. Light moves smoothly and ignores walls. Press Z to toggle light; double-press to pin it in place. Change the key in Foundry's keybinding settings. The switch applies to the whole world; assignments are retained when disabled.",
+        "Instructions": "Select a preset for each user and click Save: the light turns on and follows their cursor. By default, press Z to toggle it; double-press Z to pin it in place or resume following. Change the key in Foundry's keybinding settings. The flashlight points in the direction of cursor movement. Not assigned turns off that user's light; Revoke all turns off all assigned lights.",
+        "PresetsHint": "Bright / dim radii in grid spaces at scale ×1: flashlight 3 / 6 (60° cone), torch 2 / 4, lighter 0.3 / 1, candle 0.5 / 1.5, lantern 2 / 4, magic light 2 / 3. Scale multiplies both radii. Light is visible only on the same scene and level; normal vision and previously explored fog are preserved.",
+        "User": "User",
+        "Preset": "Light source",
+        "Scale": "Scale",
+        "Audience": "Visible to",
+        "Off": "Not assigned",
+        "Offline": "Offline",
+        "Save": "Save",
+        "Saved": "Light assignments saved.",
+        "RevokeAll": "Revoke all",
+        "Presets": {
+          "flashlight": "Flashlight",
+          "torch": "Torch",
+          "lighter": "Lighter",
+          "candle": "Candle",
+          "lantern": "Lantern",
+          "magic": "Magic light"
+        },
+        "Audiences": {
+          "all": "Everyone on scene",
+          "owner": "Owner and GMs"
+        }
+      },
+      "sceneClick": {
+        "Name": "Scene click action",
+        "Hint": "Left-click a scene in the sidebar to view or activate it instead of opening its configuration. Scene configuration remains available in the context menu. The navigation bar is unchanged.",
+        "Actions": {
+          "view": "View",
+          "activate": "Activate"
+        },
+        "Settings": {
+          "action": {
+            "Name": "Left-click action",
+            "Hint": "View switches scenes only for you. Activate makes the scene active for the world and switches players according to Foundry's normal rules."
+          }
+        }
+      },
+      "tableRules": {
+        "Name": "House Rules",
+        "Hint": "Pin a journal to the top of the Journals tab for everyone who can read it.",
+        "NoJournal": "Select a journal",
+        "MissingJournal": "Journal unavailable",
+        "Create": "Create journal",
+        "CreateHint": "Create and select a journal that all players can read.",
+        "FirstPage": "Rules",
+        "CreateFailed": "Could not create or select the rules journal.",
+        "OpenFailed": "Could not open the rules journal.",
+        "Settings": {
+          "journal": {
+            "Name": "Rules journal",
+            "Hint": "Choose a journal from this world. Give players Observer access to the journal so they can see the shortcut."
+          }
+        }
+      },
+      "diceTray": {
+        "Name": "Dice tray",
+        "Hint": "One row of icons below the chat input: d4–d100, advantage and disadvantage for all dice. Dice go directly into the message; edit the formula and modifiers there. Send works like Enter with the current chat privacy mode.",
+        "DieHint": "Click to add a die; right-click to remove one",
+        "Advantage": "Advantage",
+        "Disadvantage": "Disadvantage",
+        "ModeHint": "Keep the highest/lowest result in each dice pool. The number of dice stays the same. Click again to return to normal.",
+        "Roll": "Roll / send message (Enter)"
+      },
+      "rollControl": {
+        "Name": "Roll Control (Experimental)",
+        "Hint": "GM only. We recommend against changing rolls unless absolutely necessary. It can spoil the game and undermine players’ trust. Open Roll Control with the d20 button in chat or from the Settings sidebar.",
+        "Caution": "Use is discouraged.",
+        "Warning": "Changing a roll can make players feel their choices don’t matter and undermine their trust in the GM. Only change a roll if you’re sure it’s necessary.",
+        "Session": "You and online players are available. Assignments reset if you or the player reload the page or lose connection.",
+        "Next": "Next roll",
+        "Player": "Player",
+        "Self": "you",
+        "Faces": "Sides",
+        "Value": "Die result",
+        "Count": "Uses",
+        "Help": "For 6d20kh or 6d20kl the chosen value survives selection. For 6d20 each die is a separate use: the first dice, as many as uses remain, get the value. 6d20kh and 6d20kl spend one use. Background rolls count too.",
+        "Pending": "Assignments",
+        "Empty": "No assignments",
+        "Assign": "Assign",
+        "Cancel": "Cancel",
+        "NoPlayers": "No players online",
+        "Invalid": "Check the sides, die result and uses (1–999).",
+        "Taken": "Cancel this die’s existing assignment first.",
+        "Summary": "{name} · d{faces} → {value} × {count}",
+        "Used": "{name} rolled d{faces} → {value}. Uses left — {count}.",
+        "Failed": "Assignment unconfirmed. Check the connection and other GMs’ assignments."
+      },
+      "diceGenerators": {
+        "Name": "Alternative dice generators",
+        "Hint": "Adds PCG32, xoshiro256**, and Web Crypto to Core → Dice. Choose the default method or set a method for a specific die."
+      },
+      "sharedTimer": {
+        "Name": "Shared timer",
+        "Hint": "The GM starts a countdown visible to everyone: digits, bar or hourglass. Manage it in a separate window.",
+        "UI": {
+          "Manage": "Manage timer",
+          "Finished": "Time is up",
+          "Idle": "Timer hidden",
+          "Running": "Counting down",
+          "DefaultLabel": "Timer",
+          "Paused": "Paused",
+          "digital": "Digits",
+          "bar": "Bar",
+          "hourglass": "Hourglass",
+          "Label": "Label",
+          "Duration": "Duration",
+          "Minutes": "min",
+          "Seconds": "sec",
+          "Presets": "Duration presets",
+          "Style": "Style",
+          "Start": "Start timer",
+          "Restart": "Start new countdown",
+          "Pause": "Pause",
+          "Resume": "Resume",
+          "Add": "+30 seconds",
+          "Hide": "Hide",
+          "Display": "Participant display",
+          "Next": "New countdown for everyone · {time}",
+          "Updating": "Updating timer…",
+          "DurationError": "Enter a duration between 1 second and 24 hours.",
+          "Error": "Could not update the timer."
+        }
+      },
+      "windowLayouts": {
+        "Name": "Window layouts",
+        "Groups": { "session": "Last session" },
+        "Settings": {
+          "restoreSession": {
+            "Name": "Restore the last session",
+            "Hint": "Remember open internal windows and restore them instead of startup presets. Append ?lazoptNoRestore=1 to the game URL to skip automatic restoration and recording."
+          },
+          "rememberExternal": {
+            "Name": "Remember external windows too",
+            "Hint": "Allow pop-ups for the Foundry site to open separate browser windows automatically."
+          },
+          "confirmSession": {
+            "Name": "Ask before restoring",
+            "Hint": "Ask whether to open saved windows each time you enter the world. Skip the question if there are no windows to restore."
+          }
+        },
+        "Hint": "Save and restore named layouts of external and internal windows. Supports document sheets, compendiums, sidebar popouts and settings: the main settings window with its selected category and registered V2 settings menus. Layouts are stored in this browser separately for each world and user.",
+        "UI": {
+          "SessionTitle": "Restore windows?",
+          "SessionQuestion": "Saved windows: {count}. External windows: {external}.",
+          "PopupHint": "Your browser may require permission to open pop-ups.",
+          "SessionYes": "Restore",
+          "SessionNo": "Start fresh",
+          "ExternalFailed": "Some windows could not be detached. Allow pop-ups for Foundry and reload the page. External positions have been kept.",
+          "SessionMode": "The last session opens at startup. You can apply presets manually.",
+          "ForgetSession": "Forget last session",
+          "ForgetConfirm": "Delete the saved session for this world and user? Recording will pause until reload. Presets will be kept.",
+          "Forgotten": "Session deleted. Recording paused until reload.",
+          "Interrupted": "Previous window restoration was interrupted. Restoration and recording are paused for this visit. You can forget the session in Window layouts.",
+          "InvalidSession": "Cannot read the session. Forget it in Window layouts.",
+          "SessionFailed": "Could not save windows. Session recording paused.",
+          "Tools": "Manage external windows", "Ready": "Restore {external} external and {internal} internal windows.",
+          "Presets": "Presets", "Capture": "Include when saving", "External": "External windows", "Internal": "Internal windows",
+          "StartTitle": "Your workspace", "EmptyTitle": "Save your first layout", "NoPresets": "Your saved layouts will appear here.",
+          "WindowCount": "Windows: {count}", "SavedAt": "Saved {date}", "Help": "How layouts work",
+          "Document": "Document", "Compendium": "Compendium", "Sidebar": "Sidebar tab",
+          "Settings": "Game settings", "SettingsMenu": "Settings menu",
+          "CaptureHint": "Applies when saving a new preset or overwriting the selected one.",
+          "New": "Save as new", "Save": "Save", "Overwrite": "Overwrite", "Rename": "Rename", "Delete": "Delete",
+          "Restore": "Restore layout", "Raise": "Raise external windows", "CloseExternal": "Close external windows",
+          "DetectScreens": "Detect monitors", "PresetName": "Preset name",
+          "Confirm": "Confirm", "DefaultName": "Layout {count}",
+          "Empty": "Arrange windows, choose which types to include and save a new preset.",
+          "Hint": "Restore keeps other open windows. Documents use their current sheet. Detect monitors to remember monitor placement (HTTPS or localhost and a compatible browser required). Raising windows is a one-time focus request. Closing this manager does not stop restoration; disabling the feature cancels further steps.",
+          "ScreensUnknown": "Monitors have not been detected.", "ScreenCount": "Monitors: {count}.",
+          "ScreensUnsupported": "Monitor detection requires HTTPS or localhost and a browser with Window Management API support.",
+          "ScreensDenied": "Monitor access was not granted. Absolute window coordinates remain available.",
+          "MonitorMissing": "Saved monitor is unavailable; a fallback monitor will be used.",
+          "Unavailable": "Document, compendium, sidebar tab or settings menu is unavailable.", "Unsupported": "This window is not supported.",
+          "PlacementFailed": "Unable to place the window. Check the browser's popup permissions.",
+          "SelectTypes": "Select at least one window type.", "NoWindows": "No supported windows found.",
+          "Saved": "Layout saved: {count} windows.", "Skipped": "Unsupported windows skipped: {count}. See the console for details.",
+          "OverwriteConfirm": "Replace the contents of preset “{name}” with the current windows?",
+          "DeleteConfirm": "Delete preset “{name}”?", "CloseConfirm": "Close {count} external Foundry windows? Check unsaved forms before continuing.",
+          "RaiseResult": "Focus requested for {count} external windows.", "Closed": "Closed: {count}. Still open: {remaining}.",
+          "Progress": "Restoring: {done} / {total}", "Restored": "Restored: {restored}; errors: {failed}; imprecise placements: {inaccurate}.",
+          "RestoreOnStartup": "Restore when entering the world",
+          "StartupInProgress": "Wait for automatic restoration to finish.",
+          "StartupResult": "Window layouts at startup: {restored} restored, {failed} errors, {inaccurate} imprecise placements.",
+          "Error": "Window layouts: {message}"
+        }
+      },
+      "perceptionThrottle": {
+        "Name": "Perception update merging",
+        "Hint": "Merges frequent vision/lighting refresh requests: the first one passes immediately, the rest are combined into one per interval.",
+        "Settings": {
+          "interval": {
+            "Name": "Merge interval (ms)",
+            "Hint": "Higher means fewer refreshes but more delay for the final one. Default 20."
+          }
+        }
+      },
+      "lazySidebar": {
+        "Name": "Lazy sidebar",
+        "Hint": "Unloads DOM of inactive tabs, collapsed folders and hidden search results; preserves scroll position.",
+        "Groups": {
+          "tabs": "Tabs",
+          "unload": "Unloading",
+          "search": "Search",
+          "playlists": "Music",
+          "advanced": "Advanced"
+        },
+        "Settings": {
+          "excludeTabs": {
+            "Name": "Don't optimize these tabs",
+            "Hint": "Checked tabs are left untouched. Excluding Playlists also disables the music patches."
+          },
+          "unloadTabs": {
+            "Name": "Unload inactive tabs",
+            "Hint": "Hidden tab content is removed from the document and restored when opened."
+          },
+          "unloadFolders": {
+            "Name": "Unload collapsed folders",
+            "Hint": "Collapsed folder content is removed from the document until expanded."
+          },
+          "optimizeSearch": {
+            "Name": "Optimize search",
+            "Hint": "Debounced search input; rows hidden by the filter are unloaded."
+          },
+          "optimizePlaylists": {
+            "Name": "Optimize playlists",
+            "Hint": "Collapsed playlists don't render their tracks (a counter is shown) + folder.contents workaround in music search."
+          },
+          "minTabElements": {
+            "Name": "Tab unload threshold (elements)",
+            "Hint": "A tab is unloaded only if it has at least this many DOM elements."
+          },
+          "searchDelay": {
+            "Name": "Search delay (ms)",
+            "Hint": "How long to wait after the last keystroke before filtering."
+          },
+          "interval": {
+            "Name": "Background check period (ms)",
+            "Hint": "How often to re-check tabs and folders changed outside the module."
+          }
+        },
+        "Tabs": {
+          "chat": "Chat",
+          "combat": "Combat",
+          "scenes": "Scenes",
+          "actors": "Actors",
+          "items": "Items",
+          "journal": "Journal",
+          "tables": "Tables",
+          "cards": "Cards",
+          "macros": "Macros",
+          "playlists": "Playlists",
+          "compendium": "Compendiums",
+          "settings": "Settings"
+        }
+      },
+      "dragResize": {
+        "Name": "Lightweight window dragging",
+        "Hint": "While a window is dragged or resized its content ignores the pointer and (optionally) is not painted.",
+        "Settings": {
+          "hideContent": {
+            "Name": "Hide content while dragging",
+            "Hint": "Biggest gain on heavy sheets; window content is blank during the gesture."
+          },
+          "optimizeResize": {
+            "Name": "Optimize resizing",
+            "Hint": "Apply the same treatment when resizing a window by its corner."
+          },
+          "safetyTimeout": {
+            "Name": "Safety reset (ms)",
+            "Hint": "If the pointer release is lost, the treatment is removed after this time."
+          }
+        }
+      },
+      "worldAudit": {
+        "Name": "World Audit",
+        "Hint": "Manually check the world's documents, references, and media files.",
+        "Groups": {
+          "links": "Broken references",
+          "paths": "Asset folder",
+          "limits": "Limits"
+        },
+        "Settings": {
+          "checkBrokenLinks": {
+            "Name": "Check broken references",
+            "Hint": "Check files and document links, including embedded documents and compendium targets."
+          },
+          "ignoreExternal": {
+            "Name": "Skip external URLs",
+            "Hint": "Skip resources hosted on another origin. When enabled, the audit makes no direct requests to those URLs."
+          },
+          "checkModulePath": {
+            "Name": "Check the asset folder",
+            "Hint": "Report local files outside your selected folder and its subfolders."
+          },
+          "modulePath": {
+            "Name": "Asset folder",
+            "Hint": "Pick a local folder, for example modules/my-module."
+          },
+          "excludePathsContains": {
+            "Name": "Path fragments to exclude",
+            "Hint": "Comma-separated substrings for the folder check."
+          },
+          "excludePathsStarts": {
+            "Name": "Folders to exclude",
+            "Hint": "Comma-separated folder paths for the folder check."
+          },
+          "maxWalls": {
+            "Name": "Walls per scene",
+            "Hint": "0 disables this limit."
+          },
+          "maxLights": {
+            "Name": "Lights per scene",
+            "Hint": "0 disables this limit."
+          },
+          "maxSceneSize": {
+            "Name": "Scene media (MiB)",
+            "Hint": "Size limit for level textures. 0 disables this limit."
+          },
+          "maxSceneResolution": {
+            "Name": "Scene media (px)",
+            "Hint": "Limit for the longest side of level textures. 0 disables this limit."
+          },
+          "maxTileSize": {
+            "Name": "Tiles (MiB)",
+            "Hint": "0 disables this limit."
+          },
+          "maxTileResolution": {
+            "Name": "Tiles (px)",
+            "Hint": "Longest side. 0 disables this limit."
+          },
+          "maxPortraitSize": {
+            "Name": "Actor portraits (MiB)",
+            "Hint": "0 disables this limit."
+          },
+          "maxPortraitResolution": {
+            "Name": "Actor portraits (px)",
+            "Hint": "Longest side. 0 disables this limit."
+          },
+          "maxTokenSize": {
+            "Name": "Tokens (MiB)",
+            "Hint": "Applies to placed and prototype tokens. 0 disables this limit."
+          },
+          "maxTokenResolution": {
+            "Name": "Tokens (px)",
+            "Hint": "Longest side of placed and prototype token art. 0 disables this limit."
+          },
+          "maxSceneSoundSize": {
+            "Name": "Scene sounds (MiB)",
+            "Hint": "0 disables this limit."
+          },
+          "maxPlaylistSoundSize": {
+            "Name": "Playlist sounds (MiB)",
+            "Hint": "0 disables this limit."
+          }
+        },
+        "UI": {
+          "Cancel": "Stop",
+          "Scan": "Run scan",
+          "Results": "Results",
+          "Ignored": "Ignored findings",
+          "ConfirmClear": "Restore all ignored findings in this world?",
+          "Clear": "Clear exclusions",
+          "Keep": "Keep exclusions",
+          "Open": "Open",
+          "Locate": "Locate",
+          "Restore": "Restore",
+          "Ignore": "Ignore",
+          "Ready": "Run a scan to see findings for this world.",
+          "Running": "Scanning the world…",
+          "Collecting": "Collecting world data…",
+          "Progress": "Checked {done} of {total}",
+          "Summary": "Files {files} · cached {cached} · link targets {links} · ignored findings {hidden}",
+          "Setup": "Scan options",
+          "Target": "Scan scope",
+          "World": "Entire world",
+          "Full": "Full",
+          "Quick": "Quick",
+          "Custom": "Custom",
+          "CheckHint": "Quick runs offline. Full runs all available checks. Enable unavailable checks in the audit settings.",
+          "Cache": "Reuse successful file checks for 5 minutes",
+          "SelectChecks": "Select at least one available check.",
+          "History": "History in this browser",
+          "HistoryHint": "Snapshots use {size} MiB. Up to {count} reports are kept. Above {limit} MiB the oldest reports are removed first. The newest report is always kept in full.",
+          "HistorySaveError": "Could not save this report in the browser. Download the results you need before closing the window.",
+          "RemoveHistory": "Remove report from history",
+          "ClearHistory": "Clear history",
+          "HistoryError": "History unavailable. Check your browser permissions and free space.",
+          "Partial": "Some documents were rechecked. File and link totals reflect the original run.",
+          "Grouping": "Group by",
+          "ByProblem": "By issue",
+          "ByDocument": "By scene and document",
+          "Advice": "How to fix",
+          "Recheck": "Recheck document",
+          "Export": "Download selection",
+          "StillFound": "The issue is still present.",
+          "NoLongerFound": "The issue was not found on recheck.",
+          "ChangedSettings": "Audit settings changed. Run a new scan.",
+          "MissingTarget": "The scene or folder was deleted. Choose another scan scope.",
+          "SearchPrompt": "Name, file path, or UUID",
+          "Search": "Search",
+          "ClearSearch": "Clear search",
+          "Category": "Finding type",
+          "AllCategories": "All types",
+          "CategoryOption": "{category} ({count})",
+          "Filters": "Filters",
+          "Comparison": "Compare with the previous scan",
+          "AllFindings": "All ({count})",
+          "NewFindings": "New ({count})",
+          "GoneFindings": "No longer found ({count})",
+          "Related": "Related findings ({count})",
+          "BackToResults": "Back to results",
+          "Copy": "Copy selection",
+          "Copied": "Selection copied.",
+          "CopyFailed": "Could not copy the selection.",
+          "NoMatches": "No matches.",
+          "Page": "Page {page} of {pages}",
+          "Previous": "Previous",
+          "Next": "Next",
+          "Cancelled": "Scan stopped.",
+          "Failed": "The scan failed. See the browser console for details.",
+          "IgnoredCount": "Ignored findings: {count}",
+          "Found": "Findings: {count}",
+          "Clean": "No findings for the selected checks.",
+          "InvalidFolder": "Pick a local asset folder in the module settings to check file locations.",
+          "CannotLocate": "Could not locate this object on the canvas.",
+          "CannotOpen": "Could not open the source document.",
+          "SaveFailed": "Could not save the exclusions.",
+          "CountLimit": "{count} found · limit {limit}",
+          "SizeLimit": "{size} MiB · limit {limit} MiB",
+          "ResolutionLimit": "{width} × {height} px · limit {limit} px",
+          "HTTPStatus": "HTTP {status}"
+        },
+        "Categories": {
+          "Broken": "Broken references",
+          "Limits": "Over limits",
+          "Review": "For review",
+          "Unverified": "Unverified"
+        },
+        "Reasons": {
+          "HTML": "The server returned HTML instead of a file",
+          "Timeout": "The request timed out",
+          "Network": "The request could not be completed",
+          "Size": "File size is unknown",
+          "Dimensions": "Resolution is unknown"
+        },
+        "Slots": {
+          "thumb": "Scene thumbnail",
+          "ring": "Token ring subject texture",
+          "animation": "Door animation texture",
+          "playlist": "Scene music",
+          "public": "Public biography",
+          "chat": "Chat description",
+          "poster": "Video poster"
+        },
+        "Kinds": {
+          "Scene": "Scene",
+          "Background": "Background",
+          "Foreground": "Foreground",
+          "Fog": "Fog overlay",
+          "Token": "Token",
+          "Tile": "Tile",
+          "Drawing": "Drawing",
+          "Wall": "Door",
+          "SceneSound": "Ambient sound",
+          "Note": "Map note",
+          "Portrait": "Actor",
+          "Prototype": "Prototype token",
+          "Item": "Item",
+          "RollTable": "Roll table",
+          "TableResult": "Table result",
+          "Cards": "Deck",
+          "CardBack": "Card back",
+          "CardFace": "Card face",
+          "JournalEntryPage": "Journal page",
+          "PlaylistSound": "Playlist sound",
+          "Macro": "Macro",
+          "Folder": "Folder"
+        },
+        "Checks": {
+          "Structure": "Folders, actors, tokens and sounds",
+          "SceneLimits": "Wall and light limits",
+          "Formats": "Media formats",
+          "Paths": "Asset directory",
+          "Size": "File size",
+          "Dimensions": "Resolution",
+          "Files": "File availability",
+          "Links": "Document links"
+        },
+        "Advice": {
+          "Walls": "The wall count exceeds the limit. Check for duplicates and simplify outlines where visibility permits.",
+          "Lights": "Too many lights. Check for overlapping lights and remove unused ones.",
+          "ImageSize": "The file exceeds the size limit. Try WebP compression and check quality at play scale.",
+          "ImageResolution": "An image dimension exceeds the limit. Resize a copy while preserving its aspect ratio.",
+          "AudioSize": "The audio file exceeds the limit. Trim silence or export a copy at a lower bitrate.",
+          "OutsideFolder": "The file is outside the chosen directory. Copy it and update the path when packaging, or add an exception.",
+          "TokenActor": "The base actor is missing. Check the token association and place a new token if necessary.",
+          "ActorToken": "No scene uses this actor. Check whether it is a template or needed for a future encounter.",
+          "DoorSound": "The door sound is empty or unknown. Choose an available sound set or leave the door silent.",
+          "MissingSound": "No audio path is set. Open sound settings and select a file.",
+          "EmptyFolder": "This folder has no documents or subfolders. Remove it if unused.",
+          "ImageFormat": "The format is outside the preferred list. Compare size and quality with WebP images or WebM videos.",
+          "AudioFormat": "This file uses another audio format. Compare its size and quality with an OGG copy.",
+          "BrokenImage": "Image missing on server. Check path, case and extension in the document.",
+          "BrokenSound": "Sound missing on server. Restore the file or choose an existing recording.",
+          "BrokenMedia": "Media missing on server. Check the video or PDF address and update the source.",
+          "BrokenLink": "Link target missing. Check document availability and update the link or association.",
+          "UnverifiedFile": "Availability or metadata could not be verified. Check access from this client and retry.",
+          "UnverifiedLink": "Could not resolve the link. Verify the UUID and compendium access, then retry."
+        },
+        "GroupsFound": {
+          "Walls": "Scenes over the wall limit",
+          "Lights": "Scenes over the light limit",
+          "ImageSize": "Images over the size limit",
+          "ImageResolution": "Images over the resolution limit",
+          "AudioSize": "Sounds over the size limit",
+          "OutsideFolder": "Files outside the asset folder",
+          "TokenActor": "Tokens referencing a missing actor",
+          "ActorToken": "Actors without a placed token",
+          "DoorSound": "Doors without a configured sound",
+          "MissingSound": "Sounds without a file",
+          "EmptyFolder": "Empty folders",
+          "ImageFormat": "Images outside WebP, WebM or SVG",
+          "AudioFormat": "Sounds outside OGG",
+          "BrokenImage": "Missing images",
+          "BrokenSound": "Missing sounds",
+          "BrokenMedia": "Missing video files and PDFs",
+          "BrokenLink": "Broken document references",
+          "UnverifiedFile": "Files with incomplete checks",
+          "UnverifiedLink": "Document references that could not be verified"
+        }
+      },
+      "renderProfiler": {
+        "Name": "Window profiler (diagnostics)",
+        "Hint": "Does not speed anything up: measures where time goes when sheets, items and dialogs open, and logs slow cases to the console (F12). Summary: game.modules.get(\"laziriti-optimization\").api.profiler.report(), export: ...api.profiler.copy().",
+        "Settings": {
+          "threshold": {
+            "Name": "Logging threshold (ms)",
+            "Hint": "Only measurements slower than this are logged, including the interval to the second requestAnimationFrame after render. That interval includes frame scheduling and work across the page, not just painting this window. The summary includes all measurements."
+          },
+          "includeUpdates": {
+            "Name": "Measure updates of open windows",
+            "Hint": "Besides opening, also measure re-renders of already open windows (e.g. after an HP change)."
+          }
+        }
+      },
+      "chatCleanup": {
+        "Rules": "Cleanup rules",
+        "Combined": "Messages matching either rule will be deleted. Each message is counted once.",
+        "Deleting": "Deleted {deleted} of {count} messages…",
+        "Name": "Chat history cleanup",
+        "Hint": "Deletes messages from the world history using the selected rules after you start and confirm the cleanup.",
+        "NoRules": "Enable at least one cleanup rule in the feature settings.",
+        "NoMatches": "No chat messages match the selected cleanup rules.",
+        "Preview": "This will delete {count} messages from chat history and keep {remaining}.",
+        "Permanent": "The messages will be permanently deleted from the world for all participants.",
+        "Delete": "Delete messages",
+        "PreviewFailed": "Could not open the chat cleanup preview.",
+        "HistoryChanged": "The cleanup preview is out of date. Open it again.",
+        "Deleted": "Deleted {count} messages from chat history.",
+        "Incomplete": "Cleanup partially completed. Deleted {deleted} of {count} messages.",
+        "DeleteFailed": "Cleanup stopped because of an error. Confirmed deletion of {deleted} of {count} messages.",
+        "Settings": {
+          "ageEnabled": {
+            "Name": "Delete messages by age",
+            "Hint": "Selects all messages older than the specified number of days."
+          },
+          "ageDays": {
+            "Name": "Retention period in days",
+            "Hint": "Applies when the age rule is enabled."
+          },
+          "countEnabled": {
+            "Name": "Limit history size",
+            "Hint": "Selects the oldest messages exceeding the specified limit."
+          },
+          "keepCount": {
+            "Name": "Maximum messages in history",
+            "Hint": "Applies when the history size rule is enabled."
+          },
+          "showButton": {
+            "Name": "Show button in chat",
+            "Hint": "Adds a preview button beside the built-in clear chat button."
+          }
+        }
+      },
+      "lazyChat": {
+        "Name": "Limit chat messages",
+        "Hint": "Only the latest messages stay in the chat; older ones are removed from the document.",
+        "Settings": {
+          "keepMessages": {
+            "Name": "Messages to keep",
+            "Hint": "The rest are removed from the chat. Default 25."
+          },
+          "loadOnScroll": {
+            "Name": "Load history when scrolling up",
+            "Hint": "Old messages are removed only while the chat is scrolled to the bottom and come back when you scroll up."
+          }
+        }
+      },
+      "noBlur": {
+        "Name": "Disable background blur",
+        "Hint": "Removes backdrop-filter (blur behind translucent windows) — noticeably lightens GPU load on weak machines.",
+        "Settings": {
+          "everywhere": {
+            "Name": "Everywhere, including modules and systems",
+            "Hint": "Otherwise blur is removed from windows only, like the core experimental setting."
+          },
+          "opaque": {
+            "Name": "Opaque background",
+            "Hint": "Backgrounds of windows, sidebar, hotbar, tooltips and menu that used to be blurred become solid. Applies to core elements in the dark theme."
+          }
+        }
+      },
+      "noAnimations": {
+        "Name": "Low-end mode: no animations",
+        "Hint": "Interface CSS animations and transitions finish instantly, smooth scrolling is disabled. The canvas is not affected.",
+        "Settings": {
+          "keepSpinners": {
+            "Name": "Keep loading spinners",
+            "Hint": "Spinning loading icons keep rotating."
+          }
+        }
+      },
+      "smoothPanZoom": {
+        "Name": "Smooth pan and zoom",
+        "Hint": "Experimental: reduces canvas work while the camera moves. Hover updates and token decorations have separate switches. The benefit depends on the scene and computer; lighting and vision remain unchanged.",
+        "Settings": {
+          "deferHover": {
+            "Name": "Defer camera hover updates",
+            "Hint": "Defers synthetic pointer movements generated by camera movement until the camera stops. Real pointer movements and clicks still work. Disabled during left-button interactions."
+          },
+          "hideDecorations": {
+            "Name": "Temporarily hide token decorations",
+            "Hint": "Hides token names, resource bars, elevation labels and effect icons (including overlay effects) while the camera moves. Tokens remain visible. Decorations added by other modules may remain visible."
+          },
+          "restoreDelay": {
+            "Name": "Restore delay (ms)",
+            "Hint": "Time after the last camera movement before restoring hover and decorations. Default: 150 ms."
+          }
+        }
+      },
+      "adaptiveFps": {
+        "Name": "Canvas FPS limit and adaptive FPS",
+        "Hint": "Caps the canvas frame rate and lowers it while the window is unfocused or there is no input or animation. Any action instantly restores the full rate. The Foundry \"Max FPS\" limit is also respected (the lower one applies). Reduces GPU load and laptop heat.",
+        "Settings": {
+          "maxFps": {
+            "Name": "Maximum FPS",
+            "Hint": "0 uses only the core limit. Unlike the Foundry setting (step 10, max 60) it accepts any value, e.g. 24, 45 or 90 on a 144 Hz monitor."
+          },
+          "unfocusedFps": {
+            "Name": "FPS when the window is unfocused",
+            "Hint": "0 disables the reduction. Note: focusing a browser popout window (a detached sheet or journal) also counts as the main window losing focus."
+          },
+          "idleFps": {
+            "Name": "FPS when idle",
+            "Hint": "0 disables the reduction. Idle means no mouse movement, key presses, scrolling or canvas animations."
+          },
+          "idleDelay": {
+            "Name": "Delay before idle mode (s)",
+            "Hint": "Seconds without activity before the idle FPS is applied."
+          }
+        }
+      },
+      "webpUpload": {
+        "Name": "Convert uploads to WebP",
+        "Hint": "Images you upload to Data through the Foundry interface are compressed to WebP in the browser (no ffmpeg needed). Files already uploaded are not touched. The original is uploaded as is if its format is not selected, the file is small, the PNG is animated, the browser cannot encode WebP, or the result is not smaller. Note: the file gets a .webp extension, so re-uploading \"map.png\" will not replace the old \"map.png\" or the references to it. GM only.",
+        "Converted": "{name}: {from} → {to}",
+        "Types": {
+          "png": "PNG",
+          "jpeg": "JPEG",
+          "bmp": "BMP"
+        },
+        "Settings": {
+          "types": {
+            "Name": "Formats to convert",
+            "Hint": "GIF, SVG and already-WebP/AVIF files are never touched."
+          },
+          "quality": {
+            "Name": "WebP quality (1–100)",
+            "Hint": "100 is lossless (for tokens and pixel art). 85–92 is usually enough for maps and artwork."
+          },
+          "minSizeKb": {
+            "Name": "Skip files smaller than (KB)",
+            "Hint": "Small icons gain almost nothing."
+          },
+          "maxDimension": {
+            "Name": "Maximum side (px)",
+            "Hint": "0 disables downscaling. Large images are scaled proportionally. Careful with gridded battlemaps: the scene size comes from the image size, so it will no longer line up with the grid."
+          }
+        }
+      },
+      "dnd5eLazySpells": {
+        "Name": "Lazy spell rows (D&D 5e, experimental)",
+        "Hint": "For native character and NPC sheets: builds the first 40 spell rows immediately and fills the remaining rows near the visible area, up to 12 per frame. Lightweight placeholders preserve the full list for native search, filters and sorting. Expanded descriptions are rendered immediately. Works alongside lazy tabs; does not affect Tidy 5e. Item data preparation still runs for all spells. Other modules that modify spell row contents may need this feature disabled. Disabling restores normal rendering. Based on dnd5e 6.0.6; check actions and scrolling in game."
+      },
+      "dnd5eLazyTabs": {
+        "Name": "Lazy sheet tabs (D&D 5e)",
+        "Hint": "The native dnd5e character and NPC sheets render every tab at once although only one is visible. Here only the active tab stays in the DOM: sheets open faster, and each item update re-renders one tab instead of all. Other tabs are rendered on switch (a tab may be blank for a fraction of a second) and the previous one is removed from the DOM. The first show of a character sheet also renders the Features tab and drops it right away: without it dnd5e's favorites context menu does not work. Verified on dnd5e 6.0.6; not needed for and has no effect on other sheets (Tidy 5e etc.). Modules that add buttons to sheet tabs may behave differently: add such tabs to \"Always rendered\".",
+        "Choices": {
+          "character": "Character",
+          "npc": "NPC",
+          "details": "Details",
+          "inventory": "Inventory",
+          "features": "Features",
+          "spells": "Spells",
+          "effects": "Effects",
+          "biography": "Biography",
+          "bastion": "Bastion",
+          "specialTraits": "Special Traits"
+        },
+        "Settings": {
+          "actorTypes": {
+            "Name": "Actor types",
+            "Hint": "Which actors' sheets to optimize. Vehicles, groups and encounters are not affected."
+          },
+          "unloadInactive": {
+            "Name": "Remove inactive tabs from the DOM",
+            "Hint": "Off: tabs are rendered lazily (on first visit) but stay in the DOM after you leave them. The scroll position of the tab being left is remembered."
+          },
+          "eagerTabs": {
+            "Name": "Always rendered tabs",
+            "Hint": "These tabs are always rendered and never removed from the DOM, for compatibility with modules that add things to them."
+          }
+        }
+      },
+      "escCloseTop": {
+        "Name": "Esc closes one window",
+        "Hint": "By default Foundry closes all open windows at once on Esc. Here Esc closes only the topmost one — the one you worked with last; the next press closes the next. Esc inside an input field, with a context menu open, or with Ctrl/Alt/Shift held works as usual. When no windows are left, Esc behaves as in core (release controls, open the main menu).",
+        "Settings": {
+          "excludedSelectors": {
+            "Name": "CSS selector exclusions",
+            "Hint": "The feature skips windows matching the selector or containing a matching element. Separate multiple selectors with commas, for example: #tokenbar, .my-panel. Defaults to #tokenbar. Leave empty to disable exclusions."
+          }
+        }
+      },
+      "notificationControls": {
+        "Name": "Pop-up notifications",
+        "Hint": "Adds a close button to the right of the notification stack. It dismisses all pop-up notifications, including permanent notifications, progress indicators, and queued messages.",
+        "ClearAll": "Dismiss all notifications",
+        "Settings": {
+          "maxActive": {
+            "Name": "Maximum visible notifications",
+            "Hint": "From 1 to 5, defaults to 5. Additional notifications wait in the queue. Lowering the limit lets current notifications close as usual."
+          }
+        }
+      },
+      "customCss": {
+        "Name": "Custom CSS",
+        "Hint": "Applies saved CSS rules without reloading. Personal rules load after shared rules. The GM can pause both sets of rules for the world.",
+        "Settings": {
+          "worldCss": {
+            "Name": "Shared CSS",
+            "Hint": "These rules apply to everyone in this world. The GM can edit them."
+          },
+          "personalCss": {
+            "Name": "Personal CSS",
+            "Hint": "These rules apply only to you. They are saved for your account in this world."
+          }
+        }
+      },
+      "sidebarWidth": {
+        "Name": "Sidebar width",
+        "Hint": "Changes the width of the right sidebar for every tab, including chat. This personal setting applies without reloading and works with Compact sidebar. Disabling restores the normal width. Separate tab windows keep their own width.",
+        "Settings": {
+          "width": {
+            "Name": "Width",
+            "Hint": "From 240 to 800 pixels at the default interface font size (16 px). Defaults to 400 (core: 300). Scales with the interface and is limited by the screen width."
+          }
+        }
+      },
+      "compactSidebar": {
+        "Name": "Compact sidebar",
+        "Hint": "Reduces entry and folder heights in selected directories, including directory popouts in the current browser tab. Scenes become rows with small thumbnails. Compendium banners and source labels are hidden; ownership and lock icons remain. Chat and playlists are unchanged. Sizes follow Foundry's interface font scale; changes apply immediately.",
+        "Settings": {
+          "tabs": {
+            "Name": "Apply to directories",
+            "Hint": "Select the directories to compact. Compendiums includes the pack list and pack content windows. Uncheck all options to leave every directory at its original size."
+          },
+          "rowHeight": {
+            "Name": "Entry height",
+            "Hint": "24 to 64 pixels at the standard interface font size (16 px). Default: 32. Icons scale with the row; long names are truncated, with the full name available on hover."
+          },
+          "folderHeight": {
+            "Name": "Folder header height",
+            "Hint": "24 to 56 pixels at the standard interface font size (16 px). Default: 28. Independent of entry height; nested sticky header offsets follow this height when scrolling."
+          }
+        }
+      },
+      "globalSearch": {
+        "Name": "Global Search",
+        "Hint": "Ctrl+Space opens a search bar for documents, compendiums, and settings. By default, only GMs can use it. Change the shortcut in Foundry's controls settings.",
+        "Placeholder": "Document or compendium name…",
+        "Results": "Search results",
+        "StartTyping": "Enter at least two characters",
+        "NoResults": "No results found",
+        "NoFilters": "Check the types and sources in the Global Search settings",
+        "Unavailable": "This result is no longer available or cannot be opened",
+        "Close": "Close search",
+        "Move": "Drag to move the search bar",
+        "WorldSource": "World document",
+        "PackSource": "Compendium",
+        "Types": {
+          "Compendium": "Compendium",
+          "Setting": "Settings"
+        },
+        "Settings": {
+          "allowPlayers": {
+            "Name": "Allow Players to Use Global Search",
+            "Hint": "Players in this world can enable Global Search for themselves. Results are limited to what each user can access."
+          },
+          "types": {
+            "Name": "Result types",
+            "Hint": "Select the document types to search. Select Compendium to include the packs themselves."
+          },
+          "searchWorld": {
+            "Name": "Search the world",
+            "Hint": "Include documents from the current world."
+          },
+          "searchPacks": {
+            "Name": "Search compendiums",
+            "Hint": "Include accessible packs and their entries according to the selected result types."
+          },
+          "excludedPacks": {
+            "Name": "Excluded compendiums",
+            "Hint": "Hide the selected packs and their entries from search results. This selection is personal to the current world."
+          },
+          "showImages": {
+            "Name": "Show thumbnails",
+            "Hint": "Show portraits and other available result images on the left."
+          },
+          "showIcons": {
+            "Name": "Show icons",
+            "Hint": "Show the document type and source icons on the right: world or compendium."
+          }
+        }
+      },
+      "sidebarAutofocus": {
+        "Name": "Sidebar search autofocus",
+        "Hint": "When a sidebar tab is opened or the sidebar is expanded, the cursor is placed in the search field right away (scenes, actors, items, journals, etc.). Tabs without search (chat, settings) are left alone. Focus is never taken from a field you are already typing in. While the search field is focused, Foundry hotkeys (e.g. WASD movement) do not work.",
+        "Settings": {
+          "onTabChange": {
+            "Name": "On tab change",
+            "Hint": "Focus the search field when you open a sidebar tab."
+          },
+          "onExpand": {
+            "Name": "On sidebar expand",
+            "Hint": "Focus the active tab's search field when a collapsed sidebar is expanded."
+          },
+          "selectText": {
+            "Name": "Select existing text",
+            "Hint": "If a previous query is left in the field it is selected, so the first keystroke replaces it."
+          },
+          "excludeTabs": {
+            "Name": "Do not focus in tabs",
+            "Hint": "Autofocus is skipped in the checked tabs."
+          }
+        }
+      },
+      "favoriteModules": {
+        "Name": "Favorite modules in settings",
+        "Hint": "Checked modules are moved up in the Game Settings window, right below Foundry and the system, and get a star in the name. The list is built from modules enabled when the world loads; reopen the game settings window after changing it.",
+        "Settings": {
+          "modules": {
+            "Name": "Favorite modules",
+            "Hint": "Check the modules whose settings you need most often."
+          }
+        }
+      },
+      "clearTargets": {
+        "Name": "Clear targets with a double right click",
+        "Hint": "A double right click on an empty spot of the canvas clears all your targets. Clicks on tokens, clicks with Ctrl/Shift/Alt and right-button drags (canvas panning) are ignored.",
+        "Settings": {
+          "interval": {
+            "Name": "Click interval (ms)",
+            "Hint": "Maximum time between two right clicks. Default 400."
+          },
+          "tolerance": {
+            "Name": "Movement tolerance (px)",
+            "Hint": "How far the cursor may move between press and release and between the two clicks. Beyond that it counts as panning."
+          }
+        }
+      },
+      "tokenDistance": {
+        "Name": "Distance to tokens",
+        "Hint": "Shows the distance from the controlled token (the first one if several are controlled) above another token. Measured with the scene grid, so its diagonal rules apply. Results are approximate on hex grids and for large tokens.",
+        "Groups": {
+          "show": "When to show",
+          "measure": "How to measure",
+          "look": "Appearance"
+        },
+        "Modes": {
+          "edges": "Between nearest edges (D&D style)",
+          "centers": "Between centers"
+        },
+        "Settings": {
+          "showOnHover": {
+            "Name": "On token hover",
+            "Hint": "Distance to the token under the cursor."
+          },
+          "showOnHoverAlt": {
+            "Name": "On hover while Alt is held",
+            "Hint": "Distance to the token under the cursor, only while Alt is held. Useful when \"On token hover\" is off."
+          },
+          "showAllOnAlt": {
+            "Name": "Alt shows distance to all visible tokens",
+            "Hint": "While Alt is held, a distance label appears above every token you can see."
+          },
+          "mode": {
+            "Name": "Measure from",
+            "Hint": "Between the nearest cells of the tokens (neighbors are 1 square apart) or between centers."
+          },
+          "useElevation": {
+            "Name": "Account for elevation",
+            "Hint": "When tokens have different elevation, the distance is the hypotenuse: the square root of the sum of squares of the map distance and the elevation difference. System diagonal rules are not applied to the vertical part."
+          },
+          "placement": {
+            "Name": "Label position",
+            "Hint": "Above the token (over the elevation label and the Health Estimate text) or below it (under the name)."
+          },
+          "offset": {
+            "Name": "Offset",
+            "Hint": "Extra gap between the label and the token's other texts, in pixels."
+          }
+        },
+        "Placements": {
+          "top": "Above the token",
+          "bottom": "Below the token"
+        }
+      },
+      "chatImagePaste": {
+        "Name": "Paste images into chat",
+        "Hint": "Ctrl+V with an image in the chat input uploads it to Data (into a per-world folder) and inserts an image tag into the input; clicking such an image in chat opens it in a viewer. Text or links in the clipboard paste as usual. Requires the \"Upload files\" permission. If \"Convert uploads to WebP\" is enabled, these files are compressed too. The module never deletes uploaded files.",
+        "NoPermission": "Laziriti Optimization: you do not have permission to upload files, the image was not pasted.",
+        "Failed": "Laziriti Optimization: failed to upload the image from the clipboard. See the console (F12) for details.",
+        "Title": "Chat image",
+        "Settings": {
+          "sendImmediately": {
+            "Name": "Send immediately",
+            "Hint": "Post the chat message with the image right after upload. Otherwise the tag is inserted into the input so you can add text."
+          },
+          "folder": {
+            "Name": "Folder in Data",
+            "Hint": "Where images are uploaded. Default: lazopt-chat."
+          },
+          "worldSubfolder": {
+            "Name": "Per-world subfolder",
+            "Hint": "Store images in <folder>/<world id>."
+          }
+        }
+      },
+      "imageViewer": {
+        "Name": "Image Viewer Zoom",
+        "Hint": "Expand the viewer using the button in the title bar. Scroll to zoom toward the pointer or use the zoom buttons. Drag the zoomed image to inspect details. Fit resets the scale and position.",
+        "Settings": {
+          "shared": {
+            "Name": "Enable for everyone",
+            "Hint": "Enables zoom and fullscreen for everyone in this world, including GMs, regardless of their personal toggle."
+          }
+        },
+        "Controls": {
+          "ZoomOut": "Zoom out",
+          "ZoomIn": "Zoom in",
+          "Fit": "Fit",
+          "Fullscreen": "Fullscreen",
+          "ExitFullscreen": "Exit fullscreen"
+        }
+      },
+      "imageContextMenu": {
+        "Name": "Image Context Menu",
+        "Hint": "Copy an image, copy its path, or open it in the Foundry viewer. The GM chooses who can use each action.",
+        "Access": { "Off": "Off", "GM": "GM only", "All": "Everyone" },
+        "Settings": {
+          "shiftOnly": {
+            "Name": "Require Shift + right-click",
+            "Hint": "Turn this off to also use right-click where a sheet or directory has no context menu. In Firefox, Shift + right-click opens the browser menu."
+          },
+          "copyPathAccess": {
+            "Name": "Copy Image Path",
+            "Hint": "Who can copy the Foundry file path or full external URL."
+          },
+          "copyImageAccess": {
+            "Name": "Copy Image",
+            "Hint": "Who can copy the image to the clipboard as a PNG for pasting into a chat or editor."
+          },
+          "openAccess": {
+            "Name": "Open Image",
+            "Hint": "Who can open the image in their Foundry viewer."
+          }
+        },
+        "Copy": "Copy Image Path",
+        "CopyImage": "Copy Image",
+        "ImageCopied": "Image copied.",
+        "ClipboardUnavailable": "Image copying is unavailable. Open Foundry over HTTPS or localhost in a browser that can write images to the clipboard.",
+        "CopyImageFailed": "Could not copy the image. Check clipboard permissions. For external images, the host must also allow cross-origin access.",
+        "Open": "Open Image",
+        "Preview": "Image",
+        "Copied": "Image path copied.",
+        "CopyFailed": "Could not copy the image path."
+      },
+      "sceneArchive": {
+        "Browser": {
+          "Title": "Cold scene archive",
+          "Browse": "Archives and filters",
+          "Back": "Back to scenes",
+          "Archives": "Archives",
+          "Refresh": "Refresh archives",
+          "Export": "Export module",
+          "Folders": "Folders",
+          "Expand": "Expand all",
+          "Collapse": "Collapse all",
+          "Packs": "Compendiums",
+          "All": "All",
+          "None": "Clear selection",
+          "Search": "Search scenes, folders and compendiums (/)",
+          "Clear": "Clear search",
+          "Hide": "Hide scenes in world",
+          "Grid": "Grid",
+          "List": "List",
+          "Size": "Card size",
+          "SelectAll": "Select results",
+          "Duplicates": "Existing scenes",
+          "Destination": "World folders",
+          "Stop": "Stop",
+          "Import": "Import",
+          "Prev": "Previous scene",
+          "Next": "Next scene",
+          "Close": "Close",
+          "Sort": "Sort by",
+          "NameAsc": "Name A–Z",
+          "NameDesc": "Name Z–A",
+          "Folder": "Folder",
+          "Pack": "Compendium",
+          "Large": "Map size ↓",
+          "Small": "Map size ↑",
+          "First": "In world first",
+          "Ask": "Ask",
+          "Replace": "Replace",
+          "Skip": "Skip",
+          "Copy": "Create copy",
+          "Structure": "As archived",
+          "Root": "All at root",
+          "Loading": "Finding archives…",
+          "Full": "Full screen",
+          "Exit": "Exit full screen",
+          "Pick": "Choose an archive",
+          "Errors": "Export errors",
+          "Scenes": "Scenes",
+          "Catalog": "Loading catalog…",
+          "Failed": "Could not open archive",
+          "Empty": "No archives yet",
+          "Hint": "Export scene compendiums as JSON. The module with the images can stay disabled as long as it remains installed.",
+          "Found": "Found",
+          "NoFolder": "No folder",
+          "World": "In world",
+          "Choose": "Select scenes to import",
+          "Selected": "Selected",
+          "Hidden": "Hidden by filters",
+          "Toggle": "Expand or collapse",
+          "ImportFolder": "Import folder",
+          "AllScenes": "All scenes",
+          "NoResults": "No matches",
+          "NoScenes": "No scenes in this archive",
+          "Reset": "Reset filters",
+          "Preview": "Preview (Space)",
+          "One": "Import this scene",
+          "Select": "Select",
+          "Busy": "Import already in progress.",
+          "DuplicateTitle": "Scenes already in world",
+          "DuplicateHint": "Set the rule for existing scenes at the bottom of the window.",
+          "Stopped": "Import stopped.",
+          "Finished": "Import complete.",
+          "Result": "Created {created}, replaced {replaced}, skipped {skipped}, errors {errors}.",
+          "ImportErrors": "Import errors",
+          "Confirm": "Import scenes ({count}) from “{source}”?",
+          "Filtered": "Current search and filters apply.",
+          "Stopping": "Stopping after the current scene…",
+          "NoCatalog": "Catalog not found",
+          "BadCatalog": "Invalid catalog"
+        },
+        "Export": {
+          "Title": "Export scenes to JSON",
+          "Module": "Module",
+          "Search": "Search modules…",
+          "Packs": "Compendiums",
+          "All": "Select all",
+          "None": "Clear selection",
+          "Archive": "Archive",
+          "Name": "Name",
+          "Size": "Container (MB)",
+          "Hint": "The archive preserves compendium folders.",
+          "Export": "Export",
+          "Empty": "Select at least one compendium.",
+          "Summary": "Selected {selected} of {total}. Indexed scenes ≈{scenes}",
+          "Unknown": "Selected {selected} of {total}. Scene count unknown.",
+          "Progress": "Exporting scenes",
+          "WriteFailed": "Could not save {file}.",
+          "MissingScene": "Scene unavailable",
+          "Preparing": "Preparing…",
+          "Indexes": "Reading indexes…",
+          "Reading": "Compendium {current} of {total} · {pack} · {count} scenes",
+          "Finalizing": "Writing archive files…",
+          "Publishing": "Saving metadata…",
+          "Stop": "Stop",
+          "StopHint": "Closing this window stops the export. Files already written will remain in the folder without a complete archive.",
+          "Stopped": "Export stopped. Files already written remain in the folder.",
+          "Complete": "Export complete",
+          "Result": "Archived scenes — {scenes}. Read errors — {errors}.",
+          "Buckets": "Containers",
+          "SizeWritten": "Size",
+          "Duration": "Time",
+          "Rate": "{rate} scenes/s",
+          "Folder": "Archive folder",
+          "Images": "You can disable the module. Keep it installed so images remain available.",
+          "Bytes": "B",
+          "KB": "KB",
+          "MB": "MB",
+          "Seconds": "{s} s",
+          "Minutes": "{m} min {s} s",
+          "NoModules": "No active modules have scene compendiums."
+        },
+        "Name": "Cold scene archive",
+        "Hint": "Converts scene compendiums of modules into JSON files in Data, so the modules can stay disabled (no long loading at every world start) while the scenes remain available: browse the archive and import the ones you need. Images are still served by the installed module. GM only.",
+        "Button": "Archive",
+        "Settings": {
+          "archiveRoot": {
+            "Name": "Archive folder in Data",
+            "Hint": "Where exported archives are stored and looked up. The default matches archives made by the old macro."
+          },
+          "sidebarButton": {
+            "Name": "Button in the Scenes tab",
+            "Hint": "Adds an Archive button below the create buttons. You can also open the archive via game.modules.get(\"laziriti-optimization\").api.features.get(\"sceneArchive\").open()."
+          }
+        }
+      },
+      "tidy5eMergeRenders": {
+        "Name": "Merge re-renders (Tidy 5e)",
+        "Hint": "While a Tidy 5e sheet is re-rendering, new update requests are merged into one: when it finishes, the sheet is drawn once more with up-to-date data. Foundry runs every request separately, so a burst of edits (combat automation, macros, bulk item imports) turns into dozens of full re-renders. When several requests are merged, the final render uses renderContext \"laziritiMergedRender\" and no renderData: modules that react to the cause of an update will see \"refresh everything\". Forced and partial renders are left alone. Works only when the Tidy 5e Sheets module is active.",
+        "Settings": {
+          "deferMinimized": {
+            "Name": "Skip minimized windows",
+            "Hint": "A minimized sheet is not updated and re-renders once when restored. The title of a minimized window may lag behind."
+          }
+        }
+      },
+      "tidy5eLazyItemTabs": {
+        "Name": "Lazy item tabs (Tidy 5e, experimental)",
+        "Hint": "When opening an item sheet, mounts only the active built-in tab; others mount on first selection. Visited tabs stay mounted, preserving input and local state. Data preparation remains unchanged; speedup depends on the item. Third-party tabs and container sheets are left alone. Modules requiring hidden tab DOM immediately on opening may be incompatible. Close and reopen existing sheets to apply. Disabling mounts the remaining tabs. Off by default. Requires Tidy 5e Sheets with the public Svelte API.",
+        "Settings": {
+          "initialSize": {
+            "Name": "Set size before inserting window (experimental)",
+            "Hint": "Assigns known item sheet dimensions before insertion into the page to reduce repeated layout work on opening. Foundry still validates the final size and position. Automatic and existing inline CSS dimensions are preserved; oversized windows are skipped. Results depend on the sheet and need comparison in the world. Off by default."
+          },
+          "localTheme": {
+            "Name": "Local item theme (experimental)",
+            "Hint": "Sets individual theme variables directly on the item sheet instead of adding rules to a shared stylesheet. Reduces style recalculation of existing sheets when opening another item. Native colors, backgrounds and theme changes are preserved; custom CSS variable overrides may have different priority. Disabling restores native rules. Reopen sheets after enabling; the first opening of a previously used item may still remove its old shared rules. Off by default."
+          }
+        }
+      },
+      "tidy5eLightStyle": {
+        "Name": "Light styling (Tidy 5e)",
+        "Hint": "Removes shadows and smooth transitions from Tidy 5e sheets. While a window is being dragged Tidy zeroes the same variables to spare the GPU; this does it at rest too, so sheets with long item and spell lists are cheaper to draw. Only the look changes; the focus ring of inputs stays. Works only when the Tidy 5e Sheets module is active.",
+        "Settings": {
+          "shadows": {
+            "Name": "No shadows",
+            "Hint": "Shadows of the window, cards, pills and fields, token glow."
+          },
+          "transitions": {
+            "Name": "No smooth transitions",
+            "Hint": "Hover, expanding and colour changes happen instantly."
+          }
+        }
+      },
+      "dnd5eActorHtmlExport": {
+        "Name": "Character HTML export",
+        "Hint": "Download a self-contained character sheet for offline viewing from the sheet menu or Actors sidebar. Available to character owners.",
+        "Export": "Export to HTML",
+        "Error": "Could not export the character to HTML.",
+        "Preparing": "Preparing the character HTML file…",
+        "Ready": "The HTML file is ready.",
+        "Download": "Download file",
+        "MissingImages": "Images that could not be embedded: {count}.",
+        "ReferencesTimedOut": "Some linked cards took too long to load. Their labels are still in the HTML file.",
+        "Settings": {
+          "processLinks": {
+            "Name": "Process document links",
+            "Hint": "Turn Foundry links into links to cards in the HTML. When disabled, their labels remain as text and no linked documents are loaded."
+          },
+          "linkDepth": {
+            "Name": "Link depth",
+            "Hint": "1 includes cards linked directly from the sheet. 2 also follows the links in those cards."
+          },
+          "maxLinksPerElement": {
+            "Name": "Maximum links per element",
+            "Hint": "How many distinct external cards to load from each item, feature, spell, effect, or text section. Links to cards already in the file do not use this allowance."
+          }
+        },
+        "Sheet": {
+          "Sections": "Character sheet sections",
+          "Exported": "Exported",
+          "Empty": "This section is empty.",
+          "Overview": "Overview",
+          "Status": "Status",
+          "Abilities": "Ability scores",
+          "Ability": "Ability",
+          "Score": "Score",
+          "Modifier": "Modifier",
+          "SavingThrow": "Saving throw",
+          "Skills": "Skills",
+          "Skill": "Skill",
+          "Passive": "Passive",
+          "Resources": "Resources",
+          "Speed": "Speed",
+          "Senses": "Senses",
+          "Proficiencies": "Traits and proficiencies",
+          "Tools": "Tools",
+          "Tool": "Tool",
+          "Inventory": "Inventory",
+          "Identification": "Identification",
+          "Currency": "Currency",
+          "CarriedWeight": "Carried weight / capacity",
+          "Features": "Features",
+          "Classes": "Classes",
+          "ClassFeatures": "{class} Features",
+          "SpeciesFeatures": "Species Features",
+          "BackgroundFeatures": "Background Features",
+          "OtherFeatures": "Other Features",
+          "Bastion": "Bastion",
+          "Spells": "Spells",
+          "SpellSlots": "Spell slots",
+          "PactSlots": "Pact Magic",
+          "Effects": "Effects",
+          "Biography": "Biography",
+          "Characteristics": "Personal details",
+          "Size": "Size",
+          "CreatureType": "Creature type",
+          "Activities": "Activities",
+          "Contents": "Contents",
+          "Cantrips": "Cantrips",
+          "Level": "Level",
+          "LevelNumber": "Level {level}",
+          "Quantity": "Quantity",
+          "Uses": "Uses",
+          "Weight": "Weight",
+          "Price": "Price",
+          "Equipment": "Equipment",
+          "Equipped": "Equipped",
+          "Unequipped": "Unequipped",
+          "Attunement": "Attunement",
+          "Attuned": "Attuned",
+          "Unattuned": "Unattuned",
+          "Rarity": "Rarity",
+          "Properties": "Properties",
+          "SpellSchool": "School",
+          "SpellMethod": "Casting method",
+          "Preparation": "Preparation",
+          "AlwaysPrepared": "Always prepared",
+          "Prepared": "Prepared",
+          "Unprepared": "Unprepared",
+          "Components": "Components",
+          "Materials": "Materials",
+          "Activation": "Activation",
+          "Range": "Range",
+          "Target": "Target",
+          "Duration": "Duration",
+          "Attack": "Attack",
+          "Damage": "Damage",
+          "Healing": "Healing",
+          "Formula": "Formula",
+          "Suppressed": "Unavailable",
+          "Inactive": "Inactive",
+          "Active": "Active",
+          "Conditions": "Conditions",
+          "HitPoints": "Hit points",
+          "ArmorClass": "Armor class",
+          "Initiative": "Initiative",
+          "Proficiency": "Proficiency bonus",
+          "TemporaryHP": "Temporary hit points",
+          "HitDice": "Hit dice",
+          "DeathSaves": "Death saves",
+          "DeathSaveCount": "{success} successes / {failure} failures",
+          "Exhaustion": "Exhaustion",
+          "Inspiration": "Inspiration",
+          "Experience": "Experience",
+          "Yes": "Yes",
+          "No": "No",
+          "Other": "Other",
+          "Bypasses": "Bypassed by {properties}",
+          "CastingAbility": "Spellcasting ability",
+          "SpellAttack": "Spell attack",
+          "SaveDC": "Spell save DC",
+          "UnidentifiedItem": "Unidentified item",
+          "LinkedDocument": "Linked document",
+          "References": "References",
+          "Theme": "Theme",
+          "Dark": "Dark",
+          "Light": "Light"
+        }
+      },
+      "dnd5eMiddleClickEdit": {
+        "Name": "Open item on middle click (D&D 5e)",
+        "Hint": "Middle mouse button on an item (or container) row in a native dnd5e sheet opens the item window without a context menu. Choose between editing and opening in play mode. Links, buttons and inputs inside the row are left alone. Tidy 5e sheets are not affected.",
+        "Actions": {
+          "edit": "Edit",
+          "open": "Open"
+        },
+        "Settings": {
+          "action": {
+            "Name": "Middle button action",
+            "Hint": "Edit opens the sheet in edit mode. Open shows the sheet in regular play mode."
+          }
+        }
+      },
+      "compendiumPermissions": {
+        "Name": "Bulk Compendium Access",
+        "Hint": "GMs can set Foundry access levels for multiple compendiums at once. Select a document type or drag packs and folders from the directory.",
+        "UI": {
+          "Type": "Document Type",
+          "NoType": "Select a type…",
+          "Packs": "Select compendiums",
+          "Roles": "Access by role",
+          "NeedPacks": "Select a document type or drop compendiums.",
+          "NeedRole": "Set access for at least one role.",
+          "Pending": "Compendiums to update: {changed}. Without permission: {skipped}.",
+          "Saving": "Saving permissions…",
+          "Drop": "Drop compendiums or folders from the directory. Folders include their subfolders.",
+          "InvalidDrop": "Drag a compendium or folder name from the Compendium directory.",
+          "Remove": "Remove {name} from selection",
+          "Selected": "Selected compendiums: {count}. Editable: {writable}.",
+          "ReadOnly": "No permission to change access",
+          "RoleHint": "Changes apply to everyone in the role. Higher roles retain the highest level assigned to their own role or a lower role. Full GMs are always owners.",
+          "Unchanged": "Leave Unchanged",
+          "Apply": "Apply Access Levels",
+          "NoChanges": "The selected access levels already apply or none of the selected compendiums are editable.",
+          "Applied": "Updated {changed} compendiums. Skipped {skipped} due to permissions.",
+          "ConcurrentChange": "Compendium settings changed while the save was being prepared. Review the selection and apply again.",
+          "SaveFailed": "Could not save compendium access levels."
+        }
+      },
+      "startupMacros": {
+        "Name": "World Startup Macros",
+        "Hint": "The GM chooses which users run each macro and at which startup phase. A macro runs only for users who have permission to execute it.",
+        "Settings": {
+          "entries": {
+            "Name": "Startup List",
+            "Hint": "World macros approved by a GM to run on login."
+          }
+        },
+        "UI": {
+          "Drop": "Drop a script macro from the world directory here",
+          "Choose": "Choose a script macro",
+          "Add": "Add",
+          "Remove": "Remove from startup",
+          "Empty": "The startup list is empty.",
+          "Audience": "Who runs it",
+          "Phase": "When it runs",
+          "Users": "Selected users",
+          "gm": "GMs only",
+          "all": "Everyone",
+          "selected": "Selected users",
+          "ready": "When the world is ready (ready)",
+          "setup": "Before the interface and canvas (setup)",
+          "InvalidDrop": "Choose a saved script macro from the world directory.",
+          "Duplicate": "This macro is already on the startup list.",
+          "Unavailable": "The script macro is missing or unavailable.",
+          "Changed": "The macro has changed. Open it, review its code, and approve the current version.",
+          "Approve": "Approve current version",
+          "Untrusted": "The list was last saved without GM permissions. Startup will skip this list. Add a macro to start a new list.",
+          "SaveFailed": "Could not save the startup list.",
+          "Source": "World macro",
+          "List": "Startup list",
+          "Saving": "Saving startup list…",
+          "NoOptions": "No script macros available to add.",
+          "Auto": "Changes save automatically and apply on the next login or page reload.",
+          "Permission": "Users need permission to execute the macro for it to run automatically."
+        }
+      },
+      "macroSets": {
+        "Name": "Macro Sets",
+        "Hint": "Adds a builder to the Macros directory. Combine macros into a launcher or a sequence and save the set as a script macro.",
+        "UI": {
+          "Launch": "Run a macro",
+          "Button": "Macro Sets",
+          "EditSet": "Set to edit",
+          "NewSet": "New set",
+          "DefaultName": "Macro Set",
+          "Title": "Macro name",
+          "Mode": "On launch",
+          "ListMode": "Open the macro launcher",
+          "SequenceMode": "Run macros in order",
+          "Image": "Macro icon",
+          "PickImage": "Browse for an image",
+          "ListView": "Launcher layout",
+          "FullView": "Icons and names",
+          "CompactView": "Icons only",
+          "DefaultDelay": "Default delay (ms)",
+          "StopOnError": "Stop on error",
+          "DropTitle": "Drop a macro or macro folder",
+          "DropHint": "From the directory, a compendium, or the hotbar",
+          "Recursive": "Include nested folders",
+          "Count": "Macros in set: {count}",
+          "Reading": "Macros in set: {count}. Reading dropped entries…",
+          "Setup": "Set settings",
+          "Contents": "Macros and order",
+          "Saving": "Saving set…",
+          "NoEntries": "This set is empty.",
+          "EmptySet": "Add at least one macro to the set.",
+          "DelayAfter": "Delay after (ms)",
+          "DelayHint": "Leave blank to use the default delay. Enter 0 to run the next macro immediately.",
+          "Up": "Move up",
+          "Down": "Move down",
+          "Remove": "Remove from set",
+          "Create": "Create macro",
+          "Save": "Save changes",
+          "SaveCopy": "Save a copy",
+          "CopyName": "{name} (copy)",
+          "ShowCode": "Show code",
+          "CodeTitle": "Script macro code",
+          "CodeHint": "Paste this code into a macro of type Script. Set its name and icon in the macro sheet.",
+          "CopyCode": "Copy code",
+          "CodeCopied": "Macro code copied.",
+          "CodeSelect": "Code selected. Press Ctrl+C or Cmd+C to copy it.",
+          "CodeError": "Could not open the macro code.",
+          "Close": "Close",
+          "DiscardTitle": "Unsaved changes",
+          "DiscardQuestion": "Discard your changes and open the selected set?",
+          "TitleRequired": "Enter a name for the macro.",
+          "InvalidDelay": "Enter a whole number between 0 and {max} for the delay ({label}).",
+          "DropInvalid": "Drop an accessible macro or macro folder.",
+          "DropEmpty": "There are no available macros in this entry.",
+          "DropUnavailable": "Could not read {count} macros.",
+          "DropResult": "Added: {added}. Already in the set or the set itself: {skipped}.",
+          "DropError": "Could not read the dropped entry. See the console for details.",
+          "PickerError": "Could not open the file browser. See the console for details.",
+          "OpenError": "Could not open Macro Sets. See the console for details.",
+          "SetChanged": "This macro was changed or removed while you were editing. Reopen the set or save a copy.",
+          "SaveError": "Could not save the macro. See the console for details.",
+          "Created": "Created macro “{name}”.",
+          "Saved": "Saved macro “{name}”.",
+          "Macro": "Macro",
+          "MissingMacro": "Macro missing or inaccessible.",
+          "ForbiddenMacro": "You do not have permission to run this macro.",
+          "RunError": "Macro “{name}”: {error}",
+          "RunSelf": "A set cannot run itself.",
+          "AlreadyRunning": "“{title}” is already running.",
+          "RunStopped": "“{title}” stopped. Completed {completed} of {total}.",
+          "RunComplete": "“{title}” finished. Completed {completed} of {total}.",
+          "RunPartial": "“{title}” finished. Completed {completed} of {total}. Failed: {failed}."
+        }
+      },
+      "hotbarManager": {
+        "Name": "Hotbar Manager",
+        "Hint": "GM only. Assign macros, edit hotbars, and copy pages between players and GMs.",
+        "Settings": {
+          "hotbarButton": {
+            "Name": "Button next to the hotbar",
+            "Hint": "Adds a shortcut alongside the standard hotbar controls. The manager is also available from the module settings."
+          }
+        },
+        "User": "User",
+        "UserLabel": "{name} ({role}, {activity})",
+        "Gm": "GM",
+        "Player": "player",
+        "Online": "online",
+        "Offline": "offline",
+        "Pages": "Hotbar pages",
+        "Page": "Page {page}",
+        "PageUsage": "Page {page}, {count} of 10 occupied",
+        "Autosave": "Changes are saved immediately.",
+        "Slots": "Hotbar slots",
+        "SlotText": "Slot {slot} · {name}",
+        "Empty": "Add macro",
+        "Broken": "Missing macro",
+        "RemoveSlot": "Clear slot {slot}",
+        "PickHelp": "Click a slot to pick a macro or drag one from the directory.",
+        "ControlsTitle": "Move, copy and clear slots",
+        "ControlsHelp": "Drag occupied slots to swap them, or hold Ctrl/Cmd to copy. Hover over a page number to switch pages while dragging. Right-click or press Delete to clear a slot.",
+        "CopyPage": "Copy page",
+        "CopyAll": "Copy entire hotbar",
+        "ClearPage": "Clear page",
+        "ClearHelp": "Clear all slots on page {page} for {name}?",
+        "CopyPageHelp": "Page {page} from {name}'s hotbar will replace the contents of each selected page.",
+        "CopyAllHelp": "{name}'s hotbar will replace all five pages for each selected recipient.",
+        "TargetPage": "Destination page for {name}",
+        "PermissionsAndCleanup": "Permissions and cleanup",
+        "GrantLevel": "Permissions on assignment",
+        "PermissionsHelp": "Assigning or copying a macro can raise access to the selected level. Granted permissions persist after a slot is cleared.",
+        "Levels": {
+          "none": "Leave as is",
+          "LIMITED": "Limited",
+          "OBSERVER": "Observer",
+          "OWNER": "Owner (can edit)"
+        },
+        "PermissionWarning": "Access is below {level}",
+        "SyncPermissions": "Raise permissions for assigned macros",
+        "SyncHelp": "Grant {level} access to {name} for assigned macros where they currently have less access?",
+        "RemoveBroken": "Remove broken links ({count})",
+        "PickMacro": "Page {page} · slot {slot}",
+        "Macros": "World macros",
+        "Search": "Search by macro name",
+        "Assign": "Assign",
+        "Clear": "Clear",
+        "Copy": "Copy",
+        "Grant": "Grant access",
+        "Cancel": "Cancel",
+        "Working": "Saving…",
+        "Copied": "Copy completed for {count} recipient(s).",
+        "CopyFailure": "{name} — {message}",
+        "SkippedBroken": "Skipped {count} link(s) to missing macros.",
+        "Synced": "Updated permissions for {count} macro(s).",
+        "Error": "Hotbar Manager — {message}",
+        "SlotsChanged": "The slots changed in another window. Check the current contents and try again.",
+        "HotbarUpdateFailed": "Foundry did not confirm the hotbar update.",
+        "PermissionFailed": "Foundry did not confirm access for every macro.",
+        "MissingUser": "The user no longer exists.",
+        "MissingMacro": "The macro no longer exists.",
+        "NoMacros": "There are no macros in this world yet.",
+        "WorldMacroOnly": "Drag a macro from the world.",
+        "ImportMacro": "Import the macro from the compendium into the world first."
+      },
+      "hotbarWheel": {
+        "Name": "Hotbar pages with the mouse wheel",
+        "Hint": "The mouse wheel over the hotbar flips its pages (1–5). There is a pause between page changes and small touchpad scrolls accumulate to a threshold, so all five pages do not fly by in a fraction of a second. Ctrl+wheel (browser zoom) is not intercepted by default.",
+        "Groups": {
+          "speed": "Sensitivity",
+          "behavior": "Behavior"
+        },
+        "Modifiers": {
+          "none": "No key",
+          "shift": "Shift",
+          "ctrl": "Ctrl",
+          "alt": "Alt"
+        },
+        "Settings": {
+          "cooldown": {
+            "Name": "Pause between pages (ms)",
+            "Hint": "How long to wait after a page change before the wheel can change it again. Higher is slower. Default 200."
+          },
+          "threshold": {
+            "Name": "Scroll threshold (px)",
+            "Hint": "How much scroll must accumulate to change a page. A regular wheel notch is about 100. Use a higher value for touchpads and free-spinning wheels."
+          },
+          "invert": {
+            "Name": "Reverse direction",
+            "Hint": "Scrolling down goes back, up goes forward."
+          },
+          "wrap": {
+            "Name": "Wrap around",
+            "Hint": "After page 5 the first page opens and vice versa. Otherwise scrolling stops at the edges."
+          },
+          "modifier": {
+            "Name": "Modifier key",
+            "Hint": "Flip pages only while the key is held. \"No key\" means the wheel always flips, but not together with Shift/Alt."
+          }
+        }
+      },
+      "taskbar": {
+        "Name": "Taskbar",
+        "Hint": "Adds a Windows-style taskbar at the bottom of the screen. Windows of the same kind (character, item or journal sheets…) are merged into one button with a counter: hover or click shows the list of those windows, where you can pick one or close it. Every window header gets a \"minimize\" button (a dash); double-clicking the title bar also sends the window to the taskbar instead of collapsing it in place. Clicking a button restores the window, and clicking the button of the active window minimizes it. The hotbar can be moved into the taskbar entirely: it is embedded at its right edge, scaled down. Legacy (ApplicationV1) windows and windows in separate browser windows are not shown.",
+        "Close": "Close window",
+        "Minimize": "Minimize to taskbar",
+        "ShowScene": "Show scene — minimize all windows",
+        "RestoreWindows": "Restore windows",
+        "Journals": {
+          "Name": "Journal bookmarks",
+          "SetDefault": "Main set",
+          "SetSelect": "Journal set",
+          "SetAdd": "Create set",
+          "SetRename": "Rename set",
+          "SetDelete": "Delete set",
+          "SetDeleteConfirm": "Delete this set and its bookmarks?",
+          "SetName": "Set name",
+          "SetNameRequired": "Enter a set name.",
+          "SetNameDuplicate": "A set with this name already exists.",
+          "SetSave": "Save set",
+          "SetCancel": "Cancel",
+          "SetSaveFailed": "Could not save journal sets.",
+          "SetLayout": "Layout for this set",
+          "SetRows": "Rows",
+          "SetColumns": "Columns",
+          "SetWidth": "Panel width",
+          "SetCoverSidebar": "Cover sidebar",
+          "SetClearSidebar": "Leave sidebar visible",
+          "EmptyHint": "Drop a journal entry here",
+          "Unavailable": "Journal unavailable",
+          "Remove": "Remove bookmark",
+          "Page": "Journal page",
+          "OpenWindow": "Open journal in a separate window",
+          "OpenImage": "Open image",
+          "OpenImageFailed": "Could not open the image.",
+          "Loading": "Loading page…",
+          "NoPages": "No accessible pages",
+          "OpenUnsupported": "Open the journal in a separate window to read this page.",
+          "ReadFailed": "Could not load this page. You can open it in a separate window.",
+          "SaveFailed": "Could not save the journal bookmark.",
+          "OpenFailed": "Could not open the journal entry."
+        },
+        "JournalMode": {
+          "reader": "Read in the panel",
+          "compact": "Compact bookmarks"
+        },
+        "JournalWidth": {
+          "full": "Full taskbar width",
+          "sidebar": "Up to the sidebar"
+        },
+        "SceneRestore": {
+          "previous": "Only windows minimized by Show scene",
+          "all": "All minimized windows"
+        },
+        "Scope": {
+          "all": "All open windows",
+          "minimized": "Minimized only"
+        },
+        "Hotbar": {
+          "normal": "As usual",
+          "docked": "Embedded in the taskbar (right)"
+        },
+        "Settings": {
+          "scope": {
+            "Name": "What to show",
+            "Hint": "\"All open windows\" works like Windows: every window has a button. \"Minimized only\" shows a button once the window is sent to the taskbar."
+          },
+          "sceneRestore": {
+            "Name": "Windows restored by Show scene",
+            "Hint": "The first click minimizes all internal V2 windows. The next click restores only those minimized by this button (default), or all minimized windows. Closed windows are not reopened; separate browser windows are unaffected."
+          },
+          "group": {
+            "Name": "Merge windows of the same kind",
+            "Hint": "Several character, item or journal sheets share one button. Otherwise every window gets its own button."
+          },
+          "hoverOpen": {
+            "Name": "Open list on hover",
+            "Hint": "The window list of a group opens when the mouse hovers over it, not only on click."
+          },
+          "solid": {
+            "Name": "Windows cannot go under the taskbar",
+            "Hint": "The taskbar acts as a floor: a window cannot be dragged or resized below its top edge, and windows already under it are lifted. A window taller than the free area snaps to the top and is shortened. Handy when the taskbar covers the bottom controls of windows."
+          },
+          "topmost": {
+            "Name": "Taskbar above everything",
+            "Hint": "The taskbar is drawn above full-screen layers of other modules (for example, visual scenes) and above windows; Foundry tooltips and notifications stay on top. Warning: this may break the experience with other modules, because not every layer combination can be anticipated. Enable \"Windows cannot go under the taskbar\" so windows do not slide under it. A key from the controls settings toggles the mode for the current session."
+          },
+          "hotbar": {
+            "Name": "Hotbar",
+            "Hint": "\"Embedded in the taskbar\" moves the hotbar from the bottom of the screen to the right edge of the taskbar. It goes back when the feature is disabled."
+          },
+          "journalPanel": {
+            "Name": "Journal bookmarks",
+            "Hint": "Adds a book button to the taskbar. Drag a journal entry from the world directory onto a slot to pin it."
+          },
+          "journalMode": {
+            "Name": "Journal panel view",
+            "Hint": "Reader mode shows pages inside the slots. In compact mode, clicking a bookmark opens the usual window. Both views use the same bookmarks."
+          },
+          "journalWidth": {
+            "Name": "Default journal panel width",
+            "Hint": "Sets without their own layout use this width. Use the gear in the panel to set the width for an individual set."
+          },
+          "journalRows": {
+            "Name": "Default journal grid rows",
+            "Hint": "From 1 to 6. Use the gear in the panel to change the layout of an individual set."
+          },
+          "journalColumns": {
+            "Name": "Default journal grid columns",
+            "Hint": "From 1 to 8. Use the gear in the panel to change the layout of an individual set."
+          },
+          "hotbarScale": {
+            "Name": "Hotbar size in the taskbar (%)",
+            "Hint": "How much to shrink the hotbar embedded in the taskbar. 100 is the original size (the taskbar grows to fit it). Default 70."
+          }
+        }
+      },
+      "privateMessages": {
+        "Name": "Private messages",
+        "Hint": "GM only. While enabled, your private rolls (modes GM only, Blind, Self) do not give themselves away to players: no \"???\" card, no popup notification, no unread dot on the chat tab and no dice sound. Players and their rolls are not affected; when disabled, everything works as in core. The mark is set on the message when it is created, so the chat history stays private too. The hiding is done by the player's client (the receiver always runs for everyone, players have no settings), so the player must have this module installed and loaded.",
+        "Modes": {
+          "hide": "Hide the message completely",
+          "silent": "Keep the placeholder, but no sound or notifications"
+        },
+        "Settings": {
+          "mode": {
+            "Name": "What players see",
+            "Hint": "\"Hide completely\" - the private roll simply does not exist for them. \"Keep the placeholder\" - the \"roll hidden\" card stays in the chat, but with no sound, popup or tab dot. Applies to rolls made after the setting is changed."
+          }
+        }
+      },
+      "gmVision": {
+        "Name": "GM Vision",
+        "Hint": "Brightens the map in your browser. Press G to toggle it, or change the key in Configure Controls. Switching scenes resets the effect. Fully black areas stay black.",
+        "Settings": {
+          "brightness": {
+            "Name": "Brightness (%)",
+            "Hint": "100% is normal brightness and 200% doubles it. High settings can wash out bright areas."
+          }
+        }
+      },
+      "teachingMode": {
+        "Name": "Teaching mode",
+        "Hint": "GM only. Start and stop the broadcast with the Ctrl+Alt+T keys (change it in Configure Controls → Laziriti Optimization → \"Teaching mode\") or the macro game.modules.get(\"laziriti-optimization\").api.features.get(\"teachingMode\").toggle(). While it runs, selected players (or all, if none is selected) see the same interface element pulse that you hover. The element is found by a CSS selector: if the player does not have the same window open or uses another theme, nothing is highlighted. The highlight receiver on players' clients always runs, no need to enable it. Only the interface is sent, not the canvas. Requires the socketlib module.",
+        "NoSocket": "Laziriti Optimization: socketlib is not ready, the broadcast was not started. Make sure the socketlib module is enabled.",
+        "Started": "Teaching mode: broadcast started.",
+        "Stopped": "Teaching mode: broadcast stopped.",
+        "Badge": "Broadcasting to players",
+        "Groups": {
+          "who": "Who sees it",
+          "look": "Broadcast"
+        },
+        "Settings": {
+          "recipients": {
+            "Name": "Players",
+            "Hint": "Who to show it to. If nobody is checked, all players currently in the game. The list is taken from the world's players when the window opens."
+          },
+          "clickPulse": {
+            "Name": "Mark clicks",
+            "Hint": "A left click gives players a brighter flash."
+          },
+          "ttl": {
+            "Name": "Highlight duration (s)",
+            "Hint": "After this time without new signals the highlight fades on players' screens."
+          },
+          "throttle": {
+            "Name": "Send rate (ms)",
+            "Hint": "At most one signal per this time. Higher means less network load but a laggier highlight."
+          }
+        }
+      },
+      "dnd5eBlindSkills": {
+        "Name": "Blind skill checks",
+        "Hint": "Players' checks for selected skills use blind rolls. Only GMs see the results.",
+        "Settings": {
+          "skills": {
+            "Name": "Skills to roll blind",
+            "Hint": "Select the skills you want to roll blind. Changes apply immediately to all players in this world."
+          }
+        }
+      },
+      "dnd5eRollShortcuts": {
+        "List": "Modifiers for everyone",
+        "Summary": "Buttons on save — {count}",
+        "Name": "Roll modifier shortcuts",
+        "Hint": "The GM defines shared modifiers. All participants get toggle buttons below the situational bonus in D&D5e roll dialogs: click to add a modifier, click again to remove it. Enabling this feature applies to the entire world.",
+        "EditorHint": "Name, formula and color — one row per button. For example: Bless · 1d4, Bane · -1d4. The list is shared with everyone.",
+        "Color": "Color",
+        "Preview": "Button preview",
+        "ModifierName": "Button name",
+        "Formula": "Formula",
+        "Add": "Add modifier",
+        "Remove": "Remove modifier",
+        "Save": "Save for everyone",
+        "Empty": "No modifiers yet. Add the first button.",
+        "InvalidRow": "Row {row}: enter a name and a valid roll formula.",
+        "Saved": "Modifiers saved for all participants."
+      },
+      "dnd5ePopupPosition": {
+        "Name": "Usage and roll dialog position (D&D 5e)",
+        "Hint": "By default dnd5e opens the spell/activity usage dialog and the roll configuration dialog in the center of the screen. Here you can choose for each dialog: center, near the last click (if the click was long ago or the dialog was not opened with the mouse, center), or where you left that dialog last time (stored in the browser, per world). The dialog never goes beyond the screen edges.",
+        "Groups": {
+          "modes": "Where to open"
+        },
+        "Modes": {
+          "center": "As in the system",
+          "click": "Near the click",
+          "remember": "Remember last position"
+        },
+        "Settings": {
+          "usageMode": {
+            "Name": "Usage dialog (spells, features)",
+            "Hint": "The dialog where you pick the spell slot and resource consumption."
+          },
+          "rollMode": {
+            "Name": "Roll dialog (attack, damage, checks)",
+            "Hint": "The roll configuration dialog with advantage, disadvantage and bonuses."
+          },
+          "maxAge": {
+            "Name": "Click age limit (s)",
+            "Hint": "\"Near the click\" mode: a click older than this is ignored and the dialog opens in the center."
+          }
+        }
+      }
+    },
+    "SystemMenu": {
+      "Title": "System optimizations",
+      "Name": "System optimizations",
+      "Label": "Open",
+      "Hint": "Optimizations for a specific game system and its modules (for example dnd5e and Tidy 5e sheets): pick a system, then the optimization.",
+      "Pick": "System",
+      "Current": "this world",
+      "NotInWorld": "This world runs another system, so these optimizations are not available here.",
+      "CountHint": "Enabled optimizations out of available"
+    },
+    "Systems": {
+      "dnd5e": "D&D 5e"
+    },
+    "Sections": {
+      "permissions": "Player permissions",
+      "canvas": "Scene and tokens",
+      "interface": "Interface and sidebar",
+      "windows": "Windows",
+      "chat": "Chat and rolls",
+      "music": "Music",
+      "assets": "Assets and storage",
+      "diagnostics": "Diagnostics",
+      "native": "Native sheet",
+      "tidy5e": "Tidy 5e Sheets",
+      "dialogs": "Usage and roll dialogs"
+    },
+    "Keybindings": {
+      "globalSearch": {
+        "Name": "Open Global Search",
+        "Hint": "Enable Global Search in the module settings. Defaults to Ctrl+Space."
+      },
+      "journalPanelToggle": {
+        "Name": "Open or collapse the journal panel",
+        "Hint": "Requires the taskbar with Journal bookmarks enabled. Assign a key or a key combination."
+      },
+      "taskbarTopmost": {
+        "Name": "Taskbar above everything (this session)",
+        "Hint": "Requires the taskbar to be enabled. Toggles \"Taskbar above everything\" until a reload or a restart of the feature. Assign a key or a key combination."
+      },
+      "spotlightControl": {
+        "Name": "Cursor light: toggle and pin",
+        "Hint": "Press once to toggle the light granted by the GM. Press twice quickly to pin it in place; double-press again to resume following the cursor. Default: Z. The key is ignored while typing in an input field."
+      },
+      "gmVisionToggle": {
+        "Name": "Toggle GM Vision",
+        "Hint": "Toggles local map brightening. Enable GM Vision in the module settings first."
+      },
+      "teachingToggle": {
+        "Name": "Teaching mode: start/stop broadcast",
+        "Hint": "GM only. While the broadcast is on, selected players see a highlight on the interface element under your mouse. Requires the \"Teaching mode\" optimization to be enabled. Default: Ctrl+Alt+T."
+      }
+    }
+  }
+}

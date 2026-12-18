@@ -1,0 +1,69 @@
+.lazopt-startup-controls {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    min-inline-size: 0;
+    gap: var(--lazopt-space-md);
+    padding: 0;
+    border: 0;
+    margin: 0;
+}
+
+.lazopt-startup-macros-form {
+    .lazopt-startup-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--lazopt-space-sm);
+    }
+
+    .lazopt-startup-row + .lazopt-startup-row {
+        border-top: 1px solid var(--lazopt-form-line);
+        padding-top: var(--lazopt-space-md);
+    }
+
+    .lazopt-form-actions.lazopt-startup-picker {
+        border: none;
+        padding: 0;
+    }
+
+    p { margin: 0; }
+}
+
+.lazopt-startup-fields,
+.lazopt-startup-row-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lazopt-space-md);
+}
+
+.lazopt-startup-picker select { min-width: 0; flex: 1 1 12rem; }
+.lazopt-startup-fields label { min-width: 0; flex: 1 1 11rem; }
+.lazopt-startup-fields select { display: block; width: 100%; }
+.lazopt-startup-row-header img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+
+.lazopt-startup-row-header .lazopt-startup-name {
+    justify-content: start;
+    line-height: 1.3;
+    flex: 1 1 8rem;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.lazopt-startup-macros-form .lazopt-startup-users {
+    flex-direction: row;
+    display: flex;
+    flex-wrap: wrap;
+    border: 0;
+    padding: 0;
+    gap: var(--lazopt-space-sm);
+    min-inline-size: 0;
+}

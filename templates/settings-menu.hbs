@@ -1,0 +1,77 @@
+<div class="lazopt-body">
+    <div class="lazopt-filter-empty lazopt-empty" hidden>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span role="status"></span>
+        <button type="button" data-action="clearFilters">{{localize "LAZOPT.Menu.ClearFilters"}}</button>
+    </div>
+    {{#unless features.length}}
+    <div class="lazopt-empty"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>{{localize "LAZOPT.Menu.Empty"}}</span></div>
+    {{/unless}}
+    {{#each features}}
+    <section class="tab lazopt-tab lazopt-form-scroll {{tab.cssClass}}" data-group="features" data-tab="{{id}}"
+             data-active="{{active}}">
+
+        <div class="lazopt-section">
+            <header class="lazopt-header lazopt-heading">
+                <i class="lazopt-header-icon {{icon}}" inert></i>
+                <div class="lazopt-header-text">
+                    <h3>
+                        {{localize label}}
+                        {{#if news}}<span class="lazopt-news" data-news="{{news}}">{{localize (concat "LAZOPT.Menu.News." news)}}</span>{{/if}}
+                        <span class="lazopt-status {{#if active}}active{{/if}}">
+                            {{#if active}}{{localize "LAZOPT.Menu.Active"}}{{else}}{{localize "LAZOPT.Menu.Inactive"}}{{/if}}
+                        </span>
+                        {{#if gmOnly}}
+                        <span class="lazopt-badge" data-tooltip="{{concat gmBadge "Hint"}}">
+                            <i class="fa-solid fa-user-shield" inert></i> {{localize gmBadge}}
+                        </span>
+                        {{/if}}
+                        {{#if locked}}
+                        <span class="lazopt-badge lazopt-badge-locked" data-tooltip="LAZOPT.Menu.LockedHint">
+                            <i class="fa-solid fa-lock" inert></i> {{localize "LAZOPT.Menu.Locked"}}
+                        </span>
+                        {{/if}}
+                    </h3>
+                    <p class="hint">{{localize hint}}</p>
+                </div>
+                <button type="button" class="icon fa-solid fa-star" data-action="favorite" aria-pressed="{{favorite}}"
+                        aria-label="{{localize "LAZOPT.Tools.Favorites"}}" data-tooltip="LAZOPT.Tools.Favorites"></button>
+            </header>
+
+            <div class="lazopt-enabled lazopt-panel-body{{#if enabled.world}} lazopt-world-setting{{/if}}">
+                {{formGroup enabled.field name=enabled.name value=enabled.value label=enabled.label localize=true disabled=(or locked enabled.disabled)}}
+            </div>
+        </div>
+
+        <div class="lazopt-params">
+            {{#if canOpen}}
+            <button type="button" data-action="openFeature" data-feature="{{id}}" {{#unless active}}disabled{{/unless}}>
+                <i class="{{icon}}" inert></i> {{localize "LAZOPT.Menu.Label"}}
+            </button>
+            {{/if}}
+            {{#each groups}}
+            <fieldset class="lazopt-section">
+                {{#if label}}<legend>{{localize label}}</legend>{{/if}}
+
+                {{#each params}}
+                <div class="lazopt-setting{{#if textarea}} lazopt-setting-textarea{{/if}}{{#if world}} lazopt-world-setting{{/if}}{{#if news}} lazopt-setting-news{{/if}}">
+                {{#if news}}<span class="lazopt-news" data-news="{{news}}">{{localize (concat "LAZOPT.Menu.News." news)}}</span>{{/if}}
+                {{#if checkboxes}}
+                {{formGroup field name=name value=value label=label hint=hint choices=choices
+                            localize=true type="checkboxes" classes="lazopt-checkboxes" stacked=true disabled=disabled}}
+                {{else if textarea}}
+                {{formGroup field name=name id=(concat "lazopt-editor-" name) named=false value=value label=label hint=hint localize=true
+                            elementType="textarea" rows=7 stacked=true disabled=disabled}}
+                {{#unless disabled}}
+                <button type="button" data-action="saveTextarea">{{localize "LAZOPT.Menu.Save"}}</button>
+                {{/unless}}
+                {{else}}
+                {{formGroup field name=name value=value label=label hint=hint localize=true disabled=disabled}}
+                {{/if}}
+                </div>
+                {{/each}}
+            </fieldset>
+            {{/each}}
+        </div>
+    </section>
+    {{/each}}
+</div>

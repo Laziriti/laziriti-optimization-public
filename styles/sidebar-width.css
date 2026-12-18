@@ -1,0 +1,4 @@
+/* Оставляем место для вкладок и учитываем масштаб интерфейса ядра. */
+body.lazopt-sidebar-width #sidebar {
+    --sidebar-width: min(var(--lazopt-sidebar-width), calc(100vw / var(--ui-scale, 1) - 5rem));
+}

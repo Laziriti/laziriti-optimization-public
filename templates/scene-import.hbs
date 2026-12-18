@@ -1,0 +1,109 @@
+<form class="lazopt-scene-import-form lazopt-form-layout lazopt-tool" data-density="compact">
+    <div class="lazopt-form-scroll">
+        <fieldset data-controls>
+            <section class="lazopt-section" data-tone="sky">
+                <h3 class="lazopt-heading"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>{{localize "LAZOPT.Features.sceneImport.UI.Source"}}</h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-scene-import-row">
+                        <label>
+                            <input type="text" name="path" aria-label="{{localize 'LAZOPT.Features.sceneImport.UI.Source'}}" readonly placeholder="{{localize "LAZOPT.Features.sceneImport.UI.ChooseFolder"}}">
+                        </label>
+                        <button type="button" data-import-action="browse"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>{{localize "LAZOPT.Features.sceneImport.UI.Browse"}}</button>
+                        <button type="button" data-import-action="scan"><i class="fa-solid fa-rotate" aria-hidden="true"></i>{{localize "LAZOPT.Features.sceneImport.UI.Reload"}}</button>
+                    </div>
+                    <label class="lazopt-scene-import-check lazopt-choice">
+                        <input type="checkbox" name="recursive" {{checked recursive}}>
+                        {{localize "LAZOPT.Features.sceneImport.UI.Recursive"}}
+                    </label>
+                </div>
+            </section>
+            <section class="lazopt-section" data-tone="media">
+                <h3 class="lazopt-heading"><i class="fa-solid fa-images" aria-hidden="true"></i>{{localize "LAZOPT.Features.sceneImport.UI.Images"}}</h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-scene-import-row">
+                        <input type="search" name="search" aria-label="{{localize "LAZOPT.Features.sceneImport.UI.Search"}}" placeholder="{{localize "LAZOPT.Features.sceneImport.UI.Search"}}">
+                        <button type="button" data-import-action="all">{{localize "LAZOPT.Features.sceneImport.UI.All"}}</button>
+                        <button type="button" data-import-action="none">{{localize "LAZOPT.Features.sceneImport.UI.None"}}</button>
+                        <button type="button" data-import-action="invert">{{localize "LAZOPT.Features.sceneImport.UI.Invert"}}</button>
+                    </div>
+                    <div class="lazopt-scene-import-row" data-pagination>
+                        <span data-count></span>
+                        <div class="lazopt-scene-import-paging">
+                            <button type="button" data-import-action="prev" aria-label="{{localize "LAZOPT.Features.sceneImport.UI.Previous"}}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                            <span data-page></span>
+                            <button type="button" data-import-action="next" aria-label="{{localize "LAZOPT.Features.sceneImport.UI.Next"}}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="lazopt-empty" data-empty hidden>
+                        <i class="fa-solid fa-images" aria-hidden="true"></i><span></span>
+                        <button type="button" data-import-action="reset-search">{{localize "LAZOPT.Features.sceneImport.UI.ResetSearch"}}</button>
+                    </div>
+                    <div class="lazopt-scene-import-gallery" data-gallery></div>
+                </div>
+            </section>
+            <section class="lazopt-section" data-tone="access">
+                <h3 class="lazopt-heading"><i class="fa-solid fa-map" aria-hidden="true"></i>{{localize "LAZOPT.Features.sceneImport.UI.Settings"}}</h3>
+                <div class="lazopt-panel-body">
+                    <div class="lazopt-scene-import-settings">
+                        <label>
+                            <span>{{localize "LAZOPT.Features.sceneImport.UI.Destination"}}</span>
+                            <select name="folder">
+                                <option value="auto">{{localize "LAZOPT.Features.sceneImport.UI.AutoFolder"}}</option>
+                                <option value="">{{localize "LAZOPT.Features.sceneImport.UI.WorldRoot"}}</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>{{localize "LAZOPT.Features.sceneImport.UI.Preset"}}</span>
+                            <select name="preset"></select>
+                        </label>
+                        <label>
+                            <span>{{localize "LAZOPT.Features.sceneImport.UI.Prefix"}}</span>
+                            <input type="text" name="prefix" value="{{prefix}}">
+                        </label>
+                        <label>
+                            <span>{{localize "LAZOPT.Features.sceneImport.UI.Suffix"}}</span>
+                            <input type="text" name="suffix" value="{{suffix}}">
+                        </label>
+                    </div>
+                    <p class="lazopt-callout" data-preset-description></p>
+                </div>
+            </section>
+            <details data-editor class="lazopt-section" data-tone="automation">
+                <summary class="lazopt-heading"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>{{localize "LAZOPT.Features.sceneImport.UI.EditPreset"}}</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></summary>
+                <div class="lazopt-scene-import-settings">
+                    <label><span>{{localize "LAZOPT.Features.sceneImport.UI.PresetName"}}</span><input name="label" type="text"></label>
+                    <label><span>{{localize "LAZOPT.Features.sceneImport.UI.Description"}}</span><input name="desc" type="text"></label>
+                    <label><span>{{localize "LAZOPT.Features.sceneImport.UI.Background"}}</span><input name="backgroundColor" type="color"></label>
+                    <label><span>{{localize "LAZOPT.Features.sceneImport.UI.Padding"}}</span><input name="padding" type="number" min="0" max="0.5" step="0.05" required></label>
+                    <label>
+                        <span>{{localize "LAZOPT.Features.sceneImport.UI.GridType"}}</span>
+                        <select name="gridType">{{#each gridTypes}}<option value="{{value}}">{{localize key}}</option>{{/each}}</select>
+                    </label>
+                    <label><span>{{localize "LAZOPT.Features.sceneImport.UI.GridSize"}}</span><input name="gridSize" type="number" min="{{minGrid}}" step="1" required></label>
+                    <label>
+                        <span>{{localize "LAZOPT.Features.sceneImport.UI.Fog"}}</span>
+                        <select name="fogMode">{{#each fogModes}}<option value="{{value}}">{{localize key}}</option>{{/each}}</select>
+                    </label>
+                    <label><span>{{localize "LAZOPT.Features.sceneImport.UI.Darkness"}}</span><input name="darknessLevel" type="number" min="0" max="1" step="any" required></label>
+                    <label><span>{{localize "LAZOPT.Features.sceneImport.UI.LightThreshold"}}</span><input name="globalLightThreshold" type="number" min="0" max="1" step="any"></label>
+                    <div class="lazopt-scene-import-checks">
+                        <label class="lazopt-scene-import-check lazopt-choice"><input name="tokenVision" type="checkbox">{{localize "LAZOPT.Features.sceneImport.UI.Vision"}}</label>
+                        <label class="lazopt-scene-import-check lazopt-choice"><input name="navigation" type="checkbox">{{localize "LAZOPT.Features.sceneImport.UI.Navigation"}}</label>
+                        <label class="lazopt-scene-import-check lazopt-choice"><input name="globalLight" type="checkbox">{{localize "LAZOPT.Features.sceneImport.UI.GlobalLight"}}</label>
+                        <label class="lazopt-scene-import-check lazopt-choice"><input name="darknessLock" type="checkbox">{{localize "LAZOPT.Features.sceneImport.UI.DarknessLock"}}</label>
+                    </div>
+                </div>
+                <div class="lazopt-scene-import-row">
+                    <button type="button" data-import-action="save-as">{{localize "LAZOPT.Features.sceneImport.UI.SaveAs"}}</button>
+                    <button type="button" data-import-action="save">{{localize "LAZOPT.Features.sceneImport.UI.Save"}}</button>
+                    <button type="button" data-import-action="delete" data-tone="danger">{{localize "LAZOPT.Features.sceneImport.UI.Delete"}}</button>
+                </div>
+            </details>
+        </fieldset>
+    </div>
+    <footer class="lazopt-form-actions">
+        <div class="lazopt-form-status"></div>
+        <button type="button" data-import-action="stop" class="lazopt-wrap-button" hidden>{{localize "LAZOPT.Features.sceneImport.UI.Stop"}}</button>
+        <button type="button" data-import-action="import" class="lazopt-primary-action"><i class="fa-solid fa-file-import" aria-hidden="true"></i><span></span></button>
+    </footer>
+</form>
